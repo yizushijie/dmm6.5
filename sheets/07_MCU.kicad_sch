@@ -1,0 +1,35 @@
+(kicad_sch
+  (version 20250114)
+  (generator "chatgpt")
+  (uuid "6e55ee2c-5954-423d-940b-f220bfc7390b")
+  (paper "A3")
+  (title_block
+    (title "Precision DMM 6.5 — MCU")
+    (date "2026-12-23")
+    (rev "Draft A")
+    (company "Engineering draft — not released for fabrication")
+  )
+  (lib_symbols)
+  (text "MCU — DESIGN BLOCK DRAFT"
+    (exclude_from_sim no)
+    (at 35 30 0)
+    (effects (font (size 2.5 2.5) (bold yes)) (justify left top))
+    (uuid "6135ba7e-ddaf-41d1-852d-31a694bd9f8b")
+  )
+  (text "STM32G474RET6. SPI to ADS1262, DRDY interrupt, relay control, range/mode interlocks, EEPROM calibration and SWD."
+    (exclude_from_sim no)
+    (at 35 42 0)
+    (effects (font (size 1.6 1.6)) (justify left top))
+    (uuid "67ee30e3-0fbf-422e-93d8-8ecd023bee7c")
+  )
+  (text "STATUS: Functional block allocation only. Component symbols, pin-level wires, ERC and netlist verification are not yet complete."
+    (exclude_from_sim no)
+    (at 35 58 0)
+    (effects (font (size 1.4 1.4)) (justify left top))
+    (uuid "477cee5a-b7b1-4419-a1a0-6ab04ae0b14f")
+  )
+  (sheet_instances
+    (path "/8a1b7e5c-6a11-4d71-9d21-000000000001/a9de61c5-b507-435f-82e0-07bd1b8f3f06" (page "8"))
+  )
+  (embedded_fonts no)
+)
