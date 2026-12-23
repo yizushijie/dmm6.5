@@ -140,3 +140,34 @@ Do not use PB3 for an unrelated function if SWO debug output is required. Ensure
 ## ADS1262 Rev B correction (2026-12-23)
 
 The unused-input handling was revised after checking TI SBAS661C §12 layout example: unused analog inputs are tied to REFOUT for lowest leakage current. Rev B therefore enables the internal reference buffer (INTREF=1), places 1µF from REFOUT to AVSS, and biases AIN8/AIN9/AINCOM from REFOUT while ADC1 conversions continue to select external REFP1/REFN1 at AIN0/AIN1. This must be validated for REFOUT loading/noise on the assembled board. See `docs/adc-sheet03-connectivity-revB.md`.
+
+
+## DCV page Rev B pin corrections (2026-12-23)
+
+### U401 ADA4530-1ARZ
+| Pin | Signal | Net |
+|---:|---|---|
+| 1 | +IN | DCV_DIV_OUT |
+| 2 | GRD | GUARD |
+| 3 | IC | AGND (tied to pin 4 / V−) |
+| 4 | V− | AGND |
+| 5 | V+ | +12V_AFE |
+| 6 | OUT | DCV_BUF |
+| 7 | GRD | GUARD |
+| 8 | −IN | DCV_BUF (feedback) |
+
+ADI ADA4530-1 Rev D specifies pin 3 IC must be tied to V− or left unconnected. Its input common-mode range is V− to V+−1.5V; at +12V_AFE the specified range is approximately 0–10.5V, covering the intended 0.70–4.08V tap nodes. Pins 2/7 are driven guard outputs, not ground.
+
+### U402/U403 AD8628ARZ SOIC-8
+| Pin | Signal | Net |
+|---:|---|---|
+| 1 | NC | NC |
+| 2 | −IN | U402 SUM_N / U403 VZERO_BUF feedback |
+| 3 | +IN | U402 SUM_P / U403 VZERO_SEL |
+| 4 | V− | AGND |
+| 5 | NC | NC |
+| 6 | OUT | U402 DCV_OUT / U403 VZERO_BUF |
+| 7 | V+ | +5V_A |
+| 8 | NC | NC |
+
+See docs/dcv-sheet04-connectivity-revB.md for complete passive and relay wiring.
