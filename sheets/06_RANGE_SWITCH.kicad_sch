@@ -1,0 +1,35 @@
+(kicad_sch
+  (version 20250114)
+  (generator "chatgpt")
+  (uuid "eb7754a5-9486-4ceb-8cec-8297564e1807")
+  (paper "A3")
+  (title_block
+    (title "Precision DMM 6.5 — RANGE SWITCH")
+    (date "2026-12-23")
+    (rev "Draft A")
+    (company "Engineering draft — not released for fabrication")
+  )
+  (lib_symbols)
+  (text "RANGE SWITCH — DESIGN BLOCK DRAFT"
+    (exclude_from_sim no)
+    (at 35 30 0)
+    (effects (font (size 2.5 2.5) (bold yes)) (justify left top))
+    (uuid "6b4ee0ce-0db6-41c6-83d8-ef0ea95a14bd")
+  )
+  (text "DCV divider + VZERO + gain must switch as one range state. DCI shunt selection and ADC mode selector are mutually exclusive. Previous K601-K612 allocation is not frozen."
+    (exclude_from_sim no)
+    (at 35 42 0)
+    (effects (font (size 1.6 1.6)) (justify left top))
+    (uuid "04edf3a9-a155-47db-9e95-7bba41941832")
+  )
+  (text "STATUS: Functional block allocation only. Component symbols, pin-level wires, ERC and netlist verification are not yet complete."
+    (exclude_from_sim no)
+    (at 35 58 0)
+    (effects (font (size 1.4 1.4)) (justify left top))
+    (uuid "973606e1-137b-4971-8302-1ee7b0ee57bb")
+  )
+  (sheet_instances
+    (path "/8a1b7e5c-6a11-4d71-9d21-000000000001/c6856764-f5ad-4a0d-84c0-f97da720b074" (page "7"))
+  )
+  (embedded_fonts no)
+)
