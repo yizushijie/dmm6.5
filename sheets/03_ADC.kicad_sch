@@ -1,0 +1,35 @@
+(kicad_sch
+  (version 20250114)
+  (generator "chatgpt")
+  (uuid "fe561232-0052-4ba5-b953-9ac6845849f0")
+  (paper "A3")
+  (title_block
+    (title "Precision DMM 6.5 — ADC")
+    (date "2026-12-23")
+    (rev "Draft A")
+    (company "Engineering draft — not released for fabrication")
+  )
+  (lib_symbols)
+  (text "ADC — DESIGN BLOCK DRAFT"
+    (exclude_from_sim no)
+    (at 35 30 0)
+    (effects (font (size 2.5 2.5) (bold yes)) (justify left top))
+    (uuid "61b4363b-9237-4f1b-a7ce-420ca82c28b7")
+  )
+  (text "ADS1262IPWR. AIN0=VREF_2V5; AIN1=AGND_REF; AIN6=ADC_IN_P; AIN7=ADC_IN_N. AVDD=+5V_A; DVDD=+3V3_D. Confirm exact datasheet pin map."
+    (exclude_from_sim no)
+    (at 35 42 0)
+    (effects (font (size 1.6 1.6)) (justify left top))
+    (uuid "86176b4c-6133-4f3b-ae0c-e77fb56ced26")
+  )
+  (text "STATUS: Functional block allocation only. Component symbols, pin-level wires, ERC and netlist verification are not yet complete."
+    (exclude_from_sim no)
+    (at 35 58 0)
+    (effects (font (size 1.4 1.4)) (justify left top))
+    (uuid "98d7ff61-5f98-4f76-ac4f-70f92787e14b")
+  )
+  (sheet_instances
+    (path "/8a1b7e5c-6a11-4d71-9d21-000000000001/19e6b64a-b109-46cf-ac8d-235b00ce1afb" (page "4"))
+  )
+  (embedded_fonts no)
+)
