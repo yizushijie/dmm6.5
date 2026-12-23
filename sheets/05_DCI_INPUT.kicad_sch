@@ -1,0 +1,35 @@
+(kicad_sch
+  (version 20250114)
+  (generator "chatgpt")
+  (uuid "7019a447-1471-49b5-819c-c44553a80225")
+  (paper "A3")
+  (title_block
+    (title "Precision DMM 6.5 — DCI INPUT")
+    (date "2026-12-23")
+    (rev "Draft A")
+    (company "Engineering draft — not released for fabrication")
+  )
+  (lib_symbols)
+  (text "DCI INPUT — DESIGN BLOCK DRAFT"
+    (exclude_from_sim no)
+    (at 35 30 0)
+    (effects (font (size 2.5 2.5) (bold yes)) (justify left top))
+    (uuid "0c94e9f3-f49b-4897-b983-c65bd62f15ac")
+  )
+  (text "Five Kelvin shunt ranges: 400Ω, 40Ω, 4Ω, 0.4Ω, 0.04Ω. INA190A1 gain 25V/V, REF=VMID_2V5. Floating return is not galvanic isolation."
+    (exclude_from_sim no)
+    (at 35 42 0)
+    (effects (font (size 1.6 1.6)) (justify left top))
+    (uuid "8e6f48a9-c73d-483a-9e2d-debb9a158adb")
+  )
+  (text "STATUS: Functional block allocation only. Component symbols, pin-level wires, ERC and netlist verification are not yet complete."
+    (exclude_from_sim no)
+    (at 35 58 0)
+    (effects (font (size 1.4 1.4)) (justify left top))
+    (uuid "4634ea63-b0a6-41fa-9acd-85c957f4a022")
+  )
+  (sheet_instances
+    (path "/8a1b7e5c-6a11-4d71-9d21-000000000001/3351149d-bbe4-4cd0-b429-d554ca92f74c" (page "6"))
+  )
+  (embedded_fonts no)
+)
