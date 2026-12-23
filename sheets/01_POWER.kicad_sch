@@ -1,0 +1,35 @@
+(kicad_sch
+  (version 20250114)
+  (generator "chatgpt")
+  (uuid "f565596e-a599-4e8d-9da8-6b7e87f5c077")
+  (paper "A3")
+  (title_block
+    (title "Precision DMM 6.5 — POWER")
+    (date "2026-12-23")
+    (rev "Draft A")
+    (company "Engineering draft — not released for fabrication")
+  )
+  (lib_symbols)
+  (text "POWER — DESIGN BLOCK DRAFT"
+    (exclude_from_sim no)
+    (at 35 30 0)
+    (effects (font (size 2.5 2.5) (bold yes)) (justify left top))
+    (uuid "d23f0f3d-a172-4376-8694-6c75b12f4792")
+  )
+  (text "12V input protection; buck pre-regulator; +5V_A, +3V3_D and +5V_RELAY rails. Verify regulator current, thermal dissipation and sequencing."
+    (exclude_from_sim no)
+    (at 35 42 0)
+    (effects (font (size 1.6 1.6)) (justify left top))
+    (uuid "f9369e95-192b-4974-8b1f-9b4899b97e36")
+  )
+  (text "STATUS: Functional block allocation only. Component symbols, pin-level wires, ERC and netlist verification are not yet complete."
+    (exclude_from_sim no)
+    (at 35 58 0)
+    (effects (font (size 1.4 1.4)) (justify left top))
+    (uuid "6316cf7e-489e-4739-97c1-bae73a99f68a")
+  )
+  (sheet_instances
+    (path "/8a1b7e5c-6a11-4d71-9d21-000000000001/63630e94-777b-4b4e-8906-a5411ece09a3" (page "2"))
+  )
+  (embedded_fonts no)
+)
