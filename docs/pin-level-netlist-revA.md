@@ -8,14 +8,14 @@ Verified package pinout against TI ADS1262 datasheet SBAS661C, Figure 6-1 / Tabl
 
 | Pin | Signal | Net / connection | Notes |
 |---:|---|---|---|
-| 1 | AIN8 | NC / reserved | Do not assign until firmware mux plan requires it |
-| 2 | AIN9 | NC / reserved | Do not assign until firmware mux plan requires it |
-| 3 | AINCOM | NC / reserved | Not used as measurement return in this architecture |
+| 1 | AIN8 | REFOUT_2V5_ADC | Tie to REFOUT in Rev B to avoid a floating unused analog input; confirm REFOUT loading/noise |
+| 2 | AIN9 | REFOUT_2V5_ADC | Tie to REFOUT in Rev B to avoid a floating unused analog input; confirm REFOUT loading/noise |
+| 3 | AINCOM | REFOUT_2V5_ADC | Tie to REFOUT in Rev B as unused analog/common input bias; not the measurement return |
 | 4 | CAPP | CAPP_CAPN | 4.7 nF C0G to pin 5 |
 | 5 | CAPN | CAPP_CAPN | 4.7 nF C0G to pin 4 |
 | 6 | AVDD | +5V_A | Local 100 nF + bulk bypass |
 | 7 | AVSS | AGND | Analog ground |
-| 8 | REFOUT | NC | Internal reference output; external reference is selected. If internal reference is enabled, fit 1 µF to AVSS per datasheet |
+| 8 | REFOUT | REFOUT_2V5_ADC | Enable internal reference (INTREF=1), fit 1 µF to AVSS, and use REFOUT to bias unused AIN8/AIN9/AINCOM; ADC1 conversion reference remains external AIN0/AIN1 |
 | 9 | START | ADC_START | MCU PB1; define reset/default state with pull resistor |
 | 10 | CS | ADC_CS_N | MCU PA4 |
 | 11 | SCLK | ADC_SCLK | MCU PA5 |
@@ -135,3 +135,8 @@ Do not use PB3 for an unrelated function if SWO debug output is required. Ensure
 6. Verify the exact INA190 package suffix/pin-1 orientation and shunt common-mode.
 7. Verify STM32G474RET6 LQFP64 pin map and boot/debug interactions.
 8. Create KiCad symbol instances and wires from this approved net schedule, then run ERC and inspect the exported netlist.
+
+
+## ADS1262 Rev B correction (2026-12-23)
+
+The unused-input handling was revised after checking TI SBAS661C §12 layout example: unused analog inputs are tied to REFOUT for lowest leakage current. Rev B therefore enables the internal reference buffer (INTREF=1), places 1µF from REFOUT to AVSS, and biases AIN8/AIN9/AINCOM from REFOUT while ADC1 conversions continue to select external REFP1/REFN1 at AIN0/AIN1. This must be validated for REFOUT loading/noise on the assembled board. See `docs/adc-sheet03-connectivity-revB.md`.
