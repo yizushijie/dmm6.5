@@ -1,0 +1,137 @@
+# Pin-Level Net Assignment — Revision A
+
+This document converts the current architecture into a reviewable pin/net schedule. It is not a substitute for the manufacturer symbol library, schematic connectivity, ERC, or PCB review. Any item marked TBD must remain unresolved rather than being guessed.
+
+## 1. ADS1262IPWR (U301), TSSOP-28
+
+Verified package pinout against TI ADS1262 datasheet SBAS661C, Figure 6-1 / Table 6-1.
+
+| Pin | Signal | Net / connection | Notes |
+|---:|---|---|---|
+| 1 | AIN8 | NC / reserved | Do not assign until firmware mux plan requires it |
+| 2 | AIN9 | NC / reserved | Do not assign until firmware mux plan requires it |
+| 3 | AINCOM | NC / reserved | Not used as measurement return in this architecture |
+| 4 | CAPP | CAPP_CAPN | 4.7 nF C0G to pin 5 |
+| 5 | CAPN | CAPP_CAPN | 4.7 nF C0G to pin 4 |
+| 6 | AVDD | +5V_A | Local 100 nF + bulk bypass |
+| 7 | AVSS | AGND | Analog ground |
+| 8 | REFOUT | NC | Internal reference output; external reference is selected. If internal reference is enabled, fit 1 µF to AVSS per datasheet |
+| 9 | START | ADC_START | MCU PB1; define reset/default state with pull resistor |
+| 10 | CS | ADC_CS_N | MCU PA4 |
+| 11 | SCLK | ADC_SCLK | MCU PA5 |
+| 12 | DIN | ADC_MOSI | MCU PA7 |
+| 13 | DOUT/DRDY | ADC_MISO | MCU PA6 |
+| 14 | DRDY | ADC_DRDY_N | MCU PB0 interrupt input |
+| 15 | XTAL1/CLKIN | DGND | Only when using internal oscillator; verify clock-mode register setup |
+| 16 | XTAL2 | NC | Internal oscillator mode |
+| 17 | BYPASS | ADC_BYPASS | 1 µF local capacitor to DGND |
+| 18 | DGND | DGND | Digital ground |
+| 19 | DVDD | +3V3_D | Local 100 nF + bulk bypass |
+| 20 | RESET/PWDN | ADC_RESET_N | MCU PA8; add defined reset pull state |
+| 21 | AIN0 | VREF_2V5 | External ADC1 reference positive |
+| 22 | AIN1 | AGND_REF | External ADC1 reference negative |
+| 23 | AIN2 | NC / reserved | Keep unused; review analog input handling against datasheet |
+| 24 | AIN3 | NC / reserved | Keep unused; review analog input handling against datasheet |
+| 25 | AIN4 | NC / reserved | Keep unused; review analog input handling against datasheet |
+| 26 | AIN5 | NC / reserved | Keep unused; review analog input handling against datasheet |
+| 27 | AIN6 | ADC_IN_P | Selected measurement signal via DCV/DCI mux |
+| 28 | AIN7 | ADC_IN_N | VMID_2V5 measurement return via defined input network |
+
+### ADC external-reference configuration
+
+- Select external reference REFP1/REFN1 on AIN0/AIN1 using the ADS1262 REFMUX register.
+- Disable the internal reference unless another internal function requires it.
+- REFOUT (pin 8) is an output for the internal reference, not an external reference input.
+- Place 100 nF directly across the selected external reference pins (AIN0/AIN1), with a short loop.
+- The reference source should be buffered or otherwise meet the datasheet source-impedance and dynamic-current requirements.
+- CAPP-CAPN is 4.7 nF C0G; BYPASS is 1 µF to DGND.
+- In internal-oscillator mode, XTAL1/CLKIN is tied to DGND and XTAL2 is left unconnected. If a crystal/external clock is selected instead, revise both pins and firmware clock configuration together.
+
+## 2. U401 ADA4530-1ARZ — high-impedance buffer
+
+| Pin | Signal | Net |
+|---:|---|---|
+| 1 | +IN | DCV_DIV_OUT |
+| 2 | GRD | GUARD |
+| 3 | IC | V− or NC, per datasheet; do not leave ambiguous |
+| 4 | V− | AGND |
+| 5 | V+ | +12V_AFE |
+| 6 | OUT | DCV_BUF |
+| 7 | GRD | GUARD |
+| 8 | −IN | DCV_BUF (feedback) |
+
+Guard pins are driven guard outputs, not AGND. Guard copper surrounds the high-impedance input node and is not connected to the signal ground plane. The IC pin must be connected to V− or left unconnected per ADI datasheet. Confirm the selected supply and input common-mode range across every range.
+
+## 3. U402 AD8628ARZ — DCV gain/offset stage
+
+The intended four-resistor differential/level-shift topology is:
+
+- R1: VZERO -> U402 −IN
+- Rf: U402 OUT -> U402 −IN
+- R3: DCV_BUF -> U402 +IN
+- R4: VMID_2V5 -> U402 +IN
+- Ratio condition: Rf/R1 = R4/R3 = G
+- Ideal transfer: VOUT = VMID_2V5 + G × (DCV_BUF − VZERO)
+
+This topology must be checked for loading and resistor-network source impedance. Use matched ratio networks or calibrated precision resistors; do not assume independent 0.1% resistors meet a 100 ppm ratio target.
+
+## 4. U501 INA190A1IDDFR — DCI shunt amplifier
+
+| Pin | Signal | Net |
+|---:|---|---|
+| 1 | VS | +5V_A |
+| 2 | ENABLE | CURRENT_AMP_EN, with hardware default-off pull-down |
+| 3 | REF | VMID_2V5 |
+| 4 | GND | AGND / DCI analog return reference |
+| 5 | OUT | CURRENT_AMP_OUT |
+| 6 | NC | No connect |
+| 7 | IN+ | SHUNT_KELVIN_HI |
+| 8 | IN− | SHUNT_KELVIN_LO |
+
+Shunt high-current terminals and Kelvin sense traces are separate. Verify input common-mode range, current direction, device gain accuracy, output swing, and DCI return isolation requirements.
+
+## 5. MCU signal assignment (STM32G474RET6, U701)
+
+These are the current logical GPIO assignments. Confirm each physical pin and alternate-function mapping against the exact LQFP64 datasheet/package before symbol release.
+
+| MCU pin | Function / net |
+|---|---|
+| PA4 | ADC_CS_N |
+| PA5 | ADC_SCLK |
+| PA6 | ADC_MISO |
+| PA7 | ADC_MOSI |
+| PB0 | ADC_DRDY_N |
+| PB1 | ADC_START |
+| PA8 | ADC_RESET_N |
+| PC0 / PC1 / PC2 | RANGE_A0 / RANGE_A1 / RANGE_A2 |
+| PC3 | RELAY_MASTER_EN |
+| PC7 / PC8 | MODE_V / MODE_I |
+| PC9 | CURRENT_AMP_EN |
+| PB2 / PB3 | RELAY_SET_CMD / RELAY_RESET_CMD |
+| PB8 / PB9 | I2C_SCL / I2C_SDA |
+| PA13 / PA14 | SWDIO / SWCLK |
+| PB12 | TFT_CS_N |
+| PB13 / PB14 / PB15 | TFT_SCLK / TFT_MISO / TFT_MOSI |
+| PB10 / PB11 | TFT_DC / TFT_RESET_N |
+| PC6 | TFT_BL_EN |
+
+Do not use PB3 for an unrelated function if SWO debug output is required. Ensure relay outputs are hardware pulled to their inactive state during reset and boot.
+
+## 6. DCV / DCI shared ADC path
+
+- DCV_OUT -> K_ADC_V -> ADC_IN_P.
+- CURRENT_AMP_OUT -> K_ADC_I -> ADC_IN_P.
+- K_ADC_V and K_ADC_I are a single mutually-exclusive, break-before-make function.
+- ADC_IN_N is referenced to VMID_2V5 through the intended input network.
+- Firmware mode bits are not the sole interlock. Hardware must prevent both paths from closing simultaneously.
+
+## 7. Open items before freezing this pin schedule
+
+1. Verify all U301 unused analog input treatment and exact selected input mux register settings against the complete datasheet and noise/EMI requirements.
+2. Verify all U301 power, ground, bypass and reference decoupling placements.
+3. Verify U401 +12V_AFE regulator/protection and absolute maximum input/output limits under faults.
+4. Recalculate DCV input impedance including every parallel path, protection leakage and relay off-state leakage.
+5. Complete all DCV divider, VZERO and gain relay pole-by-pole truth tables.
+6. Verify the exact INA190 package suffix/pin-1 orientation and shunt common-mode.
+7. Verify STM32G474RET6 LQFP64 pin map and boot/debug interactions.
+8. Create KiCad symbol instances and wires from this approved net schedule, then run ERC and inspect the exported netlist.
