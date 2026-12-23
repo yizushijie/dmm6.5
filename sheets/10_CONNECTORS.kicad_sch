@@ -1,0 +1,35 @@
+(kicad_sch
+  (version 20250114)
+  (generator "chatgpt")
+  (uuid "beb7a0de-400b-471e-8ebb-2568c496602c")
+  (paper "A3")
+  (title_block
+    (title "Precision DMM 6.5 — CONNECTORS")
+    (date "2026-12-23")
+    (rev "Draft A")
+    (company "Engineering draft — not released for fabrication")
+  )
+  (lib_symbols)
+  (text "CONNECTORS — DESIGN BLOCK DRAFT"
+    (exclude_from_sim no)
+    (at 35 30 0)
+    (effects (font (size 2.5 2.5) (bold yes)) (justify left top))
+    (uuid "fdc4f31d-2eb8-494e-9215-90c1d7ef06d1")
+  )
+  (text "12V power, DCV HI/LO, DCI HI/LO, USB-C, SWD, TFT and ADC debug headers. USB VBUS must not connect directly to +12V."
+    (exclude_from_sim no)
+    (at 35 42 0)
+    (effects (font (size 1.6 1.6)) (justify left top))
+    (uuid "bd706d22-b2e5-4cbf-9d3f-f6867e61114e")
+  )
+  (text "STATUS: Functional block allocation only. Component symbols, pin-level wires, ERC and netlist verification are not yet complete."
+    (exclude_from_sim no)
+    (at 35 58 0)
+    (effects (font (size 1.4 1.4)) (justify left top))
+    (uuid "f88bc238-2fd2-44d8-a425-50884c87764c")
+  )
+  (sheet_instances
+    (path "/8a1b7e5c-6a11-4d71-9d21-000000000001/8e6957ab-a265-4003-ad92-74782beeac09" (page "11"))
+  )
+  (embedded_fonts no)
+)
