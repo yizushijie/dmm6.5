@@ -1,0 +1,35 @@
+(kicad_sch
+  (version 20250114)
+  (generator "chatgpt")
+  (uuid "9de916b8-fa69-4391-9e19-09500e715ca4")
+  (paper "A3")
+  (title_block
+    (title "Precision DMM 6.5 — REFERENCE")
+    (date "2026-12-23")
+    (rev "Draft A")
+    (company "Engineering draft — not released for fabrication")
+  )
+  (lib_symbols)
+  (text "REFERENCE — DESIGN BLOCK DRAFT"
+    (exclude_from_sim no)
+    (at 35 30 0)
+    (effects (font (size 2.5 2.5) (bold yes)) (justify left top))
+    (uuid "1c1ba272-68a7-4330-b9d0-2fab497cd5a9")
+  )
+  (text "ADR4525BRZ 2.5V reference. Separate buffered VREF_2V5 and VMID_2V5 nets. Never short the reference output and signal midpoint."
+    (exclude_from_sim no)
+    (at 35 42 0)
+    (effects (font (size 1.6 1.6)) (justify left top))
+    (uuid "7f854dc0-3d7c-4905-a17a-70e988c67069")
+  )
+  (text "STATUS: Functional block allocation only. Component symbols, pin-level wires, ERC and netlist verification are not yet complete."
+    (exclude_from_sim no)
+    (at 35 58 0)
+    (effects (font (size 1.4 1.4)) (justify left top))
+    (uuid "f81c3ea1-b846-40aa-9be1-c2c73edc5727")
+  )
+  (sheet_instances
+    (path "/8a1b7e5c-6a11-4d71-9d21-000000000001/35885072-39a9-4117-a3a2-1ed325fe71ac" (page "3"))
+  )
+  (embedded_fonts no)
+)
