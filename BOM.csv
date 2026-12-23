@@ -16,3 +16,9 @@ Q613A-Q617B,AO3400A,AO3400A,10,Low-side relay coil MOSFET drivers,Preliminary
 U901,Protection network,TBD,1,DCV/DCI input protection devices,Not selected
 RSHUNT,Precision shunts,TBD,5,Four-terminal current shunts,Select by burden/thermal budget
 RHV,High-voltage divider resistors,TBD,As required,Low-TC voltage-rated resistor chain,Not selected
+U403,AD8628,AD8628ARZ,1,Buffer selected VZERO divider before gain network,Add to design
+K601-K604,Low-leakage reed relay,TBD,4,Select one DCV high-impedance divider tap,MPN selection required; insulation/leakage critical
+K605-K608,Precision signal relay,TBD,4,Select one VZERO divider output,MPN selection required; low thermal EMF
+K609-K611,DPST precision signal relay,TBD,3,Switch paired Rf and R4 gain resistors,MPN selection required; low thermal EMF
+K612,DPDT latching signal relay,TBD,1,Physical break-before-make DCV/DCI ADC input selector,MPN and coil driver verification required
+K613-K617,High-current range relay,TBD,5,Select DCI shunt path,Do not freeze 2A-rated TX2SA without derating; choose adequate continuous-current margin
