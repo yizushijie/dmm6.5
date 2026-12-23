@@ -1,0 +1,35 @@
+(kicad_sch
+  (version 20250114)
+  (generator "chatgpt")
+  (uuid "49063cfe-10d5-49fb-948f-ff36f0813e62")
+  (paper "A3")
+  (title_block
+    (title "Precision DMM 6.5 — DCV INPUT")
+    (date "2026-12-23")
+    (rev "Draft A")
+    (company "Engineering draft — not released for fabrication")
+  )
+  (lib_symbols)
+  (text "DCV INPUT — DESIGN BLOCK DRAFT"
+    (exclude_from_sim no)
+    (at 35 30 0)
+    (effects (font (size 2.5 2.5) (bold yes)) (justify left top))
+    (uuid "157f61a7-d7af-4eb7-b36e-80dd8abcdf8f")
+  )
+  (text "10MΩ target input impedance. Protected high-voltage divider and ADA4530-1 guarded buffer; AD8628 gain/offset stage. Divider and guard leakage require validation."
+    (exclude_from_sim no)
+    (at 35 42 0)
+    (effects (font (size 1.6 1.6)) (justify left top))
+    (uuid "bc0c1e29-fee3-45be-a433-ddcabc443630")
+  )
+  (text "STATUS: Functional block allocation only. Component symbols, pin-level wires, ERC and netlist verification are not yet complete."
+    (exclude_from_sim no)
+    (at 35 58 0)
+    (effects (font (size 1.4 1.4)) (justify left top))
+    (uuid "a345c77e-43b3-4b51-8316-bbdeba0f9c45")
+  )
+  (sheet_instances
+    (path "/8a1b7e5c-6a11-4d71-9d21-000000000001/4ef40e0f-f29b-49a2-9d9e-fd5380cf95b6" (page "5"))
+  )
+  (embedded_fonts no)
+)
