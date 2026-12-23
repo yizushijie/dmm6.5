@@ -32,3 +32,11 @@ KiCad hardware design project for a six-and-a-half-digit DC voltage and DC curre
 The 100 ppm accuracy target is not yet verified. The ±200 V range is intended only for suitably protected, low-energy laboratory DC measurements. It is not intended for mains measurement, and no CAT safety rating is claimed.
 
 The relay matrix, ADC channel selection, high-impedance leakage behavior, protection coordination, and complete ERC/DRC checks must be validated before fabrication.
+
+
+## Current repository status (2026-12-23)
+
+- Added a KiCad project file and a ten-sheet top-level hierarchy with per-sheet functional design-block notes.
+- Added relay-matrix, accuracy/calibration, firmware sequencing, and hardware release-checklist documents.
+- IMPORTANT: the ten KiCad schematic pages are annotated functional block drafts, not yet pin-level electrical schematics. They contain no released component-symbol wiring and have not passed KiCad ERC.
+- A production PCB and schematic-derived PDF have not yet been generated. The PDF must be exported from the validated schematic using KiCad CLI.
