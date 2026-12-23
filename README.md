@@ -56,6 +56,13 @@ The relay matrix, ADC channel selection, high-impedance leakage behavior, protec
 - U202 and U203 are separate unity-gain buffers driven from REF_RAW; VREF_2V5 and VMID_2V5 remain separate output nets despite equal nominal voltage.
 - The design remains a pin-level connectivity specification, not a symbol-wired KiCad sheet or ERC-approved release.
 
+## DCV sheet electrical review (Rev B)
+
+- Added docs/dcv-sheet04-connectivity-revB.md with the fixed 1GΩ divider string, nominal 10MΩ input impedance network, K601–K608 tap/zero selection, U401 ADA4530-1, U402/U403 AD8628 pin maps, gain resistors and K612 ADC routing.
+- Verified ADA4530-1 pin 3 IC handling and input common-mode range against ADI Rev D. The +12V_AFE design provides a 0–10.5V specified input range, covering the planned 0.70–4.08V tap nodes.
+- Protection series impedance must be included in the final 10MΩ input-impedance calculation; final high-voltage protection parts and relay MPNs remain open.
+- This remains a pin-level design specification; the KiCad sheet is not yet symbol-wired or ERC-approved.
+
 ## Critical design constraints
 
 - DCI input is not galvanically isolated. INA190 common-mode must remain within its specified −0.2 V to +40 V range relative to AGND.
