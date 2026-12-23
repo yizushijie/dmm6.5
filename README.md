@@ -50,6 +50,12 @@ The relay matrix, ADC channel selection, high-impedance leakage behavior, protec
 - `docs/relay-contact-truth-table-revB.md`: revised K601–K617 relay functional allocation and one-hot mode/range table.
 - BOM updated for U403 VZERO buffer and relay functions.
 
+## Reference sheet electrical review (Rev A)
+
+- Added `docs/reference-sheet02-connectivity-revA.md` with ADR4525BRZ and both OPA388IDR SOIC-8 pin-by-pin connections, reference/midpoint net separation, decoupling and layout notes.
+- U202 and U203 are separate unity-gain buffers driven from REF_RAW; VREF_2V5 and VMID_2V5 remain separate output nets despite equal nominal voltage.
+- The design remains a pin-level connectivity specification, not a symbol-wired KiCad sheet or ERC-approved release.
+
 ## Critical design constraints
 
 - DCI input is not galvanically isolated. INA190 common-mode must remain within its specified −0.2 V to +40 V range relative to AGND.
