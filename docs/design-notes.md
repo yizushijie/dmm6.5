@@ -1,0 +1,80 @@
+# Precision DMM 6.5 — System Design Notes
+
+## Confirmed requirements
+
+| Item | Target |
+|---|---|
+| DC voltage ranges | ±200 mV, ±2 V, ±20 V, ±100 V, ±200 V |
+| DCV input impedance | 10 MΩ |
+| DCV accuracy | 100 ppm target; not yet demonstrated |
+| DC current ranges | ±200 µA, ±2 mA, ±20 mA, ±200 mA, ±2 A |
+| DCI return | Floating input arrangement; not galvanically isolated |
+| Input supply | +12 V DC |
+| MCU | STM32G474RET6 |
+| ADC | ADS1262IPWR |
+| Reference | ADR4525BRZ, 2.5 V |
+| Display | 2.4-inch ILI9341 SPI TFT, module pinout to be verified |
+
+## Planned hierarchy
+
+1. POWER
+2. REFERENCE
+3. ADC
+4. DCV_INPUT
+5. DCI_INPUT
+6. RANGE_SWITCH
+7. MCU
+8. DISPLAY
+9. PROTECTION
+10. CONNECTORS
+
+## Architecture decisions
+
+- Use a single ADS1262 measurement ADC and a mutually exclusive analog input selector.
+- ADC differential input is ADC_IN_P / ADC_IN_N. The selected DCV_OUT or CURRENT_AMP_OUT feeds ADC_IN_P; ADC_IN_N is referenced to VMID_2V5 for bipolar signal encoding.
+- AIN0/AIN1 are reserved for the external 2.5 V reference pair.
+- The 2.5 V precision reference and 2.5 V signal midpoint are separately buffered nets. Do not short VREF_2V5 and VMID_2V5 together.
+- DCV front end uses a high-impedance divider and guarded electrometer buffer. The 1 GΩ network requires careful PCB cleanliness, guarding, humidity control, and leakage validation.
+- DCV_LO is referenced to AGND in the current architecture; DCV is therefore not an isolated/floating measurement input.
+- DCI uses Kelvin-connected shunts and a current-sense amplifier. The floating return arrangement is not galvanic isolation.
+- Relay changes must occur with ADC conversions stopped and, for current ranges, with the measured current removed or safely interrupted.
+
+## DCV divider starting values
+
+The following are theoretical starting values for the divider ratio, not a released precision resistor BOM:
+
+| Range | Kp | RT | RB |
+|---|---:|---:|---:|
+| ±200 mV | 0.4 | 600 MΩ | 400 MΩ |
+| ±2 V | 0.4 | 600 MΩ | 400 MΩ |
+| ±20 V | 0.08 | 920 MΩ | 80 MΩ |
+| ±100 V | 0.016 | 984 MΩ | 16 MΩ |
+| ±200 V | 0.008 | 992 MΩ | 8 MΩ |
+
+The parallel 10.101 MΩ input resistor and the divider's effective input resistance must be included in the final impedance calculation. The resistor chain must be implemented with voltage-rated series elements and verified for voltage coefficient, leakage, temperature coefficient, and power.
+
+## DCI shunt starting values
+
+For 80 mV full-scale shunt drop:
+
+| Range | Nominal shunt | Dissipation at full scale |
+|---|---:|---:|
+| 200 µA | 400 Ω | 16 µW |
+| 2 mA | 40 Ω | 160 µW |
+| 20 mA | 4 Ω | 1.6 mW |
+| 200 mA | 0.4 Ω | 16 mW |
+| 2 A | 0.04 Ω | 160 mW |
+
+Use four-terminal/Kelvin shunts. The 2 A shunt should have substantial power and thermal margin; 1–2 W is the initial mechanical target, subject to thermal and burden-voltage verification.
+
+## Accuracy and calibration
+
+100 ppm is a system target, not a guaranteed result of the present component selection. The ADR4525B initial tolerance, resistor ratio errors, thermal EMFs, relay contact behavior, amplifier offset/drift, ADC noise/linearity, leakage, and calibration uncertainty must all be included. A multi-point calibration procedure and uncertainty budget are mandatory.
+
+## Safety limitations
+
+The ±200 V range is for appropriately protected, low-energy laboratory DC measurements only. It is not a mains input. No CAT rating or compliance claim is made. Protection spacing, creepage/clearance, fuse interrupt rating, resistor voltage ratings, enclosure, and transient behavior require a separate safety review before connection to hazardous circuits.
+
+## Release status
+
+This repository currently contains architecture and planning documentation. The actual KiCad symbol-level schematic, footprints, PCB, and generated PDF are not yet released. Do not fabricate from this document alone.
