@@ -1,0 +1,35 @@
+(kicad_sch
+  (version 20250114)
+  (generator "chatgpt")
+  (uuid "b468d777-12b3-48ec-a33a-db75c240dc88")
+  (paper "A3")
+  (title_block
+    (title "Precision DMM 6.5 — DISPLAY")
+    (date "2026-12-23")
+    (rev "Draft A")
+    (company "Engineering draft — not released for fabrication")
+  )
+  (lib_symbols)
+  (text "DISPLAY — DESIGN BLOCK DRAFT"
+    (exclude_from_sim no)
+    (at 35 30 0)
+    (effects (font (size 2.5 2.5) (bold yes)) (justify left top))
+    (uuid "e50782be-5dd8-4989-970f-10b8aee8d4b0")
+  )
+  (text "2.4-inch ILI9341 SPI TFT, 240x320. Verify actual module pinout, backlight current and onboard regulator before connecting."
+    (exclude_from_sim no)
+    (at 35 42 0)
+    (effects (font (size 1.6 1.6)) (justify left top))
+    (uuid "39056b8d-1c9b-4fdb-83f9-41cbf9ee7a9c")
+  )
+  (text "STATUS: Functional block allocation only. Component symbols, pin-level wires, ERC and netlist verification are not yet complete."
+    (exclude_from_sim no)
+    (at 35 58 0)
+    (effects (font (size 1.4 1.4)) (justify left top))
+    (uuid "a5a96539-27e2-4ac2-aa20-582eadcfb774")
+  )
+  (sheet_instances
+    (path "/8a1b7e5c-6a11-4d71-9d21-000000000001/1d814ddb-c7b9-4c09-b9b1-9df20b4b09a7" (page "9"))
+  )
+  (embedded_fonts no)
+)
