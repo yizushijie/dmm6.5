@@ -40,3 +40,20 @@ The relay matrix, ADC channel selection, high-impedance leakage behavior, protec
 - Added relay-matrix, accuracy/calibration, firmware sequencing, and hardware release-checklist documents.
 - IMPORTANT: the ten KiCad schematic pages are annotated functional block drafts, not yet pin-level electrical schematics. They contain no released component-symbol wiring and have not passed KiCad ERC.
 - A production PCB and schematic-derived PDF have not yet been generated. The PDF must be exported from the validated schematic using KiCad CLI.
+
+
+## Additional engineering work committed
+
+- `docs/pin-level-netlist-revA.md`: ADS1262 TSSOP-28 pin schedule, ADA4530-1 and INA190 package pin mapping, MCU logical nets.
+- `docs/dcv-resistor-network-design.md`: 1 GΩ selectable-tap divider string and 10 MΩ input impedance calculation.
+- `docs/dci-shunt-input-design.md`: five shunt values, INA190 connections, burden and common-mode limitations.
+- `docs/relay-contact-truth-table-revB.md`: revised K601–K617 relay functional allocation and one-hot mode/range table.
+- BOM updated for U403 VZERO buffer and relay functions.
+
+## Critical design constraints
+
+- DCI input is not galvanically isolated. INA190 common-mode must remain within its specified −0.2 V to +40 V range relative to AGND.
+- K601–K604 require very high insulation resistance and very low leakage; exact reed relay MPNs remain open.
+- K613–K617 current-path relay parts are not frozen. A 2 A nominal contact rating is not accepted without continuous-current and fault-current derating.
+- The relay truth table is functionally allocated but has not yet been converted into verified pin-level coil/contact wiring.
+- The KiCad schematic sheets remain annotated architecture drafts; no pin-level component symbols/wires, ERC-approved netlist, PCB or PDF are released yet.
