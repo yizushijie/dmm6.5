@@ -129,3 +129,8 @@ The power-sheet specification is `docs/power-sheet01-connectivity-revB.md`. The 
 - DISPLAY Rev C includes the verified STM32G474RET6 LQFP64 SPI2/control pad map; exact TFT module remains TBD.
 - PROTECTION Rev B references the corrected DCV terminal input impedance network, but final fuse/clamp/energy qualification is still open.
 - CONNECTORS Rev B includes SWD, optional USB data and TFT MCU pad mapping; mechanical connector selection and USB VBUS sensing remain open.
+
+
+## Schematic conversion Rev A ground/power naming
+
+The converted KiCad pages use a single electrical `GND` net for analog, digital and power returns, with controlled return-current routing in PCB placement. DCI_LO remains separate/floating relative to GND. The protected +12V rail is named `+12V_AFE`; U103 PG is unused/NC and U104 PG is the relay power-good monitor.
