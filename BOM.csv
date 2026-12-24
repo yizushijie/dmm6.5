@@ -68,6 +68,13 @@ C131,10uF,X7R 10V,1,TPS62163 input capacitor,Place close to VIN/PGND
 C132/C133,22uF,X7R 10V,2,TPS62163 output capacitors,Effective capacitance to be verified
 R101,100k 1%,Precision resistor,1,TPS54302 output feedback upper resistor,Rev B preliminary
 R102,10.2k 1%,Precision resistor,1,TPS54302 output feedback lower resistor,Rev B preliminary; yields about 6.439V using 0.596V typical VFB
+C201,100nF,X7R 16V,1,ADR4525 VIN high-frequency bypass,Rev B
+C202,1uF,Low-leakage ceramic 10V,1,ADR4525 VOUT minimum stability capacitor,Required; place adjacent to U201
+C203/C204,100nF,X7R 10V,2,OPA388 local supply decoupling,Required; one per buffer
+C205,1uF,X7R 10V,1,ADR4525 VIN transient bypass,Rev B added in parallel with C201
+C308,100nF,C0G 10V,1,ADS1262 external reference differential bypass,Place directly across AIN0/REFP1 and AIN1/REFN1
+R202,0R,0603 jumper,1,Optional VREF buffer output isolation tuning position,Default 0R or DNP pending OPA388 capacitive-load test
+R203,100k 0.1%,Precision resistor,1,ADS1262 external reference fail-safe bias across reference pins,Rev B; verify REF_ALM behavior and loading
 F101,Input fuse,TBD,1,+12V input protection fuse,Select voltage current interrupt and time-current ratings after adapter/fault analysis
 Q101,Reverse-polarity MOSFET,TBD,1,+12V input reverse-polarity protection,Select VDS SOA RDSon and gate protection
 D101,TVS diode,TBD,1,+12V input transient clamp,Select VRWM clamping voltage pulse power and coordination with fuse
