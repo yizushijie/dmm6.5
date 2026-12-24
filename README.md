@@ -102,3 +102,11 @@ The relay matrix, ADC channel selection, high-impedance leakage behavior, protec
 - Added `docs/display-sheet08-connectivity-revB.md` with the ILI9341-compatible SPI TFT logical GPIO mapping, provisional 2×5 connector, conditional AO3400A backlight switch, decoupling, optional SPI damping and firmware scheduling requirements.
 - The exact 2.4-inch TFT module is not selected. Module supply voltage, connector pinout, onboard regulator/level shifting and backlight current-limiting topology must be verified from the chosen module datasheet before PCB release.
 - Display refresh must not block ADS1262 DRDY servicing. The display sheet remains a pin-level specification; no symbol-wired KiCad page or ERC-approved netlist is claimed.
+
+
+## PROTECTION sheet electrical review (Rev A, 2026-12-24)
+
+- Added `docs/protection-sheet09-connectivity-revA.md` defining DCV input protection zones, conditional low-leakage clamp locations, ADC secondary protection, DCI fuse/shunt protection requirements, layout rules and validation gates.
+- The proposed 10×1kΩ DCV series string is a preliminary placeholder only. Its effect on the complete divider transfer function and 10MΩ input impedance must be recalculated before release.
+- Fuse and clamp MPNs remain unselected because leakage, burden voltage, DC interrupt rating, transient energy and thermal constraints are not yet specified.
+- The ±200V range remains low-energy laboratory DC only. No mains measurement or CAT safety rating is claimed. This is not an ERC-approved symbol-wired KiCad page.
