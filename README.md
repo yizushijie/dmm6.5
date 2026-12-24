@@ -95,3 +95,10 @@ The relay matrix, ADC channel selection, high-impedance leakage behavior, protec
 - Added U702 EEPROM and I2C pull-up/decoupling entries to the BOM.
 - Previous direct range GPIO and latching relay SET/RESET assumptions are superseded by the Rev C serial relay architecture and MCU Rev B document.
 - Exact STM32 LQFP64 physical pad numbers and alternate-function mapping remain to be verified against the selected datasheet/package before the KiCad symbol is wired. The KiCad MCU page is still a functional block draft, not ERC-approved.
+
+
+## DISPLAY sheet electrical review (Rev B, 2026-12-24)
+
+- Added `docs/display-sheet08-connectivity-revB.md` with the ILI9341-compatible SPI TFT logical GPIO mapping, provisional 2×5 connector, conditional AO3400A backlight switch, decoupling, optional SPI damping and firmware scheduling requirements.
+- The exact 2.4-inch TFT module is not selected. Module supply voltage, connector pinout, onboard regulator/level shifting and backlight current-limiting topology must be verified from the chosen module datasheet before PCB release.
+- Display refresh must not block ADS1262 DRDY servicing. The display sheet remains a pin-level specification; no symbol-wired KiCad page or ERC-approved netlist is claimed.
