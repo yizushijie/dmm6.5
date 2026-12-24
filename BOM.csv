@@ -47,8 +47,8 @@ RSHUNT_2MA,40R 0.1%,Four-terminal precision shunt TBD,1,±2mA current range shun
 RSHUNT_20MA,4R 0.1%,Four-terminal precision shunt TBD,1,±20mA current range shunt,Power and TCR qualification required
 RSHUNT_200MA,0.4R 0.1%,Four-terminal precision shunt TBD,1,±200mA current range shunt,Power and TCR qualification required
 RSHUNT_2A,0.04R 0.1%,Four-terminal high-current shunt TBD,1,±2A current range shunt,Continuous current and thermal qualification required
-K601-K604,Low-leakage reed relay,TBD,4,Select one DCV high-impedance divider tap,MPN selection required; insulation/leakage critical
-K605-K608,Precision signal relay,TBD,4,Select one VZERO divider output,MPN selection required; low thermal EMF
+K601-K604,SPDT low-leakage reed relay,TBD,4,Select one DCV high-impedance divider tap; COM/NO used and NC left open,MPN selection required; insulation/leakage critical
+K605-K608,SPDT precision signal relay,TBD,4,Select one VZERO divider output; COM/NO used and NC left open,MPN selection required; low thermal EMF
 K609-K611,DPST precision signal relay,TBD,3,Switch paired Rf and R4 gain resistors,MPN selection required; low thermal EMF
 K612,SPDT break-before-make relay,TBD,1,ADC input selector: NC=DCI output and NO=DCV output,Verify power-off fail-safe state, contact rating and physical pinout
 K613-K617,DPST current/Kelvin range relay,TBD,5,Select DCI shunt branch with separate current and Kelvin-sense poles,MPN TBD; K617 requires continuous-current and fault-current margin; contact pinout TBD
