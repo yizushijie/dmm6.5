@@ -11,7 +11,7 @@ U402,AD8628,AD8628ARZ,1,Precision DCV gain/offset stage,Preliminary
 U501,INA190A1,INA190A1IDDFR,1,Current shunt amplifier gain 25 V/V,Preliminary
 U701,STM32G474RET6,STM32G474RET6,1,Main MCU,Preliminary
 U801,ILI9341 TFT module,Module dependent,1,2.4-inch 240x320 SPI display,Module pinout TBD
-K613-K617,TX2SA-LT-5V-TH,TX2SA-LT-5V-TH,5,DPDT dual-coil latching relay for current ranges,Verify exact coil/contact suffix
+K613-K617,Current-path relay,TBD,5,Current shunt selection relays; K617 requires substantial margin above 2 A,MPN TBD; verify DC current/fault rating/contact resistance/thermal EMF
 Q613A-Q617B,AO3400A,AO3400A,10,Low-side relay coil MOSFET drivers,Preliminary
 U901,Protection network,TBD,1,DCV/DCI input protection devices,Not selected
 RSHUNT,Precision shunts,TBD,5,Four-terminal current shunts,Select by burden/thermal budget
@@ -21,4 +21,4 @@ K601-K604,Low-leakage reed relay,TBD,4,Select one DCV high-impedance divider tap
 K605-K608,Precision signal relay,TBD,4,Select one VZERO divider output,MPN selection required; low thermal EMF
 K609-K611,DPST precision signal relay,TBD,3,Switch paired Rf and R4 gain resistors,MPN selection required; low thermal EMF
 K612,DPDT latching signal relay,TBD,1,Physical break-before-make DCV/DCI ADC input selector,MPN and coil driver verification required
-K613-K617,High-current range relay,TBD,5,Select DCI shunt path,Do not freeze 2A-rated TX2SA without derating; choose adequate continuous-current margin
+K613-K617,High-current range relay,TBD,5,Select one DCI shunt branch,MPN TBD; K617 requires continuous-current and fault-current margin; contact pinout TBD
