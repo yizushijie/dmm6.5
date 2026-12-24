@@ -12,7 +12,6 @@ U501,INA190A1,INA190A1IDDFR,1,Current shunt amplifier gain 25 V/V,Preliminary
 U701,STM32G474RET6,STM32G474RET6,1,Main MCU,Preliminary
 U801,ILI9341 TFT module,Module dependent,1,2.4-inch 240x320 SPI display,Module pinout TBD
 K613-K617,Current-path relay,TBD,5,Current shunt selection relays; K617 requires substantial margin above 2 A,MPN TBD; verify DC current/fault rating/contact resistance/thermal EMF
-Q613A-Q617B,AO3400A,AO3400A,10,Low-side relay coil MOSFET drivers,Preliminary
 U901,Protection network,TBD,1,DCV/DCI input protection devices,Not selected
 RSHUNT,Precision shunts,TBD,5,Four-terminal current shunts,Select by burden/thermal budget
 RHV,High-voltage divider resistors,TBD,As required,Low-TC voltage-rated resistor chain,Not selected
@@ -22,3 +21,10 @@ K605-K608,Precision signal relay,TBD,4,Select one VZERO divider output,MPN selec
 K609-K611,DPST precision signal relay,TBD,3,Switch paired Rf and R4 gain resistors,MPN selection required; low thermal EMF
 K612,DPDT latching signal relay,TBD,1,Physical break-before-make DCV/DCI ADC input selector,MPN and coil driver verification required
 K613-K617,High-current range relay,TBD,5,Select one DCI shunt branch,MPN TBD; K617 requires continuous-current and fault-current margin; contact pinout TBD
+
+U601-U603,74HC595D,74HC595D,3,Serial relay command registers,Preliminary; verify package/timing
+U604-U606,ULN2803A,ULN2803A,3,Relay coil sink drivers,Preliminary; verify coil current and dissipation
+R601,10k,10k,1,Relay shift-register output-enable pull-up,Preliminary
+C601-C603,100nF,100nF,3,Relay driver logic decoupling,Required
+C604,100-470uF,TBD,1,Relay rail bulk capacitor,Value TBD after coil selection
+K601-K617,Relay matrix,TBD,17,Normally-open non-latching relay baseline,Exact MPN/coil/contact pinout TBD
