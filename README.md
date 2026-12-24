@@ -91,9 +91,9 @@ The relay matrix, ADC channel selection, high-impedance leakage behavior, protec
 
 ## MCU sheet electrical review (Rev B, 2026-12-24)
 
-- Added docs/mcu-sheet07-connectivity-revB.md with STM32G474RET6 logical GPIO assignment, ADC and TFT interfaces, Rev C relay serial control, 24LC256 calibration EEPROM, SWD, reset/boot and clock requirements.
+- Added docs/mcu-sheet07-connectivity-revC.md with verified STM32G474RET6 LQFP64 pad numbers, SPI1/SPI2/I2C3 mappings, BOOT0-safe EEPROM interface, relay control, SWD, reset and clock requirements.
 - Added U702 EEPROM and I2C pull-up/decoupling entries to the BOM.
-- Previous direct range GPIO and latching relay SET/RESET assumptions are superseded by the Rev C serial relay architecture and MCU Rev B document.
+- Previous direct range GPIO and latching relay SET/RESET assumptions are superseded by the Rev C serial relay architecture and MCU Rev C document.
 - Exact STM32 LQFP64 physical pad numbers and alternate-function mapping remain to be verified against the selected datasheet/package before the KiCad symbol is wired. The KiCad MCU page is still a functional block draft, not ERC-approved.
 
 
