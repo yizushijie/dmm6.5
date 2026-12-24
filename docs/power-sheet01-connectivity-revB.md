@@ -37,7 +37,7 @@ The device is a synchronous buck with integrated MOSFETs and 3A nominal capabili
 Feedback calculation using nominal VFB=0.596V:
 - R101 (top, +6V4_AUX to FB) = 100kΩ, 1%.
 - R102 (bottom, FB to PGND_POWER) = 10.2kΩ, 1%.
-- VOUT = 0.6 × (1 + 100k/10.2k) = 6.207V nominal.
+- VOUT = 0.596 × (1 + 100k/10.2k) = 6.439V nominal.
 
 The current TI DDC package pinout is GND=1, SW=2, VIN=3, FB=4, EN=5, BOOT=6. EN is internally biased to enable when left floating; never tie it directly to +12V because the recommended EN operating maximum is 5.5V. These are starting values; validate actual feedback reference, resistor tolerance, output tolerance, inductor ripple/current rating, loop stability, and transient response against the current TPS54302 datasheet. Select L101 saturation current with margin above peak inductor current. Initial capacitor population: C102/C103=10uF each at VIN; C104/C105=22uF each at output; exact dielectric, voltage derating, ESR and layout require verification.
 
