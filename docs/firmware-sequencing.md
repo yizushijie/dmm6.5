@@ -49,6 +49,13 @@ A measured 250 ms interval between DRDY falling edges means the observed ready-e
 ## MCU / EEPROM / relay-control Rev B update (2026-12-24)
 
 - U701 logical GPIO allocation and startup/reset/clock/SWD requirements are documented in docs/mcu-sheet07-connectivity-revB.md.
-- U702 24LC256-I/SN is added for calibration data: A0/A1/A2=DGND, WP=DGND, SDA/SCL=PB9/PB8 with 4.7k pull-ups, VCC=+3V3_D.
+- U702 24LC256-I/SN is added for calibration data: A0/A1/A2=DGND, WP=DGND, SDA/SCL=PC9/PC8 (I2C3 AF8) with 4.7k pull-ups, VCC=+3V3_D.
 - Startup assumes normally-open non-latching relay baseline: hardware /OE pull-up disables outputs; firmware shifts/latches all-zero and waits for release before enabling any range. Old SET/RESET coil pulse instructions are superseded.
 - Verify exact STM32 LQFP64 pad numbers and alternate functions before symbol release; logical GPIO mapping alone is not a verified physical pinout.
+
+
+## MCU pinout Rev C correction (2026-12-24)
+
+- U701 is STM32G474RET6 LQFP64. Physical pad numbers and AF mappings are recorded in `docs/mcu-sheet07-connectivity-revC.md`.
+- PB8 is PB8-BOOT0 (pad 61), so the EEPROM I2C bus is moved to PC8/PC9 using I2C3 AF8. Keep PB8 at its 10kΩ BOOT0 pulldown and do not attach I2C pull-ups.
+- PB6 (pad 59)=CURRENT_AMP_EN; PB7 (pad 60)=MODE_I. PC8 (pad 40)=I2C3_SCL; PC9 (pad 41)=I2C3_SDA. Update CubeMX, firmware and KiCad together.
