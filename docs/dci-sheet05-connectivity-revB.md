@@ -1,4 +1,4 @@
-# DCI Sheet 05 — Pin-Level Connectivity, Revision B
+# DCI Sheet 05 — Pin-Level Connectivity, Revision C
 
 ## 1. Scope and signal definition
 
@@ -102,7 +102,7 @@ Do not enable U501 or start ADC conversion until the selected DCI shunt relay an
 8. Close K612 to the current path.
 9. Restart ADC conversions, wait for digital filter settling and discard initial samples.
 
-On MCU reset/brownout, relay control outputs must default inactive. Latching relays retain their last state without power, so firmware must explicitly establish a known safe relay state before enabling the measurement path.
+On MCU reset/brownout, relay control outputs must default inactive. The current relay baseline is normally-open, single-coil, non-latching; loss of coil power is intended to open the selected contact. Firmware must still command and verify the all-off state after reset before enabling the measurement path. Any future latching-relay substitution invalidates this behavior and requires a revised safety design.
 
 ## 7. Accuracy and calibration
 
@@ -125,3 +125,8 @@ The INA190A1 initial gain/offset specifications are not sufficient by themselves
 6. Confirm exact ADC filter values and settling with ADS1262 data rate/filter configuration.
 7. Validate each range's calibration and temperature residual.
 8. Convert this specification into symbol-wired KiCad circuitry and run ERC/DRC before fabrication.
+
+
+## Rev C relay architecture reconciliation (2026-12-24)
+
+The relay-control architecture in `docs/range-switch-sheet06-connectivity-revC.md` supersedes the earlier latching-relay assumption. K613–K617 are now specified as normally-open, single-coil, non-latching relays. Loss of coil power is intended to open the current path. Exact MPNs and contact ratings remain TBD. The firmware and KiCad design must not implement SET/RESET latching-coil control unless the entire relay architecture is deliberately revised.
