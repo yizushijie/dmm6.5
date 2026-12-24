@@ -300,7 +300,7 @@
 (symbol (lib_id "DMM_Custom:R") (at 355 125 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d6600000-0000-4000-8000-000000000458")
  (property "Reference" "R203" (at 355 112.5 0) (effects (font (size 1.0 1.0))))
  (property "Value" "100k 0.1%" (at 355 137.5 0) (effects (font (size 1.0 1.0))))
- (property "Footprint" "DMM_Custom:R" (at 355 125 0) (effects (font (size 1 1)) hide))
+ (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 355 125 0) (effects (font (size 1 1)) hide))
  (property "Datasheet" "~" (at 355 125 0) (effects (font (size 1 1)) hide))
  (pin "1" (uuid "d6600000-0000-4000-8000-000000000454"))
 (pin "2" (uuid "d6600000-0000-4000-8000-000000000457"))
