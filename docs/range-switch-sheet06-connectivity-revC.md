@@ -127,3 +127,10 @@ On reset, assume contact state unknown until the safe all-off command is applied
 ## 10. Critical change notice
 
 Earlier documents mentioned latching relays and SET/RESET commands. This Rev C driver baseline instead specifies non-latching, normally-open, single-coil relays and removes the need for SET/RESET coil commands. The relay MPNs have not been selected, so this is an architecture decision pending component feasibility review. All related schematic/BOM/firmware details must be reconciled before release.
+
+
+## Schematic conversion Rev A reconciliation
+
+- K613–K617 DPST contacts now use a single branch-high net per shunt for both current and Kelvin-sense NO poles; the common current pole is `DCI_HI_PROT`, and the common sense pole is `SHUNT_KELVIN_HI`.
+- Relay return pins use the common `GND` net; route coil current directly to the power return region and away from precision analog paths.
+- U603 has been moved clear of the relay bank to avoid symbol/pin overlap.
