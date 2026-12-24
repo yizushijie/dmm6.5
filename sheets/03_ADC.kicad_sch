@@ -6,7 +6,7 @@
   (title_block
     (title "Precision DMM 6.5 — ADC")
     (date "2026-12-24")
-    (rev "Draft A")
+    (rev "Draft C — connectivity spec Rev C")
     (company "Engineering draft — not released for fabrication")
   )
   (lib_symbols)
@@ -16,7 +16,7 @@
     (effects (font (size 2.5 2.5) (bold yes)) (justify left top))
     (uuid "61b4363b-9237-4f1b-a7ce-420ca82c28b7")
   )
-  (text "ADS1262IPWR. AIN0=VREF_2V5; AIN1=AGND_REF; AIN6=ADC_IN_P; AIN7=ADC_IN_N. AVDD=+5V_A; DVDD=+3V3_D. Confirm exact datasheet pin map."
+  (text "ADS1262IPWR: AIN0/1=external VREF pair; AIN6/7=measurement pair. REFOUT biases unused AIN2-AIN5, AIN8, AIN9 and AINCOM. AVDD=+5V_A; DVDD=+3V3_D. See ADC Rev C connectivity document."
     (exclude_from_sim no)
     (at 35 42 0)
     (effects (font (size 1.6 1.6)) (justify left top))
