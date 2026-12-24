@@ -2,10 +2,10 @@
 
 ## Startup safe state
 
-1. Configure RELAY_MASTER_EN, RELAY_SET_CMD, RELAY_RESET_CMD, CURRENT_AMP_EN and all mode outputs to safe inactive states before enabling peripheral functions.
+1. Configure RELAY_MASTER_EN, RELAY_DATA, RELAY_SHIFT_CLK, RELAY_LATCH_CLK, CURRENT_AMP_EN and all mode outputs to safe inactive states before enabling peripheral functions.
 2. Keep the analog measurement path open.
 3. Hold ADS1262 RESET/PWDN in its defined reset state while supplies settle.
-4. Initialize relay state to known all-open state; do not assume latching relays power up in a known contact state.
+4. Hold /OE disabled, latch an all-zero image, and wait the relay release time.
 5. Configure reference and analog front-end, wait for settling, then initialize ADS1262 registers.
 6. Select one mode and one range; enforce hardware mutual exclusion.
 7. Start conversions and discard the specified digital-filter settling samples.
@@ -18,7 +18,7 @@
 - Wait for relay release and contact settling.
 - For DCI, require current removed or safely interrupted before changing shunt.
 - Set divider, VZERO and gain selection as one atomic range state.
-- Pulse latching relay SET/RESET coils according to the exact relay datasheet; never energize both coils simultaneously.
+- For the Rev C normally-open non-latching baseline, keep outputs blanked, shift/latch the complete one-hot image, validate it, then enable /OE. Do not apply obsolete SET/RESET pulse logic.
 - Verify state if auxiliary contact sensing is implemented.
 - Close exactly one ADC mux path.
 - Reconfigure ADC gain/data rate/filter as required.
@@ -44,3 +44,11 @@ A measured 250 ms interval between DRDY falling edges means the observed ready-e
 - Firmware blanks outputs (/OE high), shifts/latches the complete 24-bit image, checks one-hot/mode constraints, then requests output enable.
 - Rev C baseline uses normally-open, single-coil, non-latching relays; this supersedes prior latching SET/RESET guidance. Verify relay MPN coil current, pickup/dropout timing and driver thermal limits.
 - DCI range changes require current removal or a rated upstream interrupt element. Keep the ADC mux open during range transitions.
+
+
+## MCU / EEPROM / relay-control Rev B update (2026-12-24)
+
+- U701 logical GPIO allocation and startup/reset/clock/SWD requirements are documented in docs/mcu-sheet07-connectivity-revB.md.
+- U702 24LC256-I/SN is added for calibration data: A0/A1/A2=DGND, WP=DGND, SDA/SCL=PB9/PB8 with 4.7k pull-ups, VCC=+3V3_D.
+- Startup assumes normally-open non-latching relay baseline: hardware /OE pull-up disables outputs; firmware shifts/latches all-zero and waits for release before enabling any range. Old SET/RESET coil pulse instructions are superseded.
+- Verify exact STM32 LQFP64 pad numbers and alternate functions before symbol release; logical GPIO mapping alone is not a verified physical pinout.
