@@ -58,10 +58,10 @@ U601-U603,74HC595D,74HC595D,3,Serial relay command registers,Preliminary; verify
 U604-U606,ULN2803A,ULN2803A,3,Relay coil sink drivers,Preliminary; verify coil current and dissipation
 R601,10k,10k,1,Relay shift-register output-enable pull-up,Preliminary
 C601-C603,100nF,100nF,3,Relay driver logic decoupling,Required
-C604,100-470uF,TBD,1,Relay rail bulk capacitor,Value TBD after coil selection
+C604,220uF,TBD,1,Relay rail bulk capacitor,Package/ESR/ripple current TBD after coil selection
 
 U702,24LC256-I/SN,24LC256-I/SN,1,32-Kbit I2C calibration EEPROM,Preliminary; verify package and write-protect policy
-R702/R703,4.7k,4.7k,2,I2C3_SDA/SCL pull-ups to +3V3_D on PC9/PC8,Calculate for bus capacitance and I2C3 speed
+R703/R704,4.7k,4.7k,2,I2C3_SDA/SCL pull-ups to +3V3_D on PC9/PC8,Calculate for bus capacitance and I2C3 speed
 C702,100nF,100nF,1,EEPROM local bypass,Required
 U801,ILI9341-compatible TFT module,Module dependent,1,2.4-inch 240x320 SPI display,Exact module and pinout TBD
 J801,2x5 display connector,Module matched,1,Provisional TFT interface connector,Pitch and pin numbering TBD
@@ -111,3 +111,20 @@ Q101,Reverse-polarity MOSFET,TBD,1,+12V input reverse-polarity protection,Select
 D101,TVS diode,TBD,1,+12V input transient clamp,Select VRWM clamping voltage pulse power and coordination with fuse
 R410A-R410J,1M 0.1%,High-voltage precision resistor,10,DCV terminal input impedance shunt chain,Rev C; total with R411=10.0909M; voltage/TCR/VCR qualification required
 R411,90.9k 0.1%,Precision resistor,1,DCV terminal input impedance shunt chain trim,Rev C; combine with 10x1M for 10.0909M
+R121,100k,0603 resistor,1,TPS62162 PG pull-up to +3V3_D,Preliminary
+R131,100k,0603 resistor,1,TPS62163 PG pull-up to +3V3_D,Preliminary
+R701,10k,0603 resistor,1,STM32 NRST pull-up to +3V3_D,Preliminary
+R702,10k,0603 resistor,1,STM32 BOOT0 pulldown to DGND,Required; PB8-BOOT0 not used for I2C
+R704,4.7k,0603 resistor,1,I2C3_SDA pull-up to +3V3_D,Preliminary
+C701,100nF,X7R 10V,1,STM32 local bypass,Required
+C703,100nF,X7R 10V,1,STM32 VDDA/VSSA bypass,Required
+C704,1uF,X7R 10V,1,STM32 VDDA/VSSA bulk bypass,Required
+C705,100nF,X7R 10V,1,NRST filter capacitor,Preliminary
+C706,100nF,X7R 10V,1,STM32 digital supply bypass,Required
+C707/C708,18pF,C0G,2,HSE crystal load capacitors,Recalculate for crystal CL and PCB parasitics
+C709/C710,6.8pF,C0G,2,LSE crystal load capacitors,Recalculate for crystal CL and PCB parasitics
+X701,8MHz crystal,TBD,1,STM32 HSE crystal,Optional; exact CL/ESR and footprint TBD
+X702,32.768kHz crystal,TBD,1,STM32 LSE crystal,Optional; exact CL/ESR and footprint TBD
+U607,Hardware interlock logic,TBD,1,Relay one-hot/mode/power-good interlock,Logical placeholder only; actual discrete logic/IC and schematic must be completed
+R903/R904,TBD,DNP 0603,2,ADC input series/fault-current limiting positions,Populate only after settling/noise and fault analysis
+R1003/R1004,100k/200k,0603 resistors,2,Optional USB VBUS sense divider,USB_VBUS_SENSE currently not routed to an MCU input
