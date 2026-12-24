@@ -1,6 +1,6 @@
 Reference,Value,Manufacturer Part Number,Qty,Description,Status
-U101,TPS54302,TPS54302DDCR,1,Buck regulator +12V_PROT to +6V2_AUX,Rev B preliminary; feedback 100k/10.7k; verify inductor and capacitors
-U102,TPS7A4700,TPS7A4700RGWT,1,Low-noise +5V_A post-regulator from +6V2_AUX,Rev B; VQFN20 RGW; ANY-OUT pins 6 and 10 grounded
+U101,TPS54302,TPS54302DDCR,1,Buck regulator +12V_PROT to +6V4_AUX,Rev B preliminary; feedback 100k/10.2k; verify inductor and capacitors
+U102,TPS7A4700,TPS7A4700RGWT,1,Low-noise +5V_A post-regulator from +6V4_AUX,Rev B; VQFN20 RGW; ANY-OUT pins 6 and 10 grounded
 U103,TPS62162,TPS62162DSGR,1,+3.3V digital buck regulator,Rev B; WSON8 DSG; verify L/C and layout
 U104,TPS62163,TPS62163DSGR,1,+5V relay buck regulator,Rev B; WSON8 DSG; verify L/C and layout
 U201,ADR4525BRZ,ADR4525BRZ,1,2.5V precision reference,Preliminary
@@ -56,7 +56,7 @@ R1001/R1002,5.1k 1%,5.1k 1%,2,USB-C CC1/CC2 Rd resistors,Populate only for USB-C
 L101,10uH,Power inductor TBD,1,TPS54302 buck inductor,Verify saturation current ripple and DCR
 C101,100nF,X7R 16V or higher,1,TPS54302 BOOT-to-SW capacitor,Place close between pins 6 and 2
 C102/C103,10uF,X7R 25V,2,TPS54302 input capacitors,Effective capacitance and ripple current to be verified
-C104/C105,22uF,X7R 10V,2,+6V2_AUX output capacitors,Effective capacitance and ESR to be verified
+C104/C105,22uF,X7R 10V,2,+6V4_AUX output capacitors,Effective capacitance and ESR to be verified
 C110,10uF,X7R 10V,1,TPS7A4700 input capacitor,Place adjacent to IN pins
 C111,47uF,X7R 10V,1,TPS7A4700 output capacitor,Effective capacitance under DC bias to be verified
 C112,1uF,X7R 10V,1,TPS7A4700 NR capacitor,Place close to pin 14
