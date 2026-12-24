@@ -83,8 +83,8 @@
 ))
 (text "Power tree: +12V_PROT -> +6V4_AUX -> +5V_A / +3V3_D / +5V_RELAY." (exclude_from_sim no) (at 30 28 0) (effects (font (size 1.1 1.1)) (justify left top)) (uuid "d6600000-0000-4000-8000-000000007654"))
 (text "Q101/D101 exact MPN and gate network remain TBD; U101 EN intentionally NC per internal pull-up." (exclude_from_sim no) (at 30 35 0) (effects (font (size 1.1 1.1)) (justify left top)) (uuid "d6600000-0000-4000-8000-000000007655"))
-(wire (pts (xy X X) (xy X X)) (stroke (width 0) (type default)) (uuid (removed)d6600000-0000-4000-8000-000000007530"))
-(wire (pts (xy X X) (xy X X)) (stroke (width 0) (type default)) (uuid (removed)d6600000-0000-4000-8000-000000007533"))
+
+
 (wire (pts (xy 100 70) (xy 94 70)) (stroke (width 0) (type default)) (uuid "d6600000-0000-4000-8000-000000007537"))
 (wire (pts (xy 130 70) (xy 136 70)) (stroke (width 0) (type default)) (uuid "d6600000-0000-4000-8000-00000000753a"))
 (wire (pts (xy 160 67.5) (xy 154 67.5)) (stroke (width 0) (type default)) (uuid "d6600000-0000-4000-8000-00000000753e"))
