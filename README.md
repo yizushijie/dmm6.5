@@ -139,3 +139,12 @@ Added `docs/power-sheet01-connectivity-revB.md` with pin-level regulator wiring 
 - Added `docs/reference-sheet02-connectivity-revB.md` with datasheet-checked ADR4525BRZ and OPA388IDR pin maps, input/output capacitor requirements, separate VREF_2V5/VMID_2V5 buffers, and ADS1262 external-reference bypass/fail-safe network.
 - ADR4525BRZ pin map from Rev A was confirmed correct; Rev B adds the missing 1µF VIN bypass in parallel with 100nF. The output retains the required minimum 1µF capacitor.
 - The reference sheet is still a pin-level design specification. The KiCad page remains a functional block draft without component-symbol wiring or ERC verification.
+
+
+## Ten-sheet design package integration review (Rev B, 2026-12-24)
+
+- Ten pin-level page specifications are indexed in `docs/cross-sheet-integration-audit-revB.md`.
+- REFERENCE page Rev B verifies ADR4525BRZ and OPA388IDR pin maps, adds the missing ADR4525 input bypass capacitor and documents the ADS1262 reference monitor network.
+- ADC page Rev C corrects unused ADS1262 input biasing: AIN2–AIN5, AIN8, AIN9 and AINCOM are biased to REFOUT_2V5_ADC; AIN0/AIN1 remain the external ADC reference pair.
+- BOM now includes the reference/ADC support passives and the K612 relay type has been normalized to SPDT, normally-open, non-latching.
+- All ten pages remain design specifications and functional KiCad page drafts. Full symbol-and-wire schematics, ERC, PCB, DRC and schematic-derived PDF are not complete.
