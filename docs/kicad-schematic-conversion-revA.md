@@ -70,3 +70,8 @@ GitHub Actions workflow: `.github/workflows/kicad-validation.yml`. It installs K
 - All ground returns are represented by one electrical net `GND`; the PCB must preserve quiet analog routing and keep relay/switching currents out of the precision input/reference region.
 - U103 power-good is unused and marked NC; R121 is removed. U104 PG drives `RELAY_POWER_GOOD` via R131 and its EN is tied to `+6V4_AUX`.
 - VZERO relay taps K605–K608 are connected to the four divider outputs. DCI shunt current and Kelvin contacts share one branch-high net per range; the low sense return is `DCI_LO`.
+
+
+## Latest CI artifacts
+
+The validated CI run is [GitHub Actions run 51523107838](https://github.com/yizushijie/dmm6.5/actions/runs/51523107838). It contains `Precision_DMM_6_5.pdf`, `Precision_DMM_6_5.net`, and `erc.rpt` as downloadable artifacts. The project source remains on branch `schematic-conversion` and is proposed in PR #1; it has not been merged to main.
