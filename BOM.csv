@@ -66,3 +66,8 @@ C122/C123,22uF,X7R 6.3V,2,TPS62162 output capacitors,Effective capacitance to be
 L131,2.2uH,Power inductor TBD,1,TPS62163 buck inductor,Select per datasheet ripple and saturation current
 C131,10uF,X7R 10V,1,TPS62163 input capacitor,Place close to VIN/PGND
 C132/C133,22uF,X7R 10V,2,TPS62163 output capacitors,Effective capacitance to be verified
+R101,100k 1%,Precision resistor,1,TPS54302 output feedback upper resistor,Rev B preliminary
+R102,10.2k 1%,Precision resistor,1,TPS54302 output feedback lower resistor,Rev B preliminary; yields about 6.439V using 0.596V typical VFB
+F101,Input fuse,TBD,1,+12V input protection fuse,Select voltage current interrupt and time-current ratings after adapter/fault analysis
+Q101,Reverse-polarity MOSFET,TBD,1,+12V input reverse-polarity protection,Select VDS SOA RDSon and gate protection
+D101,TVS diode,TBD,1,+12V input transient clamp,Select VRWM clamping voltage pulse power and coordination with fuse
