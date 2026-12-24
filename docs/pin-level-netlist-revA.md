@@ -40,7 +40,7 @@ Verified package pinout against TI ADS1262 datasheet SBAS661C, Figure 6-1 / Tabl
 ### ADC external-reference configuration
 
 - Select external reference REFP1/REFN1 on AIN0/AIN1 using the ADS1262 REFMUX register.
-- Disable the internal reference unless another internal function requires it.
+- Rev B enables the internal reference buffer (INTREF=1) to provide REFOUT bias for unused AIN8/AIN9/AINCOM; ADC1 conversions still select the external AIN0/AIN1 reference pair. See the Rev B correction at the end of this document.
 - REFOUT (pin 8) is an output for the internal reference, not an external reference input.
 - Place 100 nF directly across the selected external reference pins (AIN0/AIN1), with a short loop.
 - The reference source should be buffered or otherwise meet the datasheet source-impedance and dynamic-current requirements.
@@ -89,6 +89,13 @@ This topology must be checked for loading and resistor-network source impedance.
 | 8 | IN− | SHUNT_KELVIN_LO |
 
 Shunt high-current terminals and Kelvin sense traces are separate. Verify input common-mode range, current direction, device gain accuracy, output swing, and DCI return isolation requirements.
+
+### DCI page Rev B additions (2026-12-24)
+
+- U501 INA190A1IDDFR pin 1=+5V_A, pin 2=CURRENT_AMP_EN (R501=100k pull-down), pin 3=VMID_2V5, pin 4=AGND, pin 5=CURRENT_AMP_OUT, pin 6=NC, pin 7=SHUNT_KELVIN_HI, pin 8=SHUNT_KELVIN_LO.
+- C501=100nF directly across U501 VS/GND; C502=1uF local bulk; R502=100Ω series output resistor; C503=1nF C0G DNP option from CURRENT_OUT_FILT to VMID_2V5.
+- K613–K617 select one shunt branch only: 400Ω, 40Ω, 4Ω, 0.4Ω and 0.04Ω respectively. Positive current is DCI_HI to DCI_LO; Kelvin sense is taken directly at the selected shunt terminals.
+- DCI floating-return arrangement is not galvanically isolated. U501 input common-mode must remain −0.2V to +40V relative to AGND. See docs/dci-sheet05-connectivity-revB.md.
 
 ## 5. MCU signal assignment (STM32G474RET6, U701)
 
