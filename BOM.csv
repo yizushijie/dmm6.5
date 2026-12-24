@@ -1,8 +1,8 @@
 Reference,Value,Manufacturer Part Number,Qty,Description,Status
-U101,TPS54302, TPS54302DDCR,1,Buck regulator +12V to auxiliary rail,Preliminary
-U102,TPS7A4700,TPS7A4700RGW,1,Low-noise +5V analog regulator,Preliminary
-U103,TPS7A20-3.3,TPS7A2033PDBVR,1,+3.3V digital LDO,Verify package and current
-U104,TPS7A20-5.0,TPS7A2050PDBVR,1,+5V relay LDO,Verify package and current
+U101,TPS54302,TPS54302DDCR,1,Buck regulator +12V_PROT to +6V2_AUX,Rev B preliminary; feedback 100k/10.7k; verify inductor and capacitors
+U102,TPS7A4700,TPS7A4700RGWT,1,Low-noise +5V_A post-regulator from +6V2_AUX,Rev B; VQFN20 RGW; ANY-OUT pins 6 and 10 grounded
+U103,TPS62162,TPS62162DSGR,1,+3.3V digital buck regulator,Rev B; WSON8 DSG; verify L/C and layout
+U104,TPS62163,TPS62163DSGR,1,+5V relay buck regulator,Rev B; WSON8 DSG; verify L/C and layout
 U201,ADR4525BRZ,ADR4525BRZ,1,2.5V precision reference,Preliminary
 U202/U203,OPA388,OPA388IDR,2,Reference and midpoint buffers,Preliminary
 U301,ADS1262,ADS1262IPWR,1,24-bit delta-sigma ADC,Preliminary
@@ -53,3 +53,16 @@ J1004,USB-C USB2.0 receptacle,TBD,1,Optional USB service/data port,Only if USB p
 J1005,Cortex-M 10-pin 1.27mm SWD,TBD,1,SWD programming/debug connector,Verify keyed orientation and pin numbering
 U1001,Low-capacitance USB ESD array,TBD,1,USB D+/D- ESD protection,MPN TBD; populate only if USB port implemented
 R1001/R1002,5.1k 1%,5.1k 1%,2,USB-C CC1/CC2 Rd resistors,Populate only for USB-C device/UFP implementation
+L101,10uH,Power inductor TBD,1,TPS54302 buck inductor,Verify saturation current ripple and DCR
+C101,100nF,X7R 16V or higher,1,TPS54302 BOOT-to-SW capacitor,Place close between pins 6 and 2
+C102/C103,10uF,X7R 25V,2,TPS54302 input capacitors,Effective capacitance and ripple current to be verified
+C104/C105,22uF,X7R 10V,2,+6V2_AUX output capacitors,Effective capacitance and ESR to be verified
+C110,10uF,X7R 10V,1,TPS7A4700 input capacitor,Place adjacent to IN pins
+C111,47uF,X7R 10V,1,TPS7A4700 output capacitor,Effective capacitance under DC bias to be verified
+C112,1uF,X7R 10V,1,TPS7A4700 NR capacitor,Place close to pin 14
+L121,2.2uH,Power inductor TBD,1,TPS62162 buck inductor,Select per datasheet ripple and saturation current
+C121,10uF,X7R 10V,1,TPS62162 input capacitor,Place close to VIN/PGND
+C122/C123,22uF,X7R 6.3V,2,TPS62162 output capacitors,Effective capacitance to be verified
+L131,2.2uH,Power inductor TBD,1,TPS62163 buck inductor,Select per datasheet ripple and saturation current
+C131,10uF,X7R 10V,1,TPS62163 input capacitor,Place close to VIN/PGND
+C132/C133,22uF,X7R 10V,2,TPS62163 output capacitors,Effective capacitance to be verified
