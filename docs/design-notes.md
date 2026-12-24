@@ -115,3 +115,10 @@ The power-sheet specification is `docs/power-sheet01-connectivity-revB.md`. The 
 - The BOM has been reconciled for the ADC/reference passives and K612 relay contact/function description.
 - Remaining release blockers include DCV loaded-divider/input-impedance calculation, DCI 100ppm gain architecture, relay part qualification, 2A thermal/fault-current verification, MCU physical pad/AF mapping, TFT module selection, ADC reference/input stability and full protection coordination.
 - The KiCad pages are still functional drafts, not symbol-wired schematics. No ERC/DRC, fabrication readiness, or measured 100ppm performance is claimed.
+
+
+## DCV / DCI and relay sheet revision reconciliation (2026-12-24)
+
+- DCV sheet Rev C explicitly includes the 10kΩ protection string in the terminal input impedance calculation and adjusts the internal 10MΩ branch to 10.0909MΩ nominal. This assumes the protection chain remains 10kΩ and F901 is DNP; final protection changes require recalculation.
+- DCI sheet Rev C supersedes Rev B and aligns safe switching behavior with normally-open, single-coil, non-latching relay contacts.
+- Relay contact truth table Rev C supersedes the earlier latching relay notes. K612 is a physical SPDT break-before-make relay.
