@@ -92,3 +92,8 @@ This repository currently contains architecture and planning documentation. The 
 | J801 | TFT display module interface |
 
 These references are global across the project. Do not create duplicate connector symbols on the protection or power pages; those pages must use the same connector reference or hierarchical net labels. Protection-page former J901–J904 interface labels are retired; use J1001 pins 1/2 and J1002 pins 1/2. Any existing power-sheet J101 connector reference, if present in the KiCad draft, must be migrated to J1003 before symbol-level wiring.
+
+
+## POWER architecture update — Rev B
+
+The power-sheet specification is `docs/power-sheet01-connectivity-revB.md`. The earlier TPS7A20 LDO assignments for +3V3_D and +5V_RELAY are superseded: Rev B uses U103 TPS62162DSGR for +3V3_D and U104 TPS62163DSGR for +5V_RELAY to avoid unnecessary linear-regulator dissipation. U101 TPS54302DDCR generates +6V2_AUX; U102 TPS7A4700RGWT generates low-noise +5V_A. +12V_AFE is derived from +12V_PROT. TPS54302 DDC pin map is GND=1, SW=2, VIN=3, FB=4, EN=5, BOOT=6; EN is internally pulled up and may be left floating for always-on use, but must never be tied directly to +12V. This is a pin-level specification only; the KiCad sheet still requires symbol-level drawing and ERC.
