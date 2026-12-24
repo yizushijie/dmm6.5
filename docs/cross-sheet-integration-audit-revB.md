@@ -16,9 +16,9 @@
 | 05 | DCI_INPUT | `docs/dci-sheet05-connectivity-revC.md` | Rev C；五档分流器、INA190、Kelvin路径与非锁存继电器已对齐 |
 | 06 | RANGE_SWITCH | `docs/range-switch-sheet06-connectivity-revC.md` and `docs/relay-contact-truth-table-revC.md` | Rev C；17路继电器控制、驱动和互锁要求已定义 |
 | 07 | MCU | `docs/mcu-sheet07-connectivity-revC.md` | Rev C；LQFP64物理pad已核对，PB8-BOOT0与EEPROM总线冲突已消除 |
-| 08 | DISPLAY | `docs/display-sheet08-connectivity-revB.md` | Rev B；SPI TFT逻辑接口已定义，具体模块待选 |
-| 09 | PROTECTION | `docs/protection-sheet09-connectivity-revA.md` | Rev A；保护拓扑和约束已定义，器件/能量配合待验证 |
-| 10 | CONNECTORS | `docs/connectors-sheet10-connectivity-revA.md` | Rev A；连接器功能和针脚规划已定义，机械型号待选 |
+| 08 | DISPLAY | `docs/display-sheet08-connectivity-revC.md` | Rev C；STM32G474 LQFP64显示接口pad/AF已核对，模块待选 |
+| 09 | PROTECTION | `docs/protection-sheet09-connectivity-revB.md` | Rev B；已与DCV 10MΩ端子阻抗计算对齐，保护器件/能量配合待验证 |
+| 10 | CONNECTORS | `docs/connectors-sheet10-connectivity-revB.md` | Rev B；SWD/USB/TFT MCU pad已核对，机械型号待选 |
 
 每个设计文件均是供正式 KiCad 录图的连接规范，不等于完成了实际元件符号和导线。
 
