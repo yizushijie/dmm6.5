@@ -5,7 +5,18 @@ U103,TPS62162,TPS62162DSGR,1,+3.3V digital buck regulator,Rev B; WSON8 DSG; veri
 U104,TPS62163,TPS62163DSGR,1,+5V relay buck regulator,Rev B; WSON8 DSG; verify L/C and layout
 U201,ADR4525BRZ,ADR4525BRZ,1,2.5V precision reference,Preliminary
 U202/U203,OPA388,OPA388IDR,2,Reference and midpoint buffers,Preliminary
-U301,ADS1262,ADS1262IPWR,1,24-bit delta-sigma ADC,Preliminary
+U301,ADS1262,ADS1262IPWR,1,32-bit delta-sigma ADC (project uses ADC1),Preliminary
+C301,4.7nF,C0G 50V,1,ADS1262 CAPP-to-CAPN PGA capacitor,Required
+C302,1uF,X7R 10V,1,ADS1262 REFOUT-to-AVSS capacitor,Required because INTREF remains enabled for unused-input bias
+C303,100nF,X7R 10V,1,ADS1262 AVDD local bypass,Required
+C304,1uF,X7R 10V,1,ADS1262 AVDD bulk bypass,Required
+C305,1uF,X7R 10V,1,ADS1262 BYPASS-to-DGND capacitor,Required
+C306,100nF,X7R 10V,1,ADS1262 DVDD local bypass,Required
+C307,1uF,X7R 10V,1,ADS1262 DVDD bulk bypass,Required
+R301-R304,47R,0603 resistor,4,ADS1262 SPI and DRDY series damping positions,Preliminary; tune by signal-integrity measurement
+R305,100k,0603 resistor,1,ADS1262 START pulldown,Preliminary
+R306,10k,0603 resistor,1,ADS1262 CS_N pull-up,Preliminary
+R307,10k,0603 resistor,1,ADS1262 RESET_N pull-up,Preliminary
 U401,ADA4530-1,ADA4530-1ARZ,1,Electrometer input buffer,Preliminary
 U402,AD8628,AD8628ARZ,1,Precision DCV gain/offset stage,Preliminary
 U501,INA190A1,INA190A1IDDFR,1,Current shunt amplifier gain 25 V/V,Preliminary
