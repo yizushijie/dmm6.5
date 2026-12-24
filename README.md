@@ -131,4 +131,4 @@ The relay matrix, ADC channel selection, high-impedance leakage behavior, protec
 
 ## POWER sheet Rev B
 
-Added `docs/power-sheet01-connectivity-revB.md` with pin-level regulator wiring and updated the BOM. Power architecture now uses +6V2_AUX from TPS54302, low-noise +5V_A from TPS7A4700, +3V3_D from TPS62162, and +5V_RELAY from TPS62163. The TPS54302 DDC pin map and EN behavior were checked against TI's current datasheet. The POWER `.kicad_sch` page remains a functional draft; this update does not claim symbol-level wiring or ERC completion.
+Added `docs/power-sheet01-connectivity-revB.md` with pin-level regulator wiring and updated the BOM. Power architecture now uses +6V4_AUX from TPS54302, low-noise +5V_A from TPS7A4700, +3V3_D from TPS62162, and +5V_RELAY from TPS62163. The TPS54302 DDC pin map and EN behavior were checked against TI's current datasheet. The POWER `.kicad_sch` page remains a functional draft; this update does not claim symbol-level wiring or ERC completion.
