@@ -88,3 +88,5 @@ R203,100k 0.1%,Precision resistor,1,ADS1262 external reference fail-safe bias ac
 F101,Input fuse,TBD,1,+12V input protection fuse,Select voltage current interrupt and time-current ratings after adapter/fault analysis
 Q101,Reverse-polarity MOSFET,TBD,1,+12V input reverse-polarity protection,Select VDS SOA RDSon and gate protection
 D101,TVS diode,TBD,1,+12V input transient clamp,Select VRWM clamping voltage pulse power and coordination with fuse
+R410A-R410J,1M 0.1%,High-voltage precision resistor,10,DCV terminal input impedance shunt chain,Rev C; total with R411=10.0909M; voltage/TCR/VCR qualification required
+R411,90.9k 0.1%,Precision resistor,1,DCV terminal input impedance shunt chain trim,Rev C; combine with 10x1M for 10.0909M
