@@ -93,11 +93,11 @@ Use 24LC256-I/SN, SOIC-8, on I2C1:
 - If using internal HSI/PLL only, leave external oscillator pins per ST recommendations and configure clock tree accordingly.
 - Keep crystal traces short, symmetric, guard against fast digital signals, and avoid routing under/near them.
 
-## 8. SWD programming connector J701
+## 8. SWD programming connector J1005
 
 Use a 2×5, 1.27 mm Cortex-style SWD header with the standard keyed pinout:
 
-| J701 pin | Signal |
+| J1005 pin | Signal |
 |---:|---|
 | 1 | +3V3_D (VTref) |
 | 2 | SWDIO |
@@ -110,7 +110,7 @@ Use a 2×5, 1.27 mm Cortex-style SWD header with the standard keyed pinout:
 | 9 | DGND |
 | 10 | NRST |
 
-PA13 -> SWDIO; PA14 -> SWCLK. If SWO is not needed, leave J701 pin 6 unconnected and PB3 may be used for relay clock subject to alternate-function and debug configuration checks. Confirm connector numbering/orientation from the actual footprint.
+PA13 -> SWDIO; PA14 -> SWCLK. If SWO is not needed, leave J1005 pin 6 unconnected and PB3 may be used for relay clock subject to alternate-function and debug configuration checks. Confirm connector numbering/orientation from the actual footprint.
 
 ## 9. Firmware safety and startup state
 
