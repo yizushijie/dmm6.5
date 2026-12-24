@@ -132,3 +132,10 @@ The relay matrix, ADC channel selection, high-impedance leakage behavior, protec
 ## POWER sheet Rev B
 
 Added `docs/power-sheet01-connectivity-revB.md` with pin-level regulator wiring and updated the BOM. Power architecture now uses +6V4_AUX from TPS54302, low-noise +5V_A from TPS7A4700, +3V3_D from TPS62162, and +5V_RELAY from TPS62163. The TPS54302 DDC pin map and EN behavior were checked against TI's current datasheet. The POWER `.kicad_sch` page remains a functional draft; this update does not claim symbol-level wiring or ERC completion.
+
+
+## REFERENCE sheet electrical review (Rev B, 2026-12-24)
+
+- Added `docs/reference-sheet02-connectivity-revB.md` with datasheet-checked ADR4525BRZ and OPA388IDR pin maps, input/output capacitor requirements, separate VREF_2V5/VMID_2V5 buffers, and ADS1262 external-reference bypass/fail-safe network.
+- ADR4525BRZ pin map from Rev A was confirmed correct; Rev B adds the missing 1µF VIN bypass in parallel with 100nF. The output retains the required minimum 1µF capacitor.
+- The reference sheet is still a pin-level design specification. The KiCad page remains a functional block draft without component-symbol wiring or ERC verification.
