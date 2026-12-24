@@ -283,6 +283,6 @@
 (pin "1" (uuid "d6600000-0000-4000-8000-000000007707"))
 (pin "2" (uuid "d6600000-0000-4000-8000-00000000770a"))
 (instances (project "Precision_DMM_6_5" (path "/8a1b7e5c-6a11-4d71-9d21-000000000001/fe561232-0052-4ba5-b953-9ac6845849f0" (reference "R307") (unit 1)))) )
-(sheet_instances (path "/8a1b7e5c-6a11-4d71-9d21-000000000001/fe561232-0052-4ba5-b953-9ac6845849f0" (page "4")))
+(global_label "VMID_2V5" (shape input) (at 234 182.5 0) (fields_autoplaced yes) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "d6600000-0000-4000-8000-000000012501"))(sheet_instances (path "/8a1b7e5c-6a11-4d71-9d21-000000000001/fe561232-0052-4ba5-b953-9ac6845849f0" (page "4")))
 (embedded_fonts no)
 )
