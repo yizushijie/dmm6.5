@@ -57,18 +57,16 @@ KiCad 硬件设计项目。目标为单 +12V 供电、无负电源轨、STM32G47
 
 ## 5. KiCad工程状态（重要）
 
-当前开发分支 `schematic-conversion` 已将十页文字框架转换为含自定义KiCad符号、引脚编号、网络标签和NC标记的电气原理图草稿。转换说明见 [docs/kicad-schematic-conversion-revA.md](docs/kicad-schematic-conversion-revA.md)。该分支尚待KiCad 9 CLI导出/解析和ERC审查，尚不是制造发布版。
+当前开发分支 `schematic-conversion` 已把十页文字框架转换为包含自定义KiCad符号、器件引脚编号/名称、网络标签、连接线和NC标记的电气原理图草稿。转换说明：[docs/kicad-schematic-conversion-revA.md](docs/kicad-schematic-conversion-revA.md)。
 
-仓库包含 KiCad 项目文件、顶层层级和十个 `.kicad_sch` 页面文件。但**当前十页 KiCad 文件仍是功能框架/文字注释页，并非完成的电气原理图**：尚未放入完整元件符号、逐引脚导线和可验证网表，也未通过ERC。
+- 十页电气原理图符号与网络连接：已录入开发分支。
+- 自定义符号库：`symbols/DMM_Custom.kicad_sym`，由 `sym-lib-table` 注册。
+- BOM：已扩充，部分高压电阻、分流器、继电器、保护器件和连接器仍待选型。
+- KiCad CLI网表/PDF导出：等待GitHub Actions验证。
+- ERC：尚未完成正式审查；自定义符号的电气引脚类型仍需进一步精化。
+- PCB/DRC/制造文件：尚未开始。
 
-因此当前状态：
-- 十页逐引脚设计规范：已建立并完成本轮跨页一致性修订。
-- BOM：已扩充并去重，部分器件仍为TBD。
-- 正式KiCad符号/导线原理图：未完成。
-- ERC/网表差异审查：未完成。
-- PCB/DRC/制造文件/PDF：未完成。
-
-正式原理图应由这些逐页规范录入KiCad，再导出网表与规范逐项比对；只有完成ERC、封装核对和PCB DRC后，才能发布制造文件。
+**注意：** 目前是可继续编辑和审查的电气原理图草稿，不是已通过ERC或可直接投板的制造版本。请先检查 [转换状态与未决项](docs/kicad-schematic-conversion-revA.md)，再以KiCad 9打开项目并核对网表、器件封装、继电器触点和保护电路。
 
 ## 6. 相关设计资料
 
