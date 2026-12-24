@@ -183,3 +183,8 @@ See docs/dcv-sheet04-connectivity-revB.md for complete passive and relay wiring.
 ## RANGE_SWITCH Rev C additions (2026-12-24)
 
 Direct range GPIO and latching SET/RESET assumptions are superseded. PB2=RELAY_DATA, PB3=RELAY_SHIFT_CLK, PB4=RELAY_LATCH_CLK, PC3=RELAY_MASTER_EN. U601-U603 are cascaded 74HC595D; U604-U606 are preliminary ULN2803A sink drivers. Coil supply is +5V_RELAY, return PGND_RELAY, COM clamp pins +5V_RELAY. /OE is pulled high by 10k and must be hardware-gated by power-good and invalid/multi-hot detection. Rev C baseline uses normally-open, single-coil, non-latching relays. See docs/range-switch-sheet06-connectivity-revC.md. PB3 conflicts with SWO; move it if SWO is required.
+
+
+## MCU sheet Rev B additions (2026-12-24)
+
+See docs/mcu-sheet07-connectivity-revB.md for U701/U702 pin-level connectivity. The previous RANGE_A0/A1/A2 and RELAY_SET_CMD/RELAY_RESET_CMD allocation is superseded by PB2=RELAY_DATA, PB3=RELAY_SHIFT_CLK, PB4=RELAY_LATCH_CLK, PC3=RELAY_MASTER_EN. PB8/PB9 connect the 24LC256-I/SN EEPROM I2C bus. Earlier physical pad-number claims are not released; verify the STM32G474RET6 LQFP64 package and AF matrix before wiring.
