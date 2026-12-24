@@ -141,3 +141,8 @@ Earlier documents mentioned latching relays and SET/RESET commands. This Rev C d
 - K601–K608 are drawn as SPDT relay symbols; COM/NO are used and NC is explicitly left unconnected. This preserves an open measurement path when de-energized.
 - K609–K611 and K613–K617 are DPST-NO symbols. K612 remains SPDT break-before-make with NC=DCI and NO=DCV.
 - U601–U603, U604–U606 and U607 have been re-laid out to avoid overlap between driver pins and relay contacts.
+
+
+## K612 power-off state clarification
+
+K612 NC is connected to CURRENT_OUT_FILT (DCI), NO is connected to DCV_OUT, and COM goes to ADC_IN_P_PRE. With coil power removed, the NC/ DCI path is selected. The BBM action creates only a brief transfer gap, not a sustained open state. Add a separate normally-open series isolation relay if the ADC input must be disconnected during startup or range changes.
