@@ -94,3 +94,9 @@ This is a protection architecture and pin-level planning document, not a release
 
 - DCV terminal input impedance is now calculated in `docs/dcv-sheet04-connectivity-revC.md` with the 10kΩ R901 series chain and 10.0909MΩ R410 branch. The nominal result is approximately 10.000091MΩ when F901 is DNP.
 - This is a nominal network calculation, not a safety validation. F901, R901 pulse capability, clamp MPNs, transient energy and leakage remain unqualified.
+
+
+## Schematic conversion Rev A reconciliation
+
+- R903/R904 are now shown as DNP series positions between the range selector and ADS1262 differential inputs; values are pending settling/noise and fault-current analysis.
+- DCV low terminal is common `GND`; DCI low remains `DCI_LO` and is not directly grounded.
