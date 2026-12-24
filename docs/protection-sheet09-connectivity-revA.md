@@ -12,9 +12,9 @@ Protection parts must not silently compromise the 10MΩ DCV input impedance, hig
 
 Proposed signal path:
 
-J901 DCV_HI -> F901 (optional, voltage-rated low-current fuse; only if its resistance/leakage is acceptable) -> R901A…R901J series pulse/voltage-rated resistor string -> DCV_HI_PROT -> existing selectable 1GΩ divider/tap network -> U401 ADA4530-1.
+J1001 pin 1 DCV_HI -> F901 (optional, voltage-rated low-current fuse; only if its resistance/leakage is acceptable) -> R901A…R901J series pulse/voltage-rated resistor string -> DCV_HI_PROT -> existing selectable 1GΩ divider/tap network -> U401 ADA4530-1.
 
-J902 DCV_LO -> DCV_LO_PROT / AGND_DCV according to the existing DCV architecture.
+J1001 pin 2 DCV_LO -> DCV_LO_PROT / AGND_DCV according to the existing DCV architecture.
 
 ### 2.1 Series resistor string
 
@@ -42,7 +42,7 @@ J902 DCV_LO -> DCV_LO_PROT / AGND_DCV according to the existing DCV architecture
 
 Proposed path:
 
-J903 DCI_HI -> F903 current-range fuse / current-rated protection -> K613…K617 selected shunt path -> DCI_LO / floating-return terminal.
+J1002 pin 1 DCI_HI -> F903 current-range fuse / current-rated protection -> K613…K617 selected shunt path -> DCI_LO / floating-return terminal.
 
 - F903 is a provisional fuse location, not a selected fuse. Its DC voltage rating, interrupt rating, time-current curve, cold resistance, temperature rise and burden voltage must be checked for every range.
 - The 200µA and 2mA ranges are especially sensitive to fuse resistance, thermal EMF and leakage. A single fuse shared across all ranges may make the low-current accuracy target impractical; evaluate separate range-specific protection or a qualified low-burden fuse arrangement.
@@ -55,15 +55,15 @@ J903 DCI_HI -> F903 current-range fuse / current-rated protection -> K613…K617
 
 | Ref | Proposed connection / function | Status |
 |---|---|---|
-| J901 | DCV_HI input | Connector rating TBD |
-| J902 | DCV_LO input | Connector rating TBD |
+| J1001 pin 1 | DCV_HI input | Connector rating TBD |
+| J1001 pin 2 | DCV_LO input | Connector rating TBD |
 | F901 | Optional DCV series fuse | DNP until resistance/leakage and DC rating qualified |
 | R901A–R901J | Series voltage-rated resistor string | 10×1kΩ preliminary total 10kΩ; recalculate |
 | D901/D902 | Low-leakage input clamp option | Footprints only; part TBD |
 | R903/R904 | ADC input current-limit/filter resistors | Value TBD by settling/error analysis |
 | D903/D904 | ADC input clamp option | Part/threshold TBD |
-| J903 | DCI_HI input | High-current terminal TBD |
-| J904 | DCI_LO input | High-current terminal TBD |
+| J1002 pin 1 | DCI_HI input | High-current terminal TBD |
+| J1002 pin 2 | DCI_LO input | High-current terminal TBD |
 | F903 | DCI fuse/protection | Range-specific rating and burden TBD |
 
 ## 5. Layout and validation requirements
