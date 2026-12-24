@@ -148,3 +148,5 @@ Added `docs/power-sheet01-connectivity-revB.md` with pin-level regulator wiring 
 - ADC page Rev C corrects unused ADS1262 input biasing: AIN2–AIN5, AIN8, AIN9 and AINCOM are biased to REFOUT_2V5_ADC; AIN0/AIN1 remain the external ADC reference pair.
 - BOM now includes the reference/ADC support passives and the K612 relay type has been normalized to SPDT, normally-open, non-latching.
 - All ten pages remain design specifications and functional KiCad page drafts. Full symbol-and-wire schematics, ERC, PCB, DRC and schematic-derived PDF are not complete.
+
+- DCI sheet Rev C and relay truth table Rev C supersede earlier Rev B drafts and align all relay control with normally-open, non-latching contacts.
