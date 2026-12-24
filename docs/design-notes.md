@@ -122,3 +122,10 @@ The power-sheet specification is `docs/power-sheet01-connectivity-revB.md`. The 
 - DCV sheet Rev C explicitly includes the 10kΩ protection string in the terminal input impedance calculation and adjusts the internal 10MΩ branch to 10.0909MΩ nominal. This assumes the protection chain remains 10kΩ and F901 is DNP; final protection changes require recalculation.
 - DCI sheet Rev C supersedes Rev B and aligns safe switching behavior with normally-open, single-coil, non-latching relay contacts.
 - Relay contact truth table Rev C supersedes the earlier latching relay notes. K612 is a physical SPDT break-before-make relay.
+
+
+## DISPLAY / PROTECTION / CONNECTORS revision reconciliation (2026-12-24)
+
+- DISPLAY Rev C includes the verified STM32G474RET6 LQFP64 SPI2/control pad map; exact TFT module remains TBD.
+- PROTECTION Rev B references the corrected DCV terminal input impedance network, but final fuse/clamp/energy qualification is still open.
+- CONNECTORS Rev B includes SWD, optional USB data and TFT MCU pad mapping; mechanical connector selection and USB VBUS sensing remain open.
