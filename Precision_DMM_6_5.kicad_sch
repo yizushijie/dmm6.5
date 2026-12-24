@@ -5,8 +5,8 @@
   (paper "A3")
   (title_block
     (title "Precision DMM 6.5 — Top Level")
-    (date "2026-12-23")
-    (rev "Draft A")
+    (date "2026-12-24")
+    (rev "Electrical schematic draft Rev A")
     (company "Engineering draft — not released for fabrication")
   )
   (lib_symbols)
@@ -16,7 +16,7 @@
     (effects (font (size 2.5 2.5) (bold yes)) (justify left top))
     (uuid "97cd89c4-a1cf-4621-9f75-dccb0338fc3e")
   )
-  (text "10-sheet functional block hierarchy. These pages document architecture; they are not yet pin-level electrical schematics."
+  (text "10-sheet KiCad electrical schematic draft. Each page now contains pin-numbered custom symbols, global net labels and no-connect markers. See docs/kicad-schematic-conversion-revA.md for validation status and open items."
     (exclude_from_sim no)
     (at 25 25 0)
     (effects (font (size 1.4 1.4)) (justify left top))
