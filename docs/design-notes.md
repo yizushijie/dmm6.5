@@ -106,3 +106,12 @@ The power-sheet specification is `docs/power-sheet01-connectivity-revB.md`. The 
 - U202/U203 remain independent OPA388 followers generating VREF_2V5 and VMID_2V5. ADS1262 external reference uses AIN0/REFP1 and AIN1/REFN1, with C308=100nF across the pair and R203=100kΩ across the reference pins as a fail-safe/low-reference-monitor bias.
 - OPA388 stability into the ADC reference bypass network and reference transient loading must be verified on hardware. R202 is an optional output isolation tuning position, not a frozen series value.
 - ADR4525B initial error can be ±200ppm; the 100ppm instrument target therefore requires calibration and a complete uncertainty budget. This is still a pin-level specification, not a symbol-wired KiCad sheet or ERC pass.
+
+
+## Ten-sheet integration audit — Rev B (2026-12-24)
+
+- Cross-page connector, power, reference, ADC, measurement, relay, MCU and display nets are consolidated in `docs/cross-sheet-integration-audit-revB.md`.
+- REFERENCE Rev B confirms the ADR4525BRZ SOIC-8 pin map and adds VIN 1µF bypass; ADC Rev C corrects unused analog input biasing and adds the 100kΩ external reference fail-safe resistor.
+- The BOM has been reconciled for the ADC/reference passives and K612 relay contact/function description.
+- Remaining release blockers include DCV loaded-divider/input-impedance calculation, DCI 100ppm gain architecture, relay part qualification, 2A thermal/fault-current verification, MCU physical pad/AF mapping, TFT module selection, ADC reference/input stability and full protection coordination.
+- The KiCad pages are still functional drafts, not symbol-wired schematics. No ERC/DRC, fabrication readiness, or measured 100ppm performance is claimed.
