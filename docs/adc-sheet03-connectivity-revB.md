@@ -1,6 +1,6 @@
-# ADS1262 第03页电气连接审查 — Rev B
+# ADS1262 第03页电气连接审查 — Rev C
 
-日期：2026-12-23  
+日期：2026-12-24  
 器件：U301 ADS1262IPWR，TSSOP-28  
 依据：TI ADS1262/ADS1263 数据手册 SBAS661C，图6-1、表6-1、§9.3.8、§10.3、§12。
 
@@ -10,7 +10,7 @@
 
 1. U301 pin 21/22 分别为 AIN0/AIN1，同时也是 ADC1 外部参考 REFP1/REFN1 输入。将 ADR4525 缓冲后的 VREF_2V5 接 pin 21、AGND_REF 接 pin 22，配置 ADC1 REFMUX 选择 REFP1/REFN1。**因此 AIN0/AIN1 不再作为普通测量输入使用。**
 2. U301 pin 8 REFOUT 是内部 2.5 V 基准缓冲输出，不是外部基准输入。外部参考仍然从 AIN0/AIN1 进入。
-3. 为避免未用模拟输入悬空，本版采用内部基准保持使能的方案：REFOUT(pin 8) 接 C302=1µF 到 AVSS，并接 AIN8(pin 1)、AIN9(pin 2)、AINCOM(pin 3) 作为未用模拟输入的静态偏置。ADC1 的转换参考仍选外部 REFP1/REFN1。固件必须保持 INTREF=1，并在内部基准启动稳定后才开始转换。该并用方案在整机噪声测试前仍属设计选择，若测得 REFOUT 噪声耦合，可改为单独低噪声偏置源并重新审查。
+3. 为避免未用模拟输入悬空，本版采用内部基准保持使能的方案：REFOUT(pin 8) 接 C302=1µF 到 AVSS，并接 AIN8(pin 1)、AIN9(pin 2)、AINCOM(pin 3) 及 AIN2–AIN5(pin 23–26) 作为未用模拟输入的中点偏置。ADC1 的转换参考仍选外部 REFP1/REFN1。固件必须保持 INTREF=1，并在内部基准启动稳定后才开始转换。该并用方案在整机噪声测试前仍属设计选择，若测得 REFOUT 噪声耦合，可改为单独低噪声偏置源并重新审查。
 4. AIN6/AIN7 分别作为测量差分输入正/负端：AIN6(pin 27)=ADC_IN_P，AIN7(pin 28)=ADC_IN_N。DCV/DCI 通过互斥继电器送入 ADC_IN_P；ADC_IN_N 以 VMID_2V5 为基准。不得将 AIN7 直接接 AGND，否则与前端 0–5 V 中点偏置架构不符。
 5. TI 的典型串行连接图建议 SPI 线串联小阻值电阻；本设计预留 R301–R304=47Ω，靠近 MCU/ADC 端择一布局，最终按波形确认是否装配。
 
@@ -40,10 +40,10 @@
 | 20 | RESET/PWDN | ADC_RESET_N | MCU PA8；R307=10k 上拉到 +3V3_D，复位时保持高 |
 | 21 | AIN0 / REFP1 | VREF_2V5 | 外部参考正端；配置 REFMUX.P=REFP1 |
 | 22 | AIN1 / REFN1 | AGND_REF | 外部参考负端；配置 REFMUX.N=REFN1 |
-| 23 | AIN2 | NC | 预留，不作为本版测量输入；PCB 预留测试/偏置焊盘，不可随意接地 |
-| 24 | AIN3 | NC | 同上 |
-| 25 | AIN4 | NC | 同上 |
-| 26 | AIN5 | NC | 同上 |
+| 23 | AIN2 | REFOUT_2V5_ADC | 未用模拟输入偏置到中点，降低输入漏电 |
+| 24 | AIN3 | REFOUT_2V5_ADC | 未用模拟输入偏置到中点，降低输入漏电 |
+| 25 | AIN4 | REFOUT_2V5_ADC | 未用模拟输入偏置到中点，降低输入漏电 |
+| 26 | AIN5 | REFOUT_2V5_ADC | 未用模拟输入偏置到中点，降低输入漏电 |
 | 27 | AIN6 | ADC_IN_P | 通过 K612 互斥路径选择 DCV_OUT 或 CURRENT_AMP_OUT |
 | 28 | AIN7 | ADC_IN_N | 接 VMID_2V5 的低噪声参考回路；与 ADC_IN_P 构成差分输入 |
 
@@ -51,7 +51,7 @@
 
 - U201 ADR4525BRZ → U202 OPA388 缓冲 → VREF_2V5 → U301 pin 21 AIN0/REFP1。
 - U201/U203 独立缓冲生成 VMID_2V5；VMID 不得与 VREF_2V5 短接。
-- C308=100nF C0G/低介质吸收电容直接跨 AIN0(pin21) 与 AIN1(pin22)，回路最短。
+- C308=100nF C0G/低介质吸收电容直接跨 AIN0(pin21) 与 AIN1(pin22)，回路最短。R203=100kΩ 跨接 VREF_2V5 与 AGND_REF，靠近参考引脚，按 TI 低参考监测建议提供差分泄放路径。
 - AGND_REF 在参考负端附近单点汇入模拟地回流；不得让继电器线圈或 TFT 背光电流流经此处。
 - 参考源输出阻抗、瞬态驱动能力和 C308 稳定性需按 ADR4525/OPA388 数据手册及实测确认。
 
@@ -87,7 +87,7 @@
 ## 7. 仍需关闭的项目
 
 - 确认 REFOUT 同时偏置 AIN8/AIN9/AINCOM 后的噪声和启动稳定性；必要时改为单独低噪声偏置。
-- 确认 AIN2–AIN5 未用脚的最终处理，结合 TI 推荐布局和输入漏电测试决定是否并入 REFOUT 偏置。
+- AIN2–AIN5 已按 TI 未用输入建议接入 REFOUT_2V5_ADC 中点偏置；仍需实测确认该节点噪声和漏电。
 - 核查 ADS1262 数据率、滤波器、START 模式和 DRDY 4Hz 实测现象。
 - 将本连接表录入 KiCad 符号/连线，导出 netlist，与此表逐项 diff，再执行 ERC。
 - 所有模拟输入的保护电阻/钳位和 ADC 绝对最大额定值须在故障分析后冻结。
@@ -99,3 +99,12 @@
   - §9.3.8: ADC1 internal/external reference
   - §10.3: typical application and serial interface
   - §12: PCB layout example; unused inputs tie to REFOUT for lowest leakage current
+
+
+## Rev C 修订记录（2026-12-24）
+
+1. 根据 TI ADS1262/ADS1263 SBAS661C §10.1.7 与 §12 的未用输入建议，将 AIN2–AIN5(pin 23–26) 从 NC 改接 REFOUT_2V5_ADC（内部 2.5V REFOUT 中点偏置），降低未用输入漏电。AIN8/AIN9/AINCOM 同样由 REFOUT 偏置。
+2. 与 REFERENCE Rev B 对齐：C308=100nF 跨 AIN0/AIN1；增加 R203=100kΩ 跨 VREF_2V5/AGND_REF，满足低参考监测的外部偏置建议。
+3. VREF_2V5 仍是外部 ADC1 转换参考；REFOUT_2V5_ADC 仅用于未用输入中点偏置，二者功能不同，禁止直接短接。
+4. AIN2–AIN5 不得被误用于外部参考2/3或测量通道，固件应将对应 IDAC/GPIO 功能关闭。
+5. 本版仍是逐引脚设计基准，正式 KiCad 符号、导线、ERC 与 netlist diff 尚未完成。
