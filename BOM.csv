@@ -52,13 +52,11 @@ K605-K608,SPDT precision signal relay,TBD,4,Select one VZERO divider output; COM
 K609-K611,DPST precision signal relay,TBD,3,Switch paired Rf and R4 gain resistors,MPN selection required; low thermal EMF
 K612,SPDT break-before-make relay,TBD,1,ADC input selector: NC=DCI output and NO=DCV output,Unpowered state selects DCI via NC; add separate NO isolation relay if all-open is required; verify contact rating/pinout
 K613-K617,DPST current/Kelvin range relay,TBD,5,Select DCI shunt branch with separate current and Kelvin-sense poles,MPN TBD; K617 requires continuous-current and fault-current margin; contact pinout TBD
-
 U601-U603,74HC595D,74HC595D,3,Serial relay command registers,Preliminary; verify package/timing
 U604-U606,ULN2803A,ULN2803A,3,Relay coil sink drivers,Preliminary; verify coil current and dissipation
 R601,10k,10k,1,Relay shift-register output-enable pull-up,Preliminary
 C601-C603,100nF,100nF,3,Relay driver logic decoupling,Required
 C604,220uF,TBD,1,Relay rail bulk capacitor,Package/ESR/ripple current TBD after coil selection
-
 U702,24LC256-I/SN,24LC256-I/SN,1,32-Kbit I2C calibration EEPROM,Preliminary; verify package and write-protect policy
 R703/R704,4.7k,4.7k,2,I2C3_SDA/SCL pull-ups to +3V3_D on PC9/PC8,Calculate for bus capacitance and I2C3 speed
 C702,100nF,100nF,1,EEPROM local bypass,Required
