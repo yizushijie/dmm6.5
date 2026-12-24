@@ -13,8 +13,8 @@
 | 02 | REFERENCE | `docs/reference-sheet02-connectivity-revB.md` | Rev B；ADR4525/OPA388引脚及电容、ADC参考接口已核对 |
 | 03 | ADC | `docs/adc-sheet03-connectivity-revB.md`（正文 Rev C） | Rev C；ADS1262逐脚、外部参考和未用输入偏置已修正 |
 | 04 | DCV_INPUT | `docs/dcv-sheet04-connectivity-revB.md` | Rev B；高阻分压、缓冲、增益/偏置与继电器路径已定义 |
-| 05 | DCI_INPUT | `docs/dci-sheet05-connectivity-revB.md` | Rev B；五档分流器、INA190、Kelvin路径已定义 |
-| 06 | RANGE_SWITCH | `docs/range-switch-sheet06-connectivity-revC.md` | Rev C；17路继电器控制、驱动和互锁要求已定义 |
+| 05 | DCI_INPUT | `docs/dci-sheet05-connectivity-revC.md` | Rev C；五档分流器、INA190、Kelvin路径与非锁存继电器已对齐 |
+| 06 | RANGE_SWITCH | `docs/range-switch-sheet06-connectivity-revC.md` and `docs/relay-contact-truth-table-revC.md` | Rev C；17路继电器控制、驱动和互锁要求已定义 |
 | 07 | MCU | `docs/mcu-sheet07-connectivity-revB.md` | Rev B；STM32逻辑GPIO、EEPROM、SWD和接口已定义 |
 | 08 | DISPLAY | `docs/display-sheet08-connectivity-revB.md` | Rev B；SPI TFT逻辑接口已定义，具体模块待选 |
 | 09 | PROTECTION | `docs/protection-sheet09-connectivity-revA.md` | Rev A；保护拓扑和约束已定义，器件/能量配合待验证 |
