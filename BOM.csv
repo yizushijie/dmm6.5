@@ -110,7 +110,6 @@ Q101,Reverse-polarity MOSFET,TBD,1,+12V input reverse-polarity protection,Select
 D101,TVS diode,TBD,1,+12V input transient clamp,Select VRWM clamping voltage pulse power and coordination with fuse
 R410A-R410J,1M 0.1%,High-voltage precision resistor,10,DCV terminal input impedance shunt chain,Rev C; total with R411=10.0909M; voltage/TCR/VCR qualification required
 R411,90.9k 0.1%,Precision resistor,1,DCV terminal input impedance shunt chain trim,Rev C; combine with 10x1M for 10.0909M
-R121,100k,0603 resistor,1,TPS62162 PG pull-up to +3V3_D,Preliminary
 R131,100k,0603 resistor,1,TPS62163 PG pull-up to +3V3_D,Preliminary
 R701,10k,0603 resistor,1,STM32 NRST pull-up to +3V3_D,Preliminary
 R702,10k,0603 resistor,1,STM32 BOOT0 pulldown to DGND,Required; PB8-BOOT0 not used for I2C
