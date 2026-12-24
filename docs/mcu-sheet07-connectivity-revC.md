@@ -74,13 +74,13 @@ Use 24LC256-I/SN, SOIC-8, on I2C3:
 | 2 | A1 | DGND |
 | 3 | A2 | DGND |
 | 4 | VSS | DGND |
-| 5 | SDA | I2C_SDA |
-| 6 | SCL | I2C_SCL |
+| 5 | SDA | I2C3_SDA |
+| 6 | SCL | I2C3_SCL |
 | 7 | WP | DGND (write enabled); firmware controls write policy |
 | 8 | VCC | +3V3_D |
 
 - PC8 (pin 40) -> I2C3_SCL (AF8); PC9 (pin 41) -> I2C3_SDA (AF8).
-- R702/R703 = 4.7 kΩ pull-ups from SCL/SDA to +3V3_D; calculate final values for bus capacitance and selected I2C speed.
+- R702/R703 = 4.7 kΩ pull-ups from I2C3_SCL/I2C3_SDA to +3V3_D; calculate final values for bus capacitance and selected I2C speed.
 - C702 = 100 nF from U702 VCC to DGND.
 - With A0=A1=A2=0, 7-bit address is 0x50.
 - Use page-aware writes and ACK polling; avoid writing calibration data on every sample.
@@ -115,7 +115,7 @@ PA13 -> SWDIO; PA14 -> SWCLK. If SWO is not needed, leave J1005 pin 6 unconnecte
 ## 9. Firmware safety and startup state
 
 1. Hardware pull states must keep relay outputs disabled, ADC reset/stopped and current amplifier disabled while MCU pins are high impedance.
-2. Configure PC3 low, PC9 low, ADC_RESET_N asserted and ADC_START inactive before enabling peripheral alternate functions.
+2. Configure PC3 low, PB6 low, ADC_RESET_N asserted and ADC_START inactive before enabling peripheral alternate functions.
 3. Set 74HC595 /OE disabled; shift and latch an all-zero command image; wait the relay release time.
 4. Configure clocks, GPIO, I2C EEPROM, display and ADC SPI.
 5. Read calibration EEPROM; verify version, CRC, range count and coefficient sanity. If invalid, enter uncalibrated mode and clearly flag readings.
@@ -131,12 +131,12 @@ PA13 -> SWDIO; PA14 -> SWCLK. If SWO is not needed, leave J1005 pin 6 unconnecte
 | PA4–PA8 | ADS1262 SPI/CS/RESET |
 | PB0–PB1 | ADS1262 DRDY/START |
 | PB2–PB4 | Relay serial DATA/CLOCK/LATCH |
-| PB8–PB9 | EEPROM I2C |
+| PC8–PC9 | EEPROM I2C3 |
 | PB10–PB15 | TFT SPI/control |
 | PC3 | Relay master enable request |
 | PC6 | TFT backlight enable |
-| PC7–PC8 | Mode request/status |
-| PC9 | INA190 enable |
+| PC7 | MODE_V request/status |
+| PB6 | INA190 enable |
 | PA13–PA14 | SWD |
 
 The peripheral mappings below use SPI1 (PA5/6/7 AF5), SPI2 (PB13/14/15 AF5), and I2C3 (PC8/PC9 AF8). GPIO CS/control signals are software controlled. PB8-BOOT0 is kept separate from I2C pull-ups.
