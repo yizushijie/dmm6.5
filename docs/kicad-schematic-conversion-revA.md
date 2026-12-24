@@ -8,7 +8,7 @@ Project: `Precision_DMM_6_5`
 
 The previous text-only sheet drafts have been replaced on this branch with ten hierarchical KiCad schematic pages containing placed symbol instances, pin numbers, pin names, wire stubs, global net labels and explicit no-connect markers.
 
-A project-local symbol library is provided at `symbols/DMM_Custom.kicad_sym`, registered by `sym-lib-table`. The symbols are custom KiCad symbols whose pin numbers/names follow the current page specifications. They are intentionally simple block-style symbols rather than imported vendor artwork; this keeps pin identity and global-net connectivity explicit while the design is being reconciled.
+A project-local symbol library is provided at `symbols/DMM_Custom.kicad_sym`, registered by `sym-lib-table`. The symbols are custom KiCad symbols whose pin numbers/names follow the current page specifications. The current ten pages contain 200 symbol instances, 670 wire stubs, 682 global labels and 90 explicit no-connect markers. They are intentionally simple block-style symbols rather than imported vendor artwork; this keeps pin identity and global-net connectivity explicit while the design is being reconciled.
 
 | Sheet | Page | Main populated symbols |
 |---|---:|---|
@@ -28,9 +28,9 @@ A project-local symbol library is provided at `symbols/DMM_Custom.kicad_sym`, re
 - `+12V_IN` and `PGND_POWER`: J1003 → input protection/power tree.
 - `+12V_PROT` is aliased to `+12V_AFE` for the ADA4530-1 front end.
 - `+5V_A`, `+3V3_D`, `+5V_RELAY` are global supply labels.
-- `REF_RAW` feeds two independent OPA388 buffers; `VREF_2V5` and `VMID_2V5` remain distinct.
-- ADS1262 AIN0/AIN1 use the external reference; AIN6/AIN7 are the measurement differential input, with AIN7 referenced to VMID_2V5.
-- MCU SPI1-side nets use `SPI1_SCK_MCU`, `SPI1_MOSI_MCU`, `SPI1_MISO_MCU` and `MCU_ADC_DRDY`, separated from ADC-side nets by the designated series-resistor positions.
+- `REF_RAW` feeds two independent OPA388 buffers; U202 output is `VREF_BUF_RAW`, through R202 (0Ω tuning/isolation position) to `VREF_2V5`; `VMID_2V5` remains independent.
+- ADS1262 AIN0/AIN1 use the external reference; AIN6/AIN7 are the measurement differential input. K612 routes the selected signal through R903 to AIN6; R904 feeds VMID_2V5 to AIN7. R903/R904 are DNP placeholders pending settling/noise review.
+- MCU SPI1-side nets use `SPI1_SCK_MCU`, `SPI1_MOSI_MCU`, `SPI1_MISO_MCU` and `MCU_ADC_DRDY`, separated from ADC-side nets by the designated series-resistor positions. TFT SPI has optional DNP R803–R805 damping positions.
 - EEPROM is on PC8/PC9 I2C3; PB8-BOOT0 is reserved.
 - K601–K617 coil drivers and relay contact pins are represented by logical global nets across pages 04/05/06.
 - DCI shunt high terminals have separate current and Kelvin-sense relay contacts; low side returns to DCI_LO/SHUNT_KELVIN_LO.
