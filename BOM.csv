@@ -21,7 +21,6 @@ U401,ADA4530-1,ADA4530-1ARZ,1,Electrometer input buffer,Preliminary
 U402,AD8628,AD8628ARZ,1,Precision DCV gain/offset stage,Preliminary
 U501,INA190A1,INA190A1IDDFR,1,Current shunt amplifier gain 25 V/V,Preliminary
 U701,STM32G474RET6,STM32G474RET6,1,Main MCU,Preliminary
-U901,Protection network,TBD,1,DCV/DCI input protection devices,Not selected
 U403,AD8628,AD8628ARZ,1,Buffer selected VZERO divider before gain network,Add to design
 R401A-R401F,100M 0.1%,High-voltage low-TCR resistor TBD,6,DCV 1G divider upper 600M segment,Voltage coefficient and working voltage qualification required
 R402A-R402D,80M 0.1%,High-voltage low-TCR resistor TBD,4,DCV 1G divider 320M segment,Voltage coefficient and working voltage qualification required
@@ -51,8 +50,8 @@ RSHUNT_2A,0.04R 0.1%,Four-terminal high-current shunt TBD,1,±2A current range s
 K601-K604,Low-leakage reed relay,TBD,4,Select one DCV high-impedance divider tap,MPN selection required; insulation/leakage critical
 K605-K608,Precision signal relay,TBD,4,Select one VZERO divider output,MPN selection required; low thermal EMF
 K609-K611,DPST precision signal relay,TBD,3,Switch paired Rf and R4 gain resistors,MPN selection required; low thermal EMF
-K612,SPDT normally-open non-latching signal relay,TBD,1,Physical break-before-make DCV/DCI ADC input selector,MPN/contact topology/coil driver verification required
-K613-K617,High-current range relay,TBD,5,Select one DCI shunt branch,MPN TBD; K617 requires continuous-current and fault-current margin; contact pinout TBD
+K612,SPDT break-before-make relay,TBD,1,ADC input selector: NC=DCI output and NO=DCV output,Verify power-off fail-safe state, contact rating and physical pinout
+K613-K617,DPST current/Kelvin range relay,TBD,5,Select DCI shunt branch with separate current and Kelvin-sense poles,MPN TBD; K617 requires continuous-current and fault-current margin; contact pinout TBD
 
 U601-U603,74HC595D,74HC595D,3,Serial relay command registers,Preliminary; verify package/timing
 U604-U606,ULN2803A,ULN2803A,3,Relay coil sink drivers,Preliminary; verify coil current and dissipation
