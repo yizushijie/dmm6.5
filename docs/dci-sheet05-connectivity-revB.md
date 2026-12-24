@@ -4,7 +4,7 @@
 
 This sheet defines the five DC current ranges and the INA190 signal-conditioning stage. It is a pin-level connectivity specification for conversion into the KiCad sheet; it is not yet a symbol-wired schematic or an ERC-approved netlist.
 
-- External terminals: J1003 pin 1 = DCI_HI, pin 2 = DCI_LO.
+- External terminals: J1002 pin 1 = DCI_HI, pin 2 = DCI_LO.
 - Positive current convention: current enters DCI_HI and exits DCI_LO.
 - Selected shunt sense polarity: SHUNT_KELVIN_HI is the DCI_HI-side shunt terminal; SHUNT_KELVIN_LO is the DCI_LO-side terminal.
 - The selected shunt drop is nominally +80 mV at positive full scale and −80 mV at negative full scale.
