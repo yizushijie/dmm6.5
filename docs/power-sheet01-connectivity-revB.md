@@ -27,19 +27,19 @@ The device is a synchronous buck with integrated MOSFETs and 3A nominal capabili
 
 | Pin | Name | Connection |
 |---:|---|---|
-| 1 | BOOT | C101 100nF to SW pin 3 |
-| 2 | GND | PGND_POWER ground return |
-| 3 | SW | L101 10uH to +6V2_AUX; keep switch node compact |
-| 4 | VIN | +12V_PROT; C102/C103 local input capacitors to PGND_POWER |
-| 5 | EN | Enable from +12V_PROT through the datasheet-recommended enable/UVLO network; do not leave floating |
-| 6 | FB | R101/R102 divider midpoint |
+| 1 | GND | PGND_POWER ground return; Kelvin reference for FB divider |
+| 2 | SW | L101 10uH to +6V2_AUX; keep switch node compact |
+| 3 | VIN | +12V_PROT; C102/C103 local input capacitors to PGND_POWER |
+| 4 | FB | R101/R102 divider midpoint |
+| 5 | EN | Leave floating for always-enabled operation (internal pull-up); if shutdown control is added, use open-drain/open-collector and respect EN voltage limits |
+| 6 | BOOT | C101 100nF between BOOT pin 6 and SW pin 2 |
 
 Feedback calculation using nominal VFB=0.6V:
 - R101 (top, +6V2_AUX to FB) = 100kΩ, 1%.
 - R102 (bottom, FB to PGND_POWER) = 10.7kΩ, 1%.
 - VOUT = 0.6 × (1 + 100k/10.7k) = 6.207V nominal.
 
-These are starting values; validate actual feedback reference, resistor tolerance, output tolerance, inductor ripple/current rating, loop stability, and transient response against the current TPS54302 datasheet. Select L101 saturation current with margin above peak inductor current. Initial capacitor population: C102/C103=10uF each at VIN; C104/C105=22uF each at output; exact dielectric, voltage derating, ESR and layout require verification.
+The current TI DDC package pinout is GND=1, SW=2, VIN=3, FB=4, EN=5, BOOT=6. EN is internally biased to enable when left floating; never tie it directly to +12V because the recommended EN operating maximum is 5.5V. These are starting values; validate actual feedback reference, resistor tolerance, output tolerance, inductor ripple/current rating, loop stability, and transient response against the current TPS54302 datasheet. Select L101 saturation current with margin above peak inductor current. Initial capacitor population: C102/C103=10uF each at VIN; C104/C105=22uF each at output; exact dielectric, voltage derating, ESR and layout require verification.
 
 ## 3. U102 — TPS7A4700RGWT, low-noise +5V_A
 
