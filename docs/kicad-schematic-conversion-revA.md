@@ -8,7 +8,7 @@ Project: `Precision_DMM_6_5`
 
 The previous text-only sheet drafts have been replaced on this branch with ten hierarchical KiCad schematic pages containing placed symbol instances, pin numbers, pin names, wire stubs, global net labels and explicit no-connect markers.
 
-A project-local symbol library is provided at `symbols/DMM_Custom.kicad_sym`, registered by `sym-lib-table`. The symbols are custom KiCad symbols whose pin numbers/names follow the current page specifications. The current ten pages contain 199 symbol instances, 667 wire stubs, 679 global labels and 91 explicit no-connect markers. They are intentionally simple block-style symbols rather than imported vendor artwork; this keeps pin identity and global-net connectivity explicit while the design is being reconciled.
+A project-local symbol library is provided at `symbols/DMM_Custom.kicad_sym`, registered by `sym-lib-table`. The symbols are custom KiCad symbols whose pin numbers/names follow the current page specifications. The current ten pages contain 199 symbol instances, 667 wire stubs, 678 global labels and 91 explicit no-connect markers. They are intentionally simple block-style symbols rather than imported vendor artwork; this keeps pin identity and global-net connectivity explicit while the design is being reconciled.
 
 | Sheet | Page | Main populated symbols |
 |---|---:|---|
