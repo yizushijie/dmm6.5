@@ -12,14 +12,14 @@ The previous plan used TPS7A20 LDOs for both +3V3_D and +5V_RELAY from a nominal
 | +12V_IN | J1003 | — | Board input | Single positive input |
 | +12V_PROT | F101/Q101/D101 | — | Depends on load | Reverse-polarity and transient-protected input |
 | +12V_AFE | +12V_PROT | — | ADA4530-1 and analog circuitry requiring 12V | Direct protected input; no negative rail |
-| +6V2_AUX | U101 TPS54302 | 1A design budget | Feeds LDO and point-of-load bucks |
+| +6V4_AUX | U101 TPS54302 | 1A design budget | Feeds LDO and point-of-load bucks |
 | +5V_A | U102 TPS7A4700 | 300mA initial budget | Analog/ADC/op-amp supply | Low-noise post-regulated rail |
 | +3V3_D | U103 TPS62162 | 500mA initial budget, 1A device | STM32, EEPROM, digital logic | Switching digital rail |
 | +5V_RELAY | U104 TPS62163 | 300mA initial budget, 1A device | Relay coils/driver rail | Switching relay rail |
 
-The +12V_AFE net is derived from +12V_PROT, not from the +6V2_AUX rail. Confirm the external +12V adapter tolerance and surge envelope against every connected device's absolute maximum ratings before release.
+The +12V_AFE net is derived from +12V_PROT, not from the +6V4_AUX rail. Confirm the external +12V adapter tolerance and surge envelope against every connected device's absolute maximum ratings before release.
 
-## 2. U101 — TPS54302DDCR, +12V to +6V2_AUX
+## 2. U101 — TPS54302DDCR, +12V to +6V4_AUX
 
 Package: SOT-23-THN, 6-pin (DDC).  
 Nominal switching frequency: 400kHz.  
@@ -28,16 +28,16 @@ The device is a synchronous buck with integrated MOSFETs and 3A nominal capabili
 | Pin | Name | Connection |
 |---:|---|---|
 | 1 | GND | PGND_POWER ground return; Kelvin reference for FB divider |
-| 2 | SW | L101 10uH to +6V2_AUX; keep switch node compact |
+| 2 | SW | L101 10uH to +6V4_AUX; keep switch node compact |
 | 3 | VIN | +12V_PROT; C102/C103 local input capacitors to PGND_POWER |
 | 4 | FB | R101/R102 divider midpoint |
 | 5 | EN | Leave floating for always-enabled operation (internal pull-up); if shutdown control is added, use open-drain/open-collector and respect EN voltage limits |
 | 6 | BOOT | C101 100nF between BOOT pin 6 and SW pin 2 |
 
-Feedback calculation using nominal VFB=0.6V:
-- R101 (top, +6V2_AUX to FB) = 100kΩ, 1%.
-- R102 (bottom, FB to PGND_POWER) = 10.7kΩ, 1%.
-- VOUT = 0.6 × (1 + 100k/10.7k) = 6.207V nominal.
+Feedback calculation using nominal VFB=0.596V:
+- R101 (top, +6V4_AUX to FB) = 100kΩ, 1%.
+- R102 (bottom, FB to PGND_POWER) = 10.2kΩ, 1%.
+- VOUT = 0.6 × (1 + 100k/10.2k) = 6.207V nominal.
 
 The current TI DDC package pinout is GND=1, SW=2, VIN=3, FB=4, EN=5, BOOT=6. EN is internally biased to enable when left floating; never tie it directly to +12V because the recommended EN operating maximum is 5.5V. These are starting values; validate actual feedback reference, resistor tolerance, output tolerance, inductor ripple/current rating, loop stability, and transient response against the current TPS54302 datasheet. Select L101 saturation current with margin above peak inductor current. Initial capacitor population: C102/C103=10uF each at VIN; C104/C105=22uF each at output; exact dielectric, voltage derating, ESR and layout require verification.
 
@@ -59,12 +59,12 @@ Package: VQFN-20 (RGW), not a generic 20-pin symbol without exposed pad. The exa
 | 10 | 0P4V | AGND |
 | 11 | 0P2V | Float |
 | 12 | 0P1V | Float |
-| 13 | EN | +6V2_AUX (always enabled after input rail present) |
+| 13 | EN | +6V4_AUX (always enabled after input rail present) |
 | 14 | NR | C112=1uF to AGND |
-| 15,16 | IN | +6V2_AUX |
+| 15,16 | IN | +6V4_AUX |
 | Exposed pad | Thermal pad | AGND copper plane, via array |
 
-ANY-OUT equation: VOUT=1.4V + sum of grounded programming pins. For 5.0V, ground pin 6 (3.2V) and pin 10 (0.4V), giving 1.4+3.2+0.4=5.0V. Leave all other programming pins floating. Do not connect inactive programming pins to +6V2_AUX.
+ANY-OUT equation: VOUT=1.4V + sum of grounded programming pins. For 5.0V, ground pin 6 (3.2V) and pin 10 (0.4V), giving 1.4+3.2+0.4=5.0V. Leave all other programming pins floating. Do not connect inactive programming pins to +6V4_AUX.
 
 Place C110=10uF minimum close to pins 15/16 and C111=47uF close to pins 1/20; datasheet requires at least 1uF input and 10uF output and recommends 10uF input / 47uF output. Use suitable ceramic voltage derating. The device has a 1A capability; initial board budget is 300mA. At 300mA and 6.2V-to-5.0V, nominal dissipation is about 0.36W. Thermal estimate must include actual copper and ambient conditions.
 
@@ -77,8 +77,8 @@ Package: 8-pin WSON-8 (DSG), exposed thermal pad. Fixed 3.3V output variant.
 | Pin | Name | Connection |
 |---:|---|---|
 | 1 | PGND | PGND_DIG power return |
-| 2 | VIN | +6V2_AUX; C121=10uF close to pin |
-| 3 | EN | +6V2_AUX through enable; may be controlled by system power sequencing if required |
+| 2 | VIN | +6V4_AUX; C121=10uF close to pin |
+| 3 | EN | +6V4_AUX through enable; may be controlled by system power sequencing if required |
 | 4 | AGND | DGND quiet return; connect to exposed pad per datasheet layout |
 | 5 | FB | AGND for fixed-output variant (verify exact Rev E recommendation) |
 | 6 | VOS | +3V3_D sense at output capacitor/load |
@@ -94,8 +94,8 @@ Package: 8-pin WSON-8 (DSG), fixed 5.0V output version.
 | Pin | Name | Connection |
 |---:|---|---|
 | 1 | PGND | PGND_RELAY |
-| 2 | VIN | +6V2_AUX; C131=10uF close to pin |
-| 3 | EN | RELAY_POWER_GOOD gating / +6V2_AUX default enable as sequencing is finalized |
+| 2 | VIN | +6V4_AUX; C131=10uF close to pin |
+| 3 | EN | RELAY_POWER_GOOD gating / +6V4_AUX default enable as sequencing is finalized |
 | 4 | AGND | DGND / quiet return at regulator; exposed pad to ground plane |
 | 5 | FB | AGND for fixed-output variant |
 | 6 | VOS | +5V_RELAY sense at output capacitor/load |
