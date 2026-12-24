@@ -57,6 +57,8 @@ KiCad 硬件设计项目。目标为单 +12V 供电、无负电源轨、STM32G47
 
 ## 5. KiCad工程状态（重要）
 
+当前开发分支 `schematic-conversion` 已将十页文字框架转换为含自定义KiCad符号、引脚编号、网络标签和NC标记的电气原理图草稿。转换说明见 [docs/kicad-schematic-conversion-revA.md](docs/kicad-schematic-conversion-revA.md)。该分支尚待KiCad 9 CLI导出/解析和ERC审查，尚不是制造发布版。
+
 仓库包含 KiCad 项目文件、顶层层级和十个 `.kicad_sch` 页面文件。但**当前十页 KiCad 文件仍是功能框架/文字注释页，并非完成的电气原理图**：尚未放入完整元件符号、逐引脚导线和可验证网表，也未通过ERC。
 
 因此当前状态：
