@@ -11,7 +11,7 @@
 |---:|---|---|---|
 | 01 | POWER | `docs/power-sheet01-connectivity-revB.md` | Rev B；电源树和关键稳压器逐脚定义已整理，负载/热验证待做 |
 | 02 | REFERENCE | `docs/reference-sheet02-connectivity-revB.md` | Rev B；ADR4525/OPA388引脚及电容、ADC参考接口已核对 |
-| 03 | ADC | `docs/adc-sheet03-connectivity-revB.md`（正文 Rev C） | Rev C；ADS1262逐脚、外部参考和未用输入偏置已修正 |
+| 03 | ADC | `docs/adc-sheet03-connectivity-revC.md` | Rev C；ADS1262逐脚、外部参考和未用输入偏置已修正 |
 | 04 | DCV_INPUT | `docs/dcv-sheet04-connectivity-revC.md` | Rev C；端子输入阻抗已计入保护串阻，分压/增益路径已定义 |
 | 05 | DCI_INPUT | `docs/dci-sheet05-connectivity-revC.md` | Rev C；五档分流器、INA190、Kelvin路径与非锁存继电器已对齐 |
 | 06 | RANGE_SWITCH | `docs/range-switch-sheet06-connectivity-revC.md` and `docs/relay-contact-truth-table-revC.md` | Rev C；17路继电器控制、驱动和互锁要求已定义 |
