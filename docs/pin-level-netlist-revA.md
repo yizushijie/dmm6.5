@@ -193,3 +193,8 @@ See docs/mcu-sheet07-connectivity-revB.md for U701/U702 pin-level connectivity. 
 ## DISPLAY sheet Rev B additions (2026-12-24)
 
 See `docs/display-sheet08-connectivity-revB.md` for the provisional U801/J801 display interface, backlight switch conditions, decoupling, SPI damping options and firmware scheduling. Logical MCU nets remain PB12=TFT_CS_N, PB13=TFT_SCLK, PB14=TFT_MISO (optional), PB15=TFT_MOSI, PB10=TFT_DC, PB11=TFT_RESET_N and PC6=TFT_BL_EN. Exact TFT module pinout, supply voltage, backlight topology/current, connector pitch and STM32 physical pad/AF mapping are not frozen. Do not connect a bare LED string directly to a GPIO; Q801 low-side switching is conditional on the selected module's documented backlight circuit.
+
+
+## PROTECTION sheet Rev A additions (2026-12-24)
+
+See `docs/protection-sheet09-connectivity-revA.md` for the provisional DCV/DCI protection zones and release blockers. DCV series resistance, clamp leakage, ADC injection current and DCI fuse burden must be included in the complete error and input-impedance budgets. Fuses and clamp parts are not selected; no safety category or mains capability is claimed.
