@@ -198,3 +198,8 @@ See `docs/display-sheet08-connectivity-revB.md` for the provisional U801/J801 di
 ## PROTECTION sheet Rev A additions (2026-12-24)
 
 See `docs/protection-sheet09-connectivity-revA.md` for the provisional DCV/DCI protection zones and release blockers. DCV series resistance, clamp leakage, ADC injection current and DCI fuse burden must be included in the complete error and input-impedance budgets. Fuses and clamp parts are not selected; no safety category or mains capability is claimed.
+
+
+## CONNECTORS sheet Rev A additions (2026-12-24)
+
+See docs/connectors-sheet10-connectivity-revA.md for proposed DCV/DCI/+12V, optional USB-C service and SWD connector assignments. Connector footprints and ratings remain provisional. USB VBUS is sense-only and must not back-power instrument rails; SWD pin 6 SWO conflicts with current PB3 relay clock assignment.
