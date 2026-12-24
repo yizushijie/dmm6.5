@@ -62,11 +62,11 @@ KiCad 硬件设计项目。目标为单 +12V 供电、无负电源轨、STM32G47
 - 十页电气原理图符号与网络连接：已录入开发分支。
 - 自定义符号库：`symbols/DMM_Custom.kicad_sym`，由 `sym-lib-table` 注册。
 - BOM：已扩充，部分高压电阻、分流器、继电器、保护器件和连接器仍待选型。
-- KiCad CLI网表/PDF导出：等待GitHub Actions验证。
-- ERC：尚未完成正式审查；自定义符号的电气引脚类型仍需进一步精化。
+- KiCad 9.0.9 CI已成功导出层级网表和11页PDF。
+- ERC：0 errors、305 warnings；其中302项来自自定义符号未指定电气引脚类型，3项为Q101_GATE_TBD、INVALID_STATE、TFT_LED_RETURN_TBD待完成网络。
 - PCB/DRC/制造文件：尚未开始。
 
-**注意：** 目前是可继续编辑和审查的电气原理图草稿，不是已通过ERC或可直接投板的制造版本。请先检查 [转换状态与未决项](docs/kicad-schematic-conversion-revA.md)，再以KiCad 9打开项目并核对网表、器件封装、继电器触点和保护电路。
+**注意：** 当前是已通过KiCad 9解析、网表和PDF导出的电气原理图草稿，但仍不是可直接投板的制造版本。ERC尚有305项警告；器件封装、继电器实际料号、Q101栅极保护、硬件互锁、TFT背光和100ppm精度仍需完成。请检查 [转换状态与未决项](docs/kicad-schematic-conversion-revA.md)，再以KiCad 9打开项目复核。
 
 ## 6. 相关设计资料
 
