@@ -5,8 +5,8 @@
   (paper "A3")
   (title_block
     (title "Precision DMM 6.5 — CONNECTORS")
-    (date "2026-12-23")
-    (rev "Draft A")
+    (date "2026-12-24")
+    (rev "Draft B — connectivity spec Rev B")
     (company "Engineering draft — not released for fabrication")
   )
   (lib_symbols)
