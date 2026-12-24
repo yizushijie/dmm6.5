@@ -150,3 +150,7 @@ Added `docs/power-sheet01-connectivity-revB.md` with pin-level regulator wiring 
 - All ten pages remain design specifications and functional KiCad page drafts. Full symbol-and-wire schematics, ERC, PCB, DRC and schematic-derived PDF are not complete.
 
 - DCI sheet Rev C and relay truth table Rev C supersede earlier Rev B drafts and align all relay control with normally-open, non-latching contacts.
+
+- DCV sheet Rev C (`docs/dcv-sheet04-connectivity-revC.md`) corrects the nominal 10MΩ terminal input-impedance network by including the 10kΩ protection series chain.
+
+- Current DCI connectivity baseline is `docs/dci-sheet05-connectivity-revC.md`; current relay truth table is `docs/relay-contact-truth-table-revC.md`.
