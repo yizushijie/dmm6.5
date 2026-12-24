@@ -6,23 +6,23 @@ The previous K601–K612 allocation is replaced by the following functional allo
 
 | Relay | Function | Contact form | Active state |
 |---|---|---|---|
-| K601 | DCV divider tap 0.4 (±200 mV / ±2 V) | 1 Form A | Selected range |
-| K602 | DCV divider tap 0.08 (±20 V) | 1 Form A | Selected range |
-| K603 | DCV divider tap 0.016 (±100 V) | 1 Form A | Selected range |
-| K604 | DCV divider tap 0.008 (±200 V) | 1 Form A | Selected range |
-| K605 | VZERO = 1.50 V (±200 mV / ±2 V) | 1 Form A | Selected range |
-| K606 | VZERO = 2.30 V (±20 V) | 1 Form A | Selected range |
-| K607 | VZERO = 2.46 V (±100 V) | 1 Form A | Selected range |
-| K608 | VZERO = 2.48 V (±200 V) | 1 Form A | Selected range |
+| K601 | DCV divider tap 0.4 (±200 mV / ±2 V) | SPDT; COM/NO used, NC unconnected | Selected range |
+| K602 | DCV divider tap 0.08 (±20 V) | SPDT; COM/NO used, NC unconnected | Selected range |
+| K603 | DCV divider tap 0.016 (±100 V) | SPDT; COM/NO used, NC unconnected | Selected range |
+| K604 | DCV divider tap 0.008 (±200 V) | SPDT; COM/NO used, NC unconnected | Selected range |
+| K605 | VZERO = 1.50 V (selected DCV ranges) | SPDT; COM/NO used, NC unconnected | Selected range |
+| K606 | VZERO = 2.30 V (selected DCV ranges) | SPDT; COM/NO used, NC unconnected | Selected range |
+| K607 | VZERO = 2.46 V (selected DCV ranges) | SPDT; COM/NO used, NC unconnected | Selected range |
+| K608 | VZERO = 2.48 V (selected DCV ranges) | SPDT; COM/NO used, NC unconnected | Selected range |
 | K609 | Gain G=25 (Rf=R4=250 kΩ) | DPST / DPDT, two poles used | Selected range |
 | K610 | Gain G=2.5 (Rf=R4=25 kΩ) | DPST / DPDT, two poles used | Selected range |
 | K611 | Gain G=1.25 (Rf=R4=12.5 kΩ) | DPST / DPDT, two poles used | Selected range |
 | K612 | ADC mode selector: DCV_OUT or CURRENT_AMP_OUT to ADC_IN_P | SPDT break-before-make | One mode only |
-| K613 | DCI shunt 400 Ω | Current path contact | Selected range |
-| K614 | DCI shunt 40 Ω | Current path contact | Selected range |
-| K615 | DCI shunt 4 Ω | Current path contact | Selected range |
-| K616 | DCI shunt 0.4 Ω | Current path contact | Selected range |
-| K617 | DCI shunt 0.04 Ω | Current path contact | Selected range |
+| K613 | DCI shunt 400 Ω | DPST-NO; current path + Kelvin sense | Selected range |
+| K614 | DCI shunt 40 Ω | DPST-NO; current path + Kelvin sense | Selected range |
+| K615 | DCI shunt 4 Ω | DPST-NO; current path + Kelvin sense | Selected range |
+| K616 | DCI shunt 0.4 Ω | DPST-NO; current path + Kelvin sense | Selected range |
+| K617 | DCI shunt 0.04 Ω | DPST-NO; current path + Kelvin sense | Selected range |
 
 ## 2. DCV divider tap ladder
 
@@ -63,11 +63,11 @@ K612 is one physical SPDT break-before-make relay:
 - Throw I -> CURRENT_AMP_OUT
 - ADC_IN_N -> VMID_2V5 / ADS1262 AIN7 pin 28 through the defined input network
 
-One physical SPDT contact mechanism prevents both analog sources from being connected simultaneously. Firmware mode bits remain supplemental. K612 follows the normally-open, non-latching relay baseline; its unpowered contact state is open. Verify break-before-make timing and contact bounce for the selected MPN.
+One physical SPDT contact mechanism prevents both analog sources from being connected simultaneously. Firmware mode bits remain supplemental. K612 NC is CURRENT_OUT_FILT and NO is DCV_OUT; therefore the de-energized state selects DCI, not an open circuit. The SPDT provides a momentary break during transfer but has no stable all-open state. If a stable ADC-isolated state is required during range changes or power-down, add a separate normally-open series isolation relay or revise the selector topology. Verify break-before-make timing and contact bounce for the selected MPN.
 
 ## 6. DCI shunt selection
 
-K613–K617 select one shunt in the DCI current path. The current path must never parallel two shunts. The relay contacts for K616/K617 must be selected for continuous current and fault current with adequate margin, not merely a headline resistive switching rating.
+K613–K617 are DPST-NO relays: one pole selects the DCI current path and the second pole selects the matching Kelvin-sense high node. Both NO contacts for a range use one branch-high net. The current path must never parallel two shunts. The relay contacts for K616/K617 must be selected for continuous current and fault current with adequate margin, not merely a headline resistive switching rating.
 
 Important: the previously considered Panasonic TX2SA-LT contact rating of 2 A is not accepted as the final 2 A range relay without thermal, continuous-current and fault-current derating analysis. Select a part with meaningful current margin and low contact resistance.
 
@@ -93,11 +93,11 @@ The table uses logical range codes. Exactly one row is active in each mode.
 ## 8. Hardware interlock requirements
 
 - Hardware one-hot decode for K601–K604, K605–K608, K609–K611 and K613–K617.
-- K612 must be a physical break-before-make selector.
+- K612 must be a physical break-before-make selector; its unpowered state selects DCI through NC, so it is not an all-open disconnect.
 - A global relay enable must default inactive with a hardware pull-down.
 - All relay coils are single-coil, non-latching in the current baseline; obsolete SET/RESET pulse control is not used.
-- MCU reset, brownout or watchdog reset must force relay enable inactive; normally-open non-latching contacts are expected to open when coil power is removed.
-- During any range/mode transition: stop conversions, open K612, switch the range elements, wait for settling, close the selected K612 path, then restart ADC and discard filter-settling samples.
+- MCU reset, brownout or watchdog reset must force relay enable inactive. K601–K608 NC throws are unconnected and the DPST-NO range relays open when de-energized; K612 is the exception and defaults to its DCI NC throw.
+- During any range/mode transition: stop conversions, command the selector transfer and wait for K612 break-before-make plus contact settling, switch the range elements, wait for analog settling, then restart ADC and discard filter-settling samples. K612 cannot provide a sustained all-open state; add a separate isolation relay if that is required.
 - DCI range changes require current removal or an upstream current-interrupt element.
 
 ## 9. Unresolved physical implementation
@@ -119,3 +119,10 @@ The contact allocation in this Rev B truth table remains the functional range ma
 ## Rev C reconciliation
 
 The current baseline for all K601–K617 is normally-open, single-coil, non-latching. The K612 conditional latching note and all SET/RESET coil requirements in earlier drafts are retired. The final selected relay datasheets must confirm the unpowered contact state, DC breaking behavior, coil suppression and contact timing.
+
+
+## KiCad schematic contact-form reconciliation (2026-12-24)
+
+- K601–K608 are represented as SPDT contacts; COM/NO are wired and NC is left unconnected, yielding an effectively open measurement path when de-energized.
+- K609–K611 and K613–K617 are represented as DPST-NO; the DCI relays switch current and Kelvin-sense poles together.
+- K612 is SPDT BBM with NC=DCI and NO=DCV. Its unpowered state is DCI-selected, not all-open. A separate series isolation relay is a release decision if a sustained disconnect state is required.

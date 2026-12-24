@@ -57,16 +57,16 @@ KiCad 硬件设计项目。目标为单 +12V 供电、无负电源轨、STM32G47
 
 ## 5. KiCad工程状态（重要）
 
-仓库包含 KiCad 项目文件、顶层层级和十个 `.kicad_sch` 页面文件。但**当前十页 KiCad 文件仍是功能框架/文字注释页，并非完成的电气原理图**：尚未放入完整元件符号、逐引脚导线和可验证网表，也未通过ERC。
+当前开发分支 `schematic-conversion` 已把十页文字框架转换为包含自定义KiCad符号、器件引脚编号/名称、网络标签、连接线和NC标记的电气原理图草稿。转换说明：[docs/kicad-schematic-conversion-revA.md](docs/kicad-schematic-conversion-revA.md)。
 
-因此当前状态：
-- 十页逐引脚设计规范：已建立并完成本轮跨页一致性修订。
-- BOM：已扩充并去重，部分器件仍为TBD。
-- 正式KiCad符号/导线原理图：未完成。
-- ERC/网表差异审查：未完成。
-- PCB/DRC/制造文件/PDF：未完成。
+- 十页电气原理图符号与网络连接：已录入开发分支。
+- 自定义符号库：`symbols/DMM_Custom.kicad_sym`，由 `sym-lib-table` 注册。
+- BOM：已扩充，部分高压电阻、分流器、继电器、保护器件和连接器仍待选型。
+- KiCad 9.0.9 CI已成功导出层级网表和11页PDF。
+- ERC：0 errors、305 warnings；其中302项来自自定义符号未指定电气引脚类型，3项为Q101_GATE_TBD、INVALID_STATE、TFT_LED_RETURN_TBD待完成网络。
+- PCB/DRC/制造文件：尚未开始。
 
-正式原理图应由这些逐页规范录入KiCad，再导出网表与规范逐项比对；只有完成ERC、封装核对和PCB DRC后，才能发布制造文件。
+**注意：** 当前是已通过KiCad 9解析、网表和PDF导出的电气原理图草稿，但仍不是可直接投板的制造版本。ERC尚有305项警告；器件封装、继电器实际料号、Q101栅极保护、硬件互锁、TFT背光和100ppm精度仍需完成。请检查 [转换状态与未决项](docs/kicad-schematic-conversion-revA.md)，再以KiCad 9打开项目复核。
 
 ## 6. 相关设计资料
 

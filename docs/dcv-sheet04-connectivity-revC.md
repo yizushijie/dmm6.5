@@ -139,3 +139,10 @@ ADA4530-1低偏置优势无法消除PCB表面漏电。高阻区应guard ring/gua
 - R410 网络由原 10.101MΩ 调整为 10.0909MΩ（10×1MΩ + 90.9kΩ）。在 1GΩ 分压支路并联后再串联 10kΩ 保护链，标称端子输入阻抗约 10.000091MΩ。
 - 10kΩ 保护链造成的输入电压降必须纳入各档传递函数和整机多点校准；不可只用抽头空载比例作为端子到 ADC 的完整比例。
 - 此修订只修正标称阻抗计算，不代表已验证保护能量、实际漏电、湿度影响或 100ppm 精度。
+
+
+## Schematic conversion Rev A reconciliation
+
+- VZERO divider taps now connect directly to K605_NO through K608_NO; each relay common joins `VZERO_SEL` and U403 input.
+- DCV_LO is electrically tied to common `GND` (the former `AGND_DCV` label is retired); J1001 pin 2 is the grounded low terminal.
+- U401 analog supply is `+12V_AFE`.

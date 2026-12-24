@@ -108,3 +108,9 @@ This document is a pin-level design specification, not a symbol-wired KiCad sche
 | TFT_BL_EN | PC6 / 38 | GPIO output |
 
 The MCU-side mapping is now checked against ST DS12288 Rev 6. The exact TFT module is still not selected; connector pin order, supply voltage, backlight current and any on-module level shifter/driver remain release gates.
+
+
+## Schematic conversion Rev A reconciliation
+
+- Optional DNP series damping resistors R803–R805 connect MCU-side TFT SPI nets to the module-side `TFT_SCLK`, `TFT_MOSI`, and `TFT_MISO` nets.
+- Display supply return uses common `GND`; Q801 remains DNP until the selected TFT module backlight topology is confirmed.
