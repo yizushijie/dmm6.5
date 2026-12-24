@@ -40,3 +40,9 @@ R802,100k,100k,1,Backlight MOSFET gate pull-down,Preliminary
 R803-R805,22R,22R,3,Optional TFT SPI damping resistors,DNP initial
 C801,100nF,100nF,1,TFT local logic bypass,Required
 C802,1uF,1uF,1,TFT local bulk bypass,Preliminary
+F901,DCV low-current fuse,TBD,1,Optional DCV series fuse,DNP pending DC resistance leakage DC voltage rating and fault qualification
+R901A-R901J,1k,Voltage-rated resistor TBD,10,DCV series pulse/working-voltage resistor string,10k total preliminary only; recompute ratio and 10M input impedance
+D901-D902,Low-leakage clamp,TBD,2,Optional DCV high-impedance protection,Footprints only; leakage and temperature qualification required
+R903-R904,ADC input series resistor,TBD,2,ADC input fault-current limiting/filter resistor,Value TBD after settling and error analysis
+D903-D904,Low-leakage low-capacitance clamp,TBD,2,ADC input protection option,Threshold and leakage TBD
+F903,DCI range fuse,TBD,1,DC current input fuse/protection,Range-specific burden DC interrupt rating and thermal qualification required
