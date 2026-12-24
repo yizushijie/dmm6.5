@@ -109,3 +109,8 @@ The contact truth table is now defined at the functional level, but the actual r
 - coil current, latching pulse width, polarity and suppression method;
 - break-before-make behavior and contact bounce;
 - fail-safe state after power loss and MCU reset.
+
+
+## Rev C driver architecture notice (2026-12-24)
+
+The contact allocation in this Rev B truth table remains the functional range mapping. Driver implementation is superseded by docs/range-switch-sheet06-connectivity-revC.md: normally-open, single-coil, non-latching relay baseline; 74HC595 serial expansion; ULN2803A sink drivers; hardware master disable and one-hot validation. Earlier latching relay/SET-RESET assumptions are no longer current. Exact relay MPNs and contact/coil pin numbers remain TBD.
