@@ -154,3 +154,5 @@ Added `docs/power-sheet01-connectivity-revB.md` with pin-level regulator wiring 
 - DCV sheet Rev C (`docs/dcv-sheet04-connectivity-revC.md`) corrects the nominal 10MΩ terminal input-impedance network by including the 10kΩ protection series chain.
 
 - Current DCI connectivity baseline is `docs/dci-sheet05-connectivity-revC.md`; current relay truth table is `docs/relay-contact-truth-table-revC.md`.
+
+- DISPLAY Rev C, PROTECTION Rev B and CONNECTORS Rev B are now indexed in `docs/cross-sheet-integration-audit-revB.md`; MCU-side display/USB/SWD pad mappings are reconciled with the STM32G474RET6 LQFP64 package.
