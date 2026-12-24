@@ -1,4 +1,4 @@
-# Relay Contact Truth Table — Revision B
+# Relay Contact Truth Table — Revision C
 
 ## 1. Revised allocation
 
@@ -63,7 +63,7 @@ K612 is one physical SPDT break-before-make relay:
 - Throw I -> CURRENT_AMP_OUT
 - ADC_IN_N -> VMID_2V5 / ADS1262 AIN7 pin 28 through the defined input network
 
-One physical SPDT contact mechanism prevents both analog sources from being connected simultaneously. Firmware mode bits remain supplemental. If K612 is a latching relay, define a safe all-open state at startup and explicitly command the desired state before starting ADC conversions.
+One physical SPDT contact mechanism prevents both analog sources from being connected simultaneously. Firmware mode bits remain supplemental. K612 follows the normally-open, non-latching relay baseline; its unpowered contact state is open. Verify break-before-make timing and contact bounce for the selected MPN.
 
 ## 6. DCI shunt selection
 
@@ -95,8 +95,8 @@ The table uses logical range codes. Exactly one row is active in each mode.
 - Hardware one-hot decode for K601–K604, K605–K608, K609–K611 and K613–K617.
 - K612 must be a physical break-before-make selector.
 - A global relay enable must default inactive with a hardware pull-down.
-- Relay SET and RESET coils must be mutually exclusive.
-- MCU reset, brownout or watchdog reset must return to a defined safe state; latching relays require explicit initialization because they retain their previous state without power.
+- All relay coils are single-coil, non-latching in the current baseline; obsolete SET/RESET pulse control is not used.
+- MCU reset, brownout or watchdog reset must force relay enable inactive; normally-open non-latching contacts are expected to open when coil power is removed.
 - During any range/mode transition: stop conversions, open K612, switch the range elements, wait for settling, close the selected K612 path, then restart ADC and discard filter-settling samples.
 - DCI range changes require current removal or an upstream current-interrupt element.
 
@@ -106,7 +106,7 @@ The contact truth table is now defined at the functional level, but the actual r
 - insulation resistance and leakage for K601–K604;
 - thermal EMF and low-level contact reliability for precision signal paths;
 - contact resistance and current/temperature derating for K613–K617;
-- coil current, latching pulse width, polarity and suppression method;
+- coil current, pickup/dropout timing, polarity and suppression method;
 - break-before-make behavior and contact bounce;
 - fail-safe state after power loss and MCU reset.
 
@@ -114,3 +114,8 @@ The contact truth table is now defined at the functional level, but the actual r
 ## Rev C driver architecture notice (2026-12-24)
 
 The contact allocation in this Rev B truth table remains the functional range mapping. Driver implementation is superseded by docs/range-switch-sheet06-connectivity-revC.md: normally-open, single-coil, non-latching relay baseline; 74HC595 serial expansion; ULN2803A sink drivers; hardware master disable and one-hot validation. Earlier latching relay/SET-RESET assumptions are no longer current. Exact relay MPNs and contact/coil pin numbers remain TBD.
+
+
+## Rev C reconciliation
+
+The current baseline for all K601–K617 is normally-open, single-coil, non-latching. The K612 conditional latching note and all SET/RESET coil requirements in earlier drafts are retired. The final selected relay datasheets must confirm the unpowered contact state, DC breaking behavior, coil suppression and contact timing.
