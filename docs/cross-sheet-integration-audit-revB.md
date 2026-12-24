@@ -15,7 +15,7 @@
 | 04 | DCV_INPUT | `docs/dcv-sheet04-connectivity-revC.md` | Rev C；端子输入阻抗已计入保护串阻，分压/增益路径已定义 |
 | 05 | DCI_INPUT | `docs/dci-sheet05-connectivity-revC.md` | Rev C；五档分流器、INA190、Kelvin路径与非锁存继电器已对齐 |
 | 06 | RANGE_SWITCH | `docs/range-switch-sheet06-connectivity-revC.md` and `docs/relay-contact-truth-table-revC.md` | Rev C；17路继电器控制、驱动和互锁要求已定义 |
-| 07 | MCU | `docs/mcu-sheet07-connectivity-revB.md` | Rev B；STM32逻辑GPIO、EEPROM、SWD和接口已定义 |
+| 07 | MCU | `docs/mcu-sheet07-connectivity-revC.md` | Rev C；LQFP64物理pad已核对，PB8-BOOT0与EEPROM总线冲突已消除 |
 | 08 | DISPLAY | `docs/display-sheet08-connectivity-revB.md` | Rev B；SPI TFT逻辑接口已定义，具体模块待选 |
 | 09 | PROTECTION | `docs/protection-sheet09-connectivity-revA.md` | Rev A；保护拓扑和约束已定义，器件/能量配合待验证 |
 | 10 | CONNECTORS | `docs/connectors-sheet10-connectivity-revA.md` | Rev A；连接器功能和针脚规划已定义，机械型号待选 |
@@ -78,13 +78,13 @@ ADC_IN_P由 K612 选择 DCV_OUT 或 CURRENT_AMP_OUT；ADC_IN_N使用 VMID_2V5 �
 - K612：DCV/DCI ADC输入物理选择，SPDT、normally-open、非锁存、break-before-make；BOM已修正原DPDT/锁存描述。
 - K613–K617：五档分流器选择；K617必须通过2A连续电流、故障电流、温升和触点压降验证。
 - U601–U603：三片74HC595D；U604–U606：ULN2803A驱动继电器线圈。
-- PB2=RELAY_DATA、PB3=RELAY_SHIFT_CLK、PB4=RELAY_LATCH_CLK；PC3=RELAY_MASTER_EN。
+- PB2=RELAY_DATA、PB3=RELAY_SHIFT_CLK、PB4=RELAY_LATCH_CLK；PC3=RELAY_MASTER_EN；PB6= CURRENT_AMP_EN；PB7=MODE_I。
 - 74HC595/ULN2803本身不提供安全one-hot保证。硬件必须对非法码、上电/掉电、MCU复位和电源欠压实施线圈总使能关断。
 - 所有量程切换需停止ADC转换；DCI换档需先移除或安全中断被测电流，避免切换触点带载。
 
 ## 7. MCU、显示和外部接口
 
-- MCU逻辑分配以 `docs/mcu-sheet07-connectivity-revB.md` 为准；LQFP64物理焊盘号和AF必须在正式画图前按STM32G474RET6数据手册逐项复核。
+- MCU物理pad与AF分配以 `docs/mcu-sheet07-connectivity-revC.md` 为准；PB8-BOOT0保留10kΩ下拉，EEPROM改用PC8/PC9 I2C3。
 - PB3用于继电器移位时钟，因此SWD连接器J1005 pin6/SWO保持NC，除非重新分配GPIO。
 - J1004 USB-C为可选服务/数据接口，不作为仪表电源；CC电阻、USB D+/D−映射、VBUS检测和ESD仍待核实。
 - J801 TFT连接器是暂定2×5接口；必须根据最终模块核对供电、SPI逻辑电平、背光电流和针脚。
@@ -110,7 +110,7 @@ ADC_IN_P由 K612 选择 DCV_OUT 或 CURRENT_AMP_OUT；ADC_IN_N使用 VMID_2V5 �
 | G06 | 继电器型号 | 冻结每个继电器触点形式、线圈电压/电流、额定DC负载、绝缘电阻、热电势、寿命和封装 |
 | G07 | ADC参考/输入 | 测试OPA388对C308及ADC动态参考电流的稳定性；确认REFOUT偏置噪声、所有输入绝对电压和PGA共模 |
 | G08 | ADC时序 | 用户实测DRDY下降沿间隔250ms（约4Hz事件）；仍需同时测START/CS/SCLK并读取寄存器，不能直接推断ADC内部数据率 |
-| G09 | MCU物理引脚 | 核对STM32G474RET6 LQFP64封装pad号、AF、SPI/I2C/USB映射与SWD冲突 |
+| G09 | MCU物理引脚 | LQFP64 pad和SPI1/SPI2/I2C3 AF已核对；仍需CubeMX/实际封装复核USB和SWD配置 |
 | G10 | 电源热/负载 | 复核TPS54302电感峰值电流、纹波、稳定性；TPS7A4700功耗和散热；3V3与继电器轨负载预算 |
 | G11 | 输入保护 | 根据最大工作电压、瞬态能量、源阻抗和故障电流确定保险丝/钳位器件；高阻漏电和负担误差需计入 |
 | G12 | 安全等级 | ±200V仅低能量实验室直流；禁止市电用途，不声明CAT等级，PCB间距和防触电结构需单独安全评审 |
