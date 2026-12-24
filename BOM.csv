@@ -21,11 +21,33 @@ U401,ADA4530-1,ADA4530-1ARZ,1,Electrometer input buffer,Preliminary
 U402,AD8628,AD8628ARZ,1,Precision DCV gain/offset stage,Preliminary
 U501,INA190A1,INA190A1IDDFR,1,Current shunt amplifier gain 25 V/V,Preliminary
 U701,STM32G474RET6,STM32G474RET6,1,Main MCU,Preliminary
-U801,ILI9341 TFT module,Module dependent,1,2.4-inch 240x320 SPI display,Module pinout TBD
 U901,Protection network,TBD,1,DCV/DCI input protection devices,Not selected
-RSHUNT,Precision shunts,TBD,5,Four-terminal current shunts,Select by burden/thermal budget
-RHV,High-voltage divider resistors,TBD,As required,Low-TC voltage-rated resistor chain,Not selected
 U403,AD8628,AD8628ARZ,1,Buffer selected VZERO divider before gain network,Add to design
+R401A-R401F,100M 0.1%,High-voltage low-TCR resistor TBD,6,DCV 1G divider upper 600M segment,Voltage coefficient and working voltage qualification required
+R402A-R402D,80M 0.1%,High-voltage low-TCR resistor TBD,4,DCV 1G divider 320M segment,Voltage coefficient and working voltage qualification required
+R403A-R403D,16M 0.1%,High-voltage low-TCR resistor TBD,4,DCV 1G divider 64M segment,Voltage coefficient and working voltage qualification required
+R404/R405,8M 0.1%,High-voltage low-TCR resistor TBD,2,DCV 1G divider lower 16M segment,Voltage coefficient and working voltage qualification required
+R406/R407,40k/60k 0.1%,Matched thin-film resistor pair,2,DCV VZERO 1.50V divider,Ratio matching and TCR tracking required
+R408/R409,8k/92k 0.1%,Matched thin-film resistor pair,2,DCV VZERO 2.30V divider,Ratio matching and TCR tracking required
+R412/R413,1.6k/98.4k 0.1%,Matched thin-film resistor pair,2,DCV VZERO 2.46V divider,Ratio matching and TCR tracking required
+R414/R415,800R/99.2k 0.1%,Matched thin-film resistor pair,2,DCV VZERO 2.48V divider,Ratio matching and TCR tracking required
+R416/R417,10k 0.1%,Matched thin-film resistor pair,2,DCV gain-stage R1/R3 base resistors,Ratio matching and TCR tracking required
+R418/R419,250k 0.01%,Matched thin-film resistor pair,2,DCV ±200mV gain Rf/R4,Switching and ratio matching required
+R420/R421,25k 0.01%,Matched thin-film resistor pair,2,DCV ±2V gain Rf/R4,Switching and ratio matching required
+R422/R423,12.5k 0.01%,Matched thin-film resistor pair,2,DCV ±20V/±100V/±200V gain Rf/R4,Switching and ratio matching required
+C401,100nF,X7R 25V,1,ADA4530-1 local supply bypass,Place adjacent to U401
+C402,1uF,X7R 25V,1,ADA4530-1 local supply bulk bypass,Place adjacent to U401
+C403/C404,100nF,X7R 10V,2,AD8628 local supply bypass,One per amplifier
+C501,100nF,X7R 10V,1,INA190 VS local bypass,Place adjacent to U501
+C502,1uF,X7R 10V,1,INA190 local bulk bypass,Place adjacent to U501
+C503,1nF,C0G 10V,1,Optional DCI output filter capacitor,DNP initial; verify settling and noise
+R501,100k,0603 resistor,1,INA190 ENABLE default-off pulldown,Required
+R502,100R,0603 resistor,1,INA190 output series/filter resistor,Preliminary; verify settling and ADC source impedance
+RSHUNT_200UA,400R 0.1%,Four-terminal precision shunt TBD,1,±200uA current range shunt,Power and TCR qualification required
+RSHUNT_2MA,40R 0.1%,Four-terminal precision shunt TBD,1,±2mA current range shunt,Power and TCR qualification required
+RSHUNT_20MA,4R 0.1%,Four-terminal precision shunt TBD,1,±20mA current range shunt,Power and TCR qualification required
+RSHUNT_200MA,0.4R 0.1%,Four-terminal precision shunt TBD,1,±200mA current range shunt,Power and TCR qualification required
+RSHUNT_2A,0.04R 0.1%,Four-terminal high-current shunt TBD,1,±2A current range shunt,Continuous current and thermal qualification required
 K601-K604,Low-leakage reed relay,TBD,4,Select one DCV high-impedance divider tap,MPN selection required; insulation/leakage critical
 K605-K608,Precision signal relay,TBD,4,Select one VZERO divider output,MPN selection required; low thermal EMF
 K609-K611,DPST precision signal relay,TBD,3,Switch paired Rf and R4 gain resistors,MPN selection required; low thermal EMF
@@ -37,7 +59,6 @@ U604-U606,ULN2803A,ULN2803A,3,Relay coil sink drivers,Preliminary; verify coil c
 R601,10k,10k,1,Relay shift-register output-enable pull-up,Preliminary
 C601-C603,100nF,100nF,3,Relay driver logic decoupling,Required
 C604,100-470uF,TBD,1,Relay rail bulk capacitor,Value TBD after coil selection
-K601-K617,Relay matrix,TBD,17,Normally-open non-latching relay baseline,Exact MPN/coil/contact pinout TBD
 
 U702,24LC256-I/SN,24LC256-I/SN,1,32-Kbit I2C calibration EEPROM,Preliminary; verify package and write-protect policy
 R702/R703,4.7k,4.7k,2,I2C3_SDA/SCL pull-ups to +3V3_D on PC9/PC8,Calculate for bus capacitance and I2C3 speed
@@ -51,7 +72,7 @@ R803-R805,22R,22R,3,Optional TFT SPI damping resistors,DNP initial
 C801,100nF,100nF,1,TFT local logic bypass,Required
 C802,1uF,1uF,1,TFT local bulk bypass,Preliminary
 F901,DCV low-current fuse,TBD,1,Optional DCV series fuse,DNP pending DC resistance leakage DC voltage rating and fault qualification
-R901A-R901J,1k,Voltage-rated resistor TBD,10,DCV series pulse/working-voltage resistor string,10k total preliminary only; recompute ratio and 10M input impedance
+R901A-R901J,1k 0.1%,Pulse/working-voltage rated resistor TBD,10,DCV series protection resistor string,10k total assumed by DCV Rev C; qualify pulse voltage and thermal performance; changes require recalculation
 D901-D902,Low-leakage clamp,TBD,2,Optional DCV high-impedance protection,Footprints only; leakage and temperature qualification required
 R903-R904,ADC input series resistor,TBD,2,ADC input fault-current limiting/filter resistor,Value TBD after settling and error analysis
 D903-D904,Low-leakage low-capacitance clamp,TBD,2,ADC input protection option,Threshold and leakage TBD
