@@ -46,3 +46,10 @@ D901-D902,Low-leakage clamp,TBD,2,Optional DCV high-impedance protection,Footpri
 R903-R904,ADC input series resistor,TBD,2,ADC input fault-current limiting/filter resistor,Value TBD after settling and error analysis
 D903-D904,Low-leakage low-capacitance clamp,TBD,2,ADC input protection option,Threshold and leakage TBD
 F903,DCI range fuse,TBD,1,DC current input fuse/protection,Range-specific burden DC interrupt rating and thermal qualification required
+J1001,2-position touch-safe terminal,TBD,1,DCV HI/LO input connector,Voltage rating pitch and creepage TBD
+J1002,2-position high-current terminal,TBD,1,DCI HI/LO input connector,Must qualify 2A continuous current and fault current
+J1003,2-position keyed connector,TBD,1,+12V DC power input,Current rating and polarity key TBD
+J1004,USB-C USB2.0 receptacle,TBD,1,Optional USB service/data port,Only if USB peripheral enabled; mechanical footprint TBD
+J1005,Cortex-M 10-pin 1.27mm SWD,TBD,1,SWD programming/debug connector,Verify keyed orientation and pin numbering
+U1001,Low-capacitance USB ESD array,TBD,1,USB D+/D- ESD protection,MPN TBD; populate only if USB port implemented
+R1001/R1002,5.1k 1%,5.1k 1%,2,USB-C CC1/CC2 Rd resistors,Populate only for USB-C device/UFP implementation
