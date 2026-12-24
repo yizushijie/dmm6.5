@@ -70,3 +70,12 @@ The relay matrix, ADC channel selection, high-impedance leakage behavior, protec
 - K613–K617 current-path relay parts are not frozen. A 2 A nominal contact rating is not accepted without continuous-current and fault-current derating.
 - The relay truth table is functionally allocated but has not yet been converted into verified pin-level coil/contact wiring.
 - The KiCad schematic sheets remain annotated architecture drafts; no pin-level component symbols/wires, ERC-approved netlist, PCB or PDF are released yet.
+
+
+## DCI sheet electrical review (Rev B, 2026-12-24)
+
+- Added `docs/dci-sheet05-connectivity-revB.md` with INA190A1IDDFR pin-level wiring, five selectable shunt branches, Kelvin routing, output filtering, K613–K617 functional contact requirements and safe range-change sequence.
+- The nominal shunts are 400Ω, 40Ω, 4Ω, 0.4Ω and 0.04Ω, each producing 80mV at its range full scale. The 2A shunt and relay require thermal, continuous-current and fault-current qualification.
+- Corrected the BOM so K613–K617 are not incorrectly frozen to a 2A-rated relay part. Exact relay and shunt MPNs remain TBD.
+- DCI floating-return is not galvanic isolation. INA190 common-mode must remain within −0.2V to +40V relative to AGND.
+- This remains a pin-level connectivity specification; the KiCad DCI page is not yet symbol-wired or ERC-approved.
