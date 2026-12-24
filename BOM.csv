@@ -40,7 +40,7 @@ C604,100-470uF,TBD,1,Relay rail bulk capacitor,Value TBD after coil selection
 K601-K617,Relay matrix,TBD,17,Normally-open non-latching relay baseline,Exact MPN/coil/contact pinout TBD
 
 U702,24LC256-I/SN,24LC256-I/SN,1,32-Kbit I2C calibration EEPROM,Preliminary; verify package and write-protect policy
-R702/R703,4.7k,4.7k,2,I2C SDA/SCL pull-ups to +3V3_D,Calculate for bus capacitance and I2C speed
+R702/R703,4.7k,4.7k,2,I2C3_SDA/SCL pull-ups to +3V3_D on PC9/PC8,Calculate for bus capacitance and I2C3 speed
 C702,100nF,100nF,1,EEPROM local bypass,Required
 U801,ILI9341-compatible TFT module,Module dependent,1,2.4-inch 240x320 SPI display,Exact module and pinout TBD
 J801,2x5 display connector,Module matched,1,Provisional TFT interface connector,Pitch and pin numbering TBD
