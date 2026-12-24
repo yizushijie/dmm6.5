@@ -79,3 +79,11 @@ The relay matrix, ADC channel selection, high-impedance leakage behavior, protec
 - Corrected the BOM so K613–K617 are not incorrectly frozen to a 2A-rated relay part. Exact relay and shunt MPNs remain TBD.
 - DCI floating-return is not galvanic isolation. INA190 common-mode must remain within −0.2V to +40V relative to AGND.
 - This remains a pin-level connectivity specification; the KiCad DCI page is not yet symbol-wired or ERC-approved.
+
+
+## RANGE_SWITCH sheet electrical review (Rev C, 2026-12-24)
+
+- Added docs/range-switch-sheet06-connectivity-revC.md defining 17 relay command channels, three cascaded 74HC595 output registers, preliminary ULN2803A coil sink drivers, relay-rail return routing, hardware output disable, one-hot interlock requirements and switching sequences.
+- The driver baseline changes to normally-open, single-coil, non-latching relays so loss of coil power opens contacts. This supersedes earlier latching-relay/SET-RESET assumptions; relay MPNs and coil details remain unselected.
+- Hardware one-hot and invalid-state gating are required; firmware checks alone are not a safety interlock.
+- This is a connectivity/architecture specification. The KiCad RANGE_SWITCH page is not yet symbol-wired or ERC-approved.
