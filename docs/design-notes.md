@@ -97,3 +97,12 @@ These references are global across the project. Do not create duplicate connecto
 ## POWER architecture update — Rev B
 
 The power-sheet specification is `docs/power-sheet01-connectivity-revB.md`. The earlier TPS7A20 LDO assignments for +3V3_D and +5V_RELAY are superseded: Rev B uses U103 TPS62162DSGR for +3V3_D and U104 TPS62163DSGR for +5V_RELAY to avoid unnecessary linear-regulator dissipation. U101 TPS54302DDCR generates +6V4_AUX; U102 TPS7A4700RGWT generates low-noise +5V_A. +12V_AFE is derived from +12V_PROT. TPS54302 DDC pin map is GND=1, SW=2, VIN=3, FB=4, EN=5, BOOT=6; EN is internally pulled up and may be left floating for always-on use, but must never be tied directly to +12V. This is a pin-level specification only; the KiCad sheet still requires symbol-level drawing and ERC.
+
+
+## REFERENCE sheet electrical review (Rev B, 2026-12-24)
+
+- Added `docs/reference-sheet02-connectivity-revB.md` after checking ADR4525BRZ SOIC-8 and OPA388IDR SOIC-8 pin maps against current ADI/TI datasheets. The ADR4525 pin assignment in Rev A was already correct; no pin swap is required.
+- ADR4525 input range is 3V–15V; Rev B adds C205=1µF alongside C201=100nF at VIN and retains C202=1µF at VOUT, meeting the datasheet minimum output capacitance.
+- U202/U203 remain independent OPA388 followers generating VREF_2V5 and VMID_2V5. ADS1262 external reference uses AIN0/REFP1 and AIN1/REFN1, with C308=100nF across the pair and R203=100kΩ across the reference pins as a fail-safe/low-reference-monitor bias.
+- OPA388 stability into the ADC reference bypass network and reference transient loading must be verified on hardware. R202 is an optional output isolation tuning position, not a frozen series value.
+- ADR4525B initial error can be ±200ppm; the 100ppm instrument target therefore requires calibration and a complete uncertainty budget. This is still a pin-level specification, not a symbol-wired KiCad sheet or ERC pass.
