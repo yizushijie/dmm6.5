@@ -8,7 +8,7 @@ Project: `Precision_DMM_6_5`
 
 The previous text-only sheet drafts have been replaced on this branch with ten hierarchical KiCad schematic pages containing placed symbol instances, pin numbers, pin names, wire stubs, global net labels and explicit no-connect markers.
 
-A project-local symbol library is provided at `symbols/DMM_Custom.kicad_sym`, registered by `sym-lib-table`. The symbols are custom KiCad symbols whose pin numbers/names follow the current page specifications. The current ten pages contain 200 symbol instances, 670 wire stubs, 682 global labels and 90 explicit no-connect markers. They are intentionally simple block-style symbols rather than imported vendor artwork; this keeps pin identity and global-net connectivity explicit while the design is being reconciled.
+A project-local symbol library is provided at `symbols/DMM_Custom.kicad_sym`, registered by `sym-lib-table`. The symbols are custom KiCad symbols whose pin numbers/names follow the current page specifications. The current ten pages contain 199 symbol instances, 667 wire stubs, 679 global labels and 91 explicit no-connect markers. They are intentionally simple block-style symbols rather than imported vendor artwork; this keeps pin identity and global-net connectivity explicit while the design is being reconciled.
 
 | Sheet | Page | Main populated symbols |
 |---|---:|---|
@@ -62,3 +62,11 @@ A project-local symbol library is provided at `symbols/DMM_Custom.kicad_sym`, re
 ## 5. Validation workflow
 
 GitHub Actions workflow: `.github/workflows/kicad-validation.yml`. It installs KiCad 9, exports the hierarchical netlist and PDF, and stores the ERC report as a workflow artifact. The first run is the required parser/export validation gate.
+
+
+## Latest net reconciliation
+
+- `+12V_AFE` is the protected +12V output name across the power and analog sheets; the former `+12V_PROT` alias has been retired.
+- All ground returns are represented by one electrical net `GND`; the PCB must preserve quiet analog routing and keep relay/switching currents out of the precision input/reference region.
+- U103 power-good is unused and marked NC; R121 is removed. U104 PG drives `RELAY_POWER_GOOD` via R131 and its EN is tied to `+6V4_AUX`.
+- VZERO relay taps K605–K608 are connected to the four divider outputs. DCI shunt current and Kelvin contacts share one branch-high net per range; the low sense return is `DCI_LO`.
