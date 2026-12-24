@@ -119,3 +119,11 @@ The relay matrix, ADC channel selection, high-impedance leakage behavior, protec
 - USB-C is optional service/data only; VBUS is not an instrument power input and must not back-power the analog/digital rails. USB pin mapping and ESD part remain TBD.
 - SWD SWO is unavailable with current PB3=RELAY_SHIFT_CLK unless GPIO allocation is revised.
 - This remains a connector planning specification; the KiCad CONNECTORS page is not yet symbol-wired or ERC-approved.
+
+
+## Cross-sheet integration audit Rev A (2026-12-24)
+
+- Added `docs/cross-sheet-integration-audit-revA.md` and established the global connector reference map: J1001=DCV, J1002=DCI, J1003=+12V input, J1004=optional USB-C, J1005=SWD, J801=TFT.
+- Normalized the DCV, DCI, protection and MCU connectivity documents to those connector references. Protection-page J901–J904 and MCU-page J701 aliases are retired in the connectivity specifications.
+- The POWER sheet remains a functional block draft; verify that no physical J101 connector symbol exists before converting it to J1003.
+- Confirmed by inspecting the actual `.kicad_sch` files: the top-level and ten child sheets still contain only hierarchy and functional text blocks (`lib_symbols` empty); no component symbols, pin wires or electrical netlist are present. Formal KiCad symbol-level drawing, ERC, PCB and schematic-derived PDF remain outstanding.
