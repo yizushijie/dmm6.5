@@ -16,7 +16,7 @@
     (effects (font (size 2.5 2.5) (bold yes)) (justify left top))
     (uuid "d23f0f3d-a172-4376-8694-6c75b12f4792")
   )
-  (text "J1003 +12V input protection; U101 TPS54302 generates +6V2_AUX; U102 TPS7A4700 generates +5V_A; U103 TPS62162 generates +3V3_D; U104 TPS62163 generates +5V_RELAY; +12V_AFE derives from +12V_PROT."
+  (text "J1003 +12V input protection; U101 TPS54302 generates +6V4_AUX; U102 TPS7A4700 generates +5V_A; U103 TPS62162 generates +3V3_D; U104 TPS62163 generates +5V_RELAY; +12V_AFE derives from +12V_PROT."
     (exclude_from_sim no)
     (at 35 42 0)
     (effects (font (size 1.6 1.6)) (justify left top))
