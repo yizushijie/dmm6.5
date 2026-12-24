@@ -188,3 +188,8 @@ Direct range GPIO and latching SET/RESET assumptions are superseded. PB2=RELAY_D
 ## MCU sheet Rev B additions (2026-12-24)
 
 See docs/mcu-sheet07-connectivity-revB.md for U701/U702 pin-level connectivity. The previous RANGE_A0/A1/A2 and RELAY_SET_CMD/RELAY_RESET_CMD allocation is superseded by PB2=RELAY_DATA, PB3=RELAY_SHIFT_CLK, PB4=RELAY_LATCH_CLK, PC3=RELAY_MASTER_EN. PB8/PB9 connect the 24LC256-I/SN EEPROM I2C bus. Earlier physical pad-number claims are not released; verify the STM32G474RET6 LQFP64 package and AF matrix before wiring.
+
+
+## DISPLAY sheet Rev B additions (2026-12-24)
+
+See `docs/display-sheet08-connectivity-revB.md` for the provisional U801/J801 display interface, backlight switch conditions, decoupling, SPI damping options and firmware scheduling. Logical MCU nets remain PB12=TFT_CS_N, PB13=TFT_SCLK, PB14=TFT_MISO (optional), PB15=TFT_MOSI, PB10=TFT_DC, PB11=TFT_RESET_N and PC6=TFT_BL_EN. Exact TFT module pinout, supply voltage, backlight topology/current, connector pitch and STM32 physical pad/AF mapping are not frozen. Do not connect a bare LED string directly to a GPIO; Q801 low-side switching is conditional on the selected module's documented backlight circuit.
