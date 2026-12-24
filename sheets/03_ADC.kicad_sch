@@ -5,7 +5,7 @@
   (paper "A3")
   (title_block
     (title "Precision DMM 6.5 — ADC")
-    (date "2026-12-23")
+    (date "2026-12-24")
     (rev "Draft A")
     (company "Engineering draft — not released for fabrication")
   )
@@ -22,7 +22,7 @@
     (effects (font (size 1.6 1.6)) (justify left top))
     (uuid "86176b4c-6133-4f3b-ae0c-e77fb56ced26")
   )
-  (text "STATUS: Functional block allocation only. Component symbols, pin-level wires, ERC and netlist verification are not yet complete."
+  (text "STATUS: Functional block draft only. See docs/adc-sheet03-connectivity-revB.md (Rev C) for corrected pin-level design. Component symbols, wires, ERC and netlist verification are not yet complete."
     (exclude_from_sim no)
     (at 35 58 0)
     (effects (font (size 1.4 1.4)) (justify left top))
