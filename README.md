@@ -110,3 +110,12 @@ The relay matrix, ADC channel selection, high-impedance leakage behavior, protec
 - The proposed 10×1kΩ DCV series string is a preliminary placeholder only. Its effect on the complete divider transfer function and 10MΩ input impedance must be recalculated before release.
 - Fuse and clamp MPNs remain unselected because leakage, burden voltage, DC interrupt rating, transient energy and thermal constraints are not yet specified.
 - The ±200V range remains low-energy laboratory DC only. No mains measurement or CAT safety rating is claimed. This is not an ERC-approved symbol-wired KiCad page.
+
+
+## CONNECTORS sheet electrical review (Rev A, 2026-12-24)
+
+- Added docs/connectors-sheet10-connectivity-revA.md defining DCV/DCI input terminals, +12V power connector, optional USB-C USB2.0 device port, Cortex-M SWD header, test pads and connector release gates.
+- DCV connector voltage rating/spacing and DCI connector 2A continuous-current/fault capability remain to be selected against the mechanical and electrical safety envelope.
+- USB-C is optional service/data only; VBUS is not an instrument power input and must not back-power the analog/digital rails. USB pin mapping and ESD part remain TBD.
+- SWD SWO is unavailable with current PB3=RELAY_SHIFT_CLK unless GPIO allocation is revised.
+- This remains a connector planning specification; the KiCad CONNECTORS page is not yet symbol-wired or ERC-approved.
