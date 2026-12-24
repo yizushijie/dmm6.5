@@ -1,158 +1,76 @@
-# Precision DMM 6.5
+# Precision DMM 6.5 — 六位半直流电压/电流表
 
-KiCad hardware design project for a six-and-a-half-digit DC voltage and DC current meter.
+KiCad 硬件设计项目。目标为单 +12V 供电、无负电源轨、STM32G474RET6 + ADS1262 的六位半 DCV/DCI 仪表。
 
-## Target specifications
+## 1. 目标规格
 
-- DC voltage ranges: ±200 mV, ±2 V, ±20 V, ±100 V, ±200 V
-- DC voltage input impedance target: 10 MΩ
-- DC voltage accuracy target: 100 ppm (requires calibration and verification)
-- DC current ranges: ±200 µA, ±2 mA, ±20 mA, ±200 mA, ±2 A
-- DC current input arrangement: floating return; not galvanically isolated in the current design
-- Supply: single +12 V DC input
-- MCU: STM32G474RET6
-- ADC: ADS1262
-- Voltage reference: ADR4525BRZ, 2.5 V
+| 项目 | 目标 |
+|---|---|
+| DCV量程 | ±200mV、±2V、±20V、±100V、±200V |
+| DCV输入阻抗 | 10MΩ |
+| DCV精度 | 100ppm（校准后目标，尚未验证） |
+| DCI量程 | ±200µA、±2mA、±20mA、±200mA、±2A |
+| DCI公共端 | 当前拓扑为浮置回路，但不构成电气隔离 |
+| 电源 | 单路 +12V DC 输入；内部 +5V_A、+3V3_D、+5V_RELAY |
+| MCU | STM32G474RET6，LQFP64 |
+| ADC | ADS1262IPWR，TSSOP-28 |
+| 精密基准 | ADR4525BRZ，2.5V |
+| 显示 | 2.4英寸 ILI9341兼容 SPI TFT，模块型号待定 |
 
-## Planned schematic sheets
+## 2. 十页当前设计文件
 
-1. POWER
-2. REFERENCE
-3. ADC
-4. DCV_INPUT
-5. DCI_INPUT
-6. RANGE_SWITCH
-7. MCU
-8. DISPLAY
-9. PROTECTION
-10. CONNECTORS
+十页逐引脚设计规范及跨页约束以 [十页跨页整合审查 Rev B](docs/cross-sheet-integration-audit-revB.md) 为总索引。
 
-## Validation status and safety
+| 页码 | 功能 | 当前有效设计文件 |
+|---:|---|---|
+| 01 | POWER | [power-sheet01-connectivity-revB.md](docs/power-sheet01-connectivity-revB.md) |
+| 02 | REFERENCE | [reference-sheet02-connectivity-revB.md](docs/reference-sheet02-connectivity-revB.md) |
+| 03 | ADC | [adc-sheet03-connectivity-revC.md](docs/adc-sheet03-connectivity-revC.md) |
+| 04 | DCV_INPUT | [dcv-sheet04-connectivity-revC.md](docs/dcv-sheet04-connectivity-revC.md) |
+| 05 | DCI_INPUT | [dci-sheet05-connectivity-revC.md](docs/dci-sheet05-connectivity-revC.md) |
+| 06 | RANGE_SWITCH | [range-switch-sheet06-connectivity-revC.md](docs/range-switch-sheet06-connectivity-revC.md)；[relay-contact-truth-table-revC.md](docs/relay-contact-truth-table-revC.md) |
+| 07 | MCU | [mcu-sheet07-connectivity-revC.md](docs/mcu-sheet07-connectivity-revC.md) |
+| 08 | DISPLAY | [display-sheet08-connectivity-revC.md](docs/display-sheet08-connectivity-revC.md) |
+| 09 | PROTECTION | [protection-sheet09-connectivity-revB.md](docs/protection-sheet09-connectivity-revB.md) |
+| 10 | CONNECTORS | [connectors-sheet10-connectivity-revB.md](docs/connectors-sheet10-connectivity-revB.md) |
 
-The 100 ppm accuracy target is not yet verified. The ±200 V range is intended only for suitably protected, low-energy laboratory DC measurements. It is not intended for mains measurement, and no CAT safety rating is claimed.
+## 3. 关键跨页设计结论
 
-The relay matrix, ADC channel selection, high-impedance leakage behavior, protection coordination, and complete ERC/DRC checks must be validated before fabrication.
+- 电源树：+12V_PROT → +12V_AFE；TPS54302 产生约 +6.439V_AUX；TPS7A4700 产生 +5V_A；TPS62162 产生 +3V3_D；TPS62163 产生 +5V_RELAY。
+- 基准源：ADR4525BRZ → REF_RAW；两颗独立 OPA388 分别产生 VREF_2V5 与 VMID_2V5，二者不得短接。
+- ADC：ADS1262 AIN0/AIN1 使用外部 VREF_2V5；REFOUT 仅用于未用模拟输入中点偏置。AIN2–AIN5、AIN8、AIN9、AINCOM接 REFOUT_2V5_ADC。
+- DCV输入阻抗：在 R901 10kΩ保护串阻、R410A–R410J/R411=10.0909MΩ、1GΩ分压支路及 F901 DNP 的假设下，名义端子输入阻抗约 10.000091MΩ。实际值仍需测量并计入保护器件/PCB漏电。
+- MCU：SPI1连接ADS1262，SPI2连接TFT；EEPROM改用PC8/PC9的I2C3。PB8为PB8-BOOT0，保留10kΩ下拉，不再挂I2C上拉。
+- 继电器：K601–K617当前统一采用常开、单线圈、非锁存架构；K612为物理SPDT、break-before-make选择器。具体MPN和触点脚号仍需按数据手册选定。
+- BOM：包含DCV 1GΩ分压串、10MΩ输入网络、VZERO/增益电阻、DCI五档分流器、ADC/基准外围器件及电源器件；尚有若干高压、继电器、保险丝、保护和连接器料号待选。
 
+## 4. 关键未决工程事项
 
-## Current repository status (2026-12-23)
+1. **100ppm精度未得到证明。** ADR4525B初始误差可达±200ppm；DCI当前INA190A1增益初始误差也与100ppm目标冲突。需要完整误差预算、多点校准、温漂验证；DCI放大器架构可能需要重新选型。
+2. DCV 10MΩ是当前名义计算值，仍需验证保护器件漏电、保险丝装配、继电器关断漏电、湿度和表面污染。
+3. K617、2A分流器、连接器、保险丝、PCB铜箔和焊点必须完成连续电流、温升和故障电流验证。
+4. 继电器具体型号、线圈电流、触点DC额定、绝缘电阻、热电势、寿命及封装尚未冻结。
+5. ADS1262参考缓冲稳定性、ADC输入共模、PGA配置、START/CS/SCLK时序仍需实测。用户示波器实测DRDY下降沿间隔250ms（约4Hz事件），不能据此直接认定ADC内部数据率。
+6. STM32G474RET6 LQFP64 pad与主要SPI/I2C AF已核对；仍需用最终KiCad符号、CubeMX和实物封装复核USB及调试配置。
+7. TFT模块、电源电压、背光驱动和J801机械针脚尚未确定。
+8. ±200V仅限适当保护的低能量实验室直流测量；禁止市电用途，不声明CAT等级或IEC 61010认证。
 
-- Added a KiCad project file and a ten-sheet top-level hierarchy with per-sheet functional design-block notes.
-- Added relay-matrix, accuracy/calibration, firmware sequencing, and hardware release-checklist documents.
-- IMPORTANT: the ten KiCad schematic pages are annotated functional block drafts, not yet pin-level electrical schematics. They contain no released component-symbol wiring and have not passed KiCad ERC.
-- A production PCB and schematic-derived PDF have not yet been generated. The PDF must be exported from the validated schematic using KiCad CLI.
+## 5. KiCad工程状态（重要）
 
+仓库包含 KiCad 项目文件、顶层层级和十个 `.kicad_sch` 页面文件。但**当前十页 KiCad 文件仍是功能框架/文字注释页，并非完成的电气原理图**：尚未放入完整元件符号、逐引脚导线和可验证网表，也未通过ERC。
 
-## Additional engineering work committed
+因此当前状态：
+- 十页逐引脚设计规范：已建立并完成本轮跨页一致性修订。
+- BOM：已扩充并去重，部分器件仍为TBD。
+- 正式KiCad符号/导线原理图：未完成。
+- ERC/网表差异审查：未完成。
+- PCB/DRC/制造文件/PDF：未完成。
 
-- `docs/pin-level-netlist-revA.md`: ADS1262 TSSOP-28 pin schedule, ADA4530-1 and INA190 package pin mapping, MCU logical nets.
-- `docs/dcv-resistor-network-design.md`: 1 GΩ selectable-tap divider string and 10 MΩ input impedance calculation.
-- `docs/dci-shunt-input-design.md`: five shunt values, INA190 connections, burden and common-mode limitations.
-- `docs/relay-contact-truth-table-revB.md`: revised K601–K617 relay functional allocation and one-hot mode/range table.
-- BOM updated for U403 VZERO buffer and relay functions.
+正式原理图应由这些逐页规范录入KiCad，再导出网表与规范逐项比对；只有完成ERC、封装核对和PCB DRC后，才能发布制造文件。
 
-## Reference sheet electrical review (Rev A)
+## 6. 相关设计资料
 
-- Added `docs/reference-sheet02-connectivity-revA.md` with ADR4525BRZ and both OPA388IDR SOIC-8 pin-by-pin connections, reference/midpoint net separation, decoupling and layout notes.
-- U202 and U203 are separate unity-gain buffers driven from REF_RAW; VREF_2V5 and VMID_2V5 remain separate output nets despite equal nominal voltage.
-- The design remains a pin-level connectivity specification, not a symbol-wired KiCad sheet or ERC-approved release.
-
-## DCV sheet electrical review (Rev B)
-
-- Added docs/dcv-sheet04-connectivity-revB.md with the fixed 1GΩ divider string, nominal 10MΩ input impedance network, K601–K608 tap/zero selection, U401 ADA4530-1, U402/U403 AD8628 pin maps, gain resistors and K612 ADC routing.
-- Verified ADA4530-1 pin 3 IC handling and input common-mode range against ADI Rev D. The +12V_AFE design provides a 0–10.5V specified input range, covering the planned 0.70–4.08V tap nodes.
-- Protection series impedance must be included in the final 10MΩ input-impedance calculation; final high-voltage protection parts and relay MPNs remain open.
-- This remains a pin-level design specification; the KiCad sheet is not yet symbol-wired or ERC-approved.
-
-## Critical design constraints
-
-- DCI input is not galvanically isolated. INA190 common-mode must remain within its specified −0.2 V to +40 V range relative to AGND.
-- K601–K604 require very high insulation resistance and very low leakage; exact reed relay MPNs remain open.
-- K613–K617 current-path relay parts are not frozen. A 2 A nominal contact rating is not accepted without continuous-current and fault-current derating.
-- The relay truth table is functionally allocated but has not yet been converted into verified pin-level coil/contact wiring.
-- The KiCad schematic sheets remain annotated architecture drafts; no pin-level component symbols/wires, ERC-approved netlist, PCB or PDF are released yet.
-
-
-## DCI sheet electrical review (Rev B, 2026-12-24)
-
-- Added `docs/dci-sheet05-connectivity-revB.md` with INA190A1IDDFR pin-level wiring, five selectable shunt branches, Kelvin routing, output filtering, K613–K617 functional contact requirements and safe range-change sequence.
-- The nominal shunts are 400Ω, 40Ω, 4Ω, 0.4Ω and 0.04Ω, each producing 80mV at its range full scale. The 2A shunt and relay require thermal, continuous-current and fault-current qualification.
-- Corrected the BOM so K613–K617 are not incorrectly frozen to a 2A-rated relay part. Exact relay and shunt MPNs remain TBD.
-- DCI floating-return is not galvanic isolation. INA190 common-mode must remain within −0.2V to +40V relative to AGND.
-- This remains a pin-level connectivity specification; the KiCad DCI page is not yet symbol-wired or ERC-approved.
-
-
-## RANGE_SWITCH sheet electrical review (Rev C, 2026-12-24)
-
-- Added docs/range-switch-sheet06-connectivity-revC.md defining 17 relay command channels, three cascaded 74HC595 output registers, preliminary ULN2803A coil sink drivers, relay-rail return routing, hardware output disable, one-hot interlock requirements and switching sequences.
-- The driver baseline changes to normally-open, single-coil, non-latching relays so loss of coil power opens contacts. This supersedes earlier latching-relay/SET-RESET assumptions; relay MPNs and coil details remain unselected.
-- Hardware one-hot and invalid-state gating are required; firmware checks alone are not a safety interlock.
-- This is a connectivity/architecture specification. The KiCad RANGE_SWITCH page is not yet symbol-wired or ERC-approved.
-
-
-## MCU sheet electrical review (Rev B, 2026-12-24)
-
-- Added docs/mcu-sheet07-connectivity-revC.md with verified STM32G474RET6 LQFP64 pad numbers, SPI1/SPI2/I2C3 mappings, BOOT0-safe EEPROM interface, relay control, SWD, reset and clock requirements.
-- Added U702 EEPROM and I2C pull-up/decoupling entries to the BOM.
-- Previous direct range GPIO and latching relay SET/RESET assumptions are superseded by the Rev C serial relay architecture and MCU Rev C document.
-- Exact STM32 LQFP64 physical pad numbers and alternate-function mapping remain to be verified against the selected datasheet/package before the KiCad symbol is wired. The KiCad MCU page is still a functional block draft, not ERC-approved.
-
-
-## DISPLAY sheet electrical review (Rev B, 2026-12-24)
-
-- Added `docs/display-sheet08-connectivity-revB.md` with the ILI9341-compatible SPI TFT logical GPIO mapping, provisional 2×5 connector, conditional AO3400A backlight switch, decoupling, optional SPI damping and firmware scheduling requirements.
-- The exact 2.4-inch TFT module is not selected. Module supply voltage, connector pinout, onboard regulator/level shifting and backlight current-limiting topology must be verified from the chosen module datasheet before PCB release.
-- Display refresh must not block ADS1262 DRDY servicing. The display sheet remains a pin-level specification; no symbol-wired KiCad page or ERC-approved netlist is claimed.
-
-
-## PROTECTION sheet electrical review (Rev A, 2026-12-24)
-
-- Added `docs/protection-sheet09-connectivity-revA.md` defining DCV input protection zones, conditional low-leakage clamp locations, ADC secondary protection, DCI fuse/shunt protection requirements, layout rules and validation gates.
-- The proposed 10×1kΩ DCV series string is a preliminary placeholder only. Its effect on the complete divider transfer function and 10MΩ input impedance must be recalculated before release.
-- Fuse and clamp MPNs remain unselected because leakage, burden voltage, DC interrupt rating, transient energy and thermal constraints are not yet specified.
-- The ±200V range remains low-energy laboratory DC only. No mains measurement or CAT safety rating is claimed. This is not an ERC-approved symbol-wired KiCad page.
-
-
-## CONNECTORS sheet electrical review (Rev A, 2026-12-24)
-
-- Added docs/connectors-sheet10-connectivity-revA.md defining DCV/DCI input terminals, +12V power connector, optional USB-C USB2.0 device port, Cortex-M SWD header, test pads and connector release gates.
-- DCV connector voltage rating/spacing and DCI connector 2A continuous-current/fault capability remain to be selected against the mechanical and electrical safety envelope.
-- USB-C is optional service/data only; VBUS is not an instrument power input and must not back-power the analog/digital rails. USB pin mapping and ESD part remain TBD.
-- SWD SWO is unavailable with current PB3=RELAY_SHIFT_CLK unless GPIO allocation is revised.
-- This remains a connector planning specification; the KiCad CONNECTORS page is not yet symbol-wired or ERC-approved.
-
-
-## Cross-sheet integration audit Rev A (2026-12-24)
-
-- Added `docs/cross-sheet-integration-audit-revA.md` and established the global connector reference map: J1001=DCV, J1002=DCI, J1003=+12V input, J1004=optional USB-C, J1005=SWD, J801=TFT.
-- Normalized the DCV, DCI, protection and MCU connectivity documents to those connector references. Protection-page J901–J904 and MCU-page J701 aliases are retired in the connectivity specifications.
-- The POWER sheet remains a functional block draft; verify that no physical J101 connector symbol exists before converting it to J1003.
-- Confirmed by inspecting the actual `.kicad_sch` files: the top-level and ten child sheets still contain only hierarchy and functional text blocks (`lib_symbols` empty); no component symbols, pin wires or electrical netlist are present. Formal KiCad symbol-level drawing, ERC, PCB and schematic-derived PDF remain outstanding.
-
-
-## POWER sheet Rev B
-
-Added `docs/power-sheet01-connectivity-revB.md` with pin-level regulator wiring and updated the BOM. Power architecture now uses +6V4_AUX from TPS54302, low-noise +5V_A from TPS7A4700, +3V3_D from TPS62162, and +5V_RELAY from TPS62163. The TPS54302 DDC pin map and EN behavior were checked against TI's current datasheet. The POWER `.kicad_sch` page remains a functional draft; this update does not claim symbol-level wiring or ERC completion.
-
-
-## REFERENCE sheet electrical review (Rev B, 2026-12-24)
-
-- Added `docs/reference-sheet02-connectivity-revB.md` with datasheet-checked ADR4525BRZ and OPA388IDR pin maps, input/output capacitor requirements, separate VREF_2V5/VMID_2V5 buffers, and ADS1262 external-reference bypass/fail-safe network.
-- ADR4525BRZ pin map from Rev A was confirmed correct; Rev B adds the missing 1µF VIN bypass in parallel with 100nF. The output retains the required minimum 1µF capacitor.
-- The reference sheet is still a pin-level design specification. The KiCad page remains a functional block draft without component-symbol wiring or ERC verification.
-
-
-## Ten-sheet design package integration review (Rev B, 2026-12-24)
-
-- Ten pin-level page specifications are indexed in `docs/cross-sheet-integration-audit-revB.md`.
-- REFERENCE page Rev B verifies ADR4525BRZ and OPA388IDR pin maps, adds the missing ADR4525 input bypass capacitor and documents the ADS1262 reference monitor network.
-- ADC page Rev C corrects unused ADS1262 input biasing: AIN2–AIN5, AIN8, AIN9 and AINCOM are biased to REFOUT_2V5_ADC; AIN0/AIN1 remain the external ADC reference pair.
-- BOM now includes the reference/ADC support passives and the K612 relay type has been normalized to SPDT, normally-open, non-latching.
-- All ten pages remain design specifications and functional KiCad page drafts. Full symbol-and-wire schematics, ERC, PCB, DRC and schematic-derived PDF are not complete.
-
-- DCI sheet Rev C and relay truth table Rev C supersede earlier Rev B drafts and align all relay control with normally-open, non-latching contacts.
-
-- DCV sheet Rev C (`docs/dcv-sheet04-connectivity-revC.md`) corrects the nominal 10MΩ terminal input-impedance network by including the 10kΩ protection series chain.
-
-- Current DCI connectivity baseline is `docs/dci-sheet05-connectivity-revC.md`; current relay truth table is `docs/relay-contact-truth-table-revC.md`.
-
-- DISPLAY Rev C, PROTECTION Rev B and CONNECTORS Rev B are now indexed in `docs/cross-sheet-integration-audit-revB.md`; MCU-side display/USB/SWD pad mappings are reconciled with the STM32G474RET6 LQFP64 package.
+- [100ppm精度预算与校准计划](docs/accuracy-budget-and-calibration.md)
+- [固件上电与量程切换时序](docs/firmware-sequencing.md)
+- [硬件发布检查清单](docs/release-checklist.md)
+- [BOM.csv](BOM.csv)
