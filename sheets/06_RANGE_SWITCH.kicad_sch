@@ -43,7 +43,7 @@
 (global_label "REL_K608_EN" (shape input) (at 78.41000000000001 112.7 180) (fields_autoplaced yes) (effects (font (size 0.9 0.9))) (uuid "d6600000-0000-4000-8000-000000015fae"))
 (wire (pts (xy 84.76 117.78) (xy 84.76 124.13)) (stroke (width 0) (type default)) (uuid "d6600000-0000-4000-8000-000000015faf"))
 (global_label "GND" (shape input) (at 84.76 124.13 90) (fields_autoplaced yes) (effects (font (size 0.9 0.9))) (uuid "d6600000-0000-4000-8000-000000015fb0"))
-(no_connect (at 115.24 82.22) (uuid "d6600000-0000-4000-8000-000000015fb1"))
+
 (wire (pts (xy 115.24 87.3) (xy 121.58999999999999 87.3)) (stroke (width 0) (type default)) (uuid "d6600000-0000-4000-8000-000000015fb2"))
 (global_label "+3V3_D" (shape input) (at 121.58999999999999 87.3 0) (fields_autoplaced yes) (effects (font (size 0.9 0.9))) (uuid "d6600000-0000-4000-8000-000000015fb3"))
 (wire (pts (xy 115.24 92.38) (xy 121.58999999999999 92.38)) (stroke (width 0) (type default)) (uuid "d6600000-0000-4000-8000-000000015fb4"))
@@ -75,7 +75,7 @@
 (global_label "REL_K616_EN" (shape input) (at 208.41 112.7 180) (fields_autoplaced yes) (effects (font (size 0.9 0.9))) (uuid "d6600000-0000-4000-8000-000000015fde"))
 (wire (pts (xy 214.76 117.78) (xy 214.76 124.13)) (stroke (width 0) (type default)) (uuid "d6600000-0000-4000-8000-000000015fdf"))
 (global_label "GND" (shape input) (at 214.76 124.13 90) (fields_autoplaced yes) (effects (font (size 0.9 0.9))) (uuid "d6600000-0000-4000-8000-000000015fe0"))
-(no_connect (at 245.24 82.22) (uuid "d6600000-0000-4000-8000-000000015fe1"))
+
 (wire (pts (xy 245.24 87.3) (xy 251.59 87.3)) (stroke (width 0) (type default)) (uuid "d6600000-0000-4000-8000-000000015fe2"))
 (global_label "+3V3_D" (shape input) (at 251.59 87.3 0) (fields_autoplaced yes) (effects (font (size 0.9 0.9))) (uuid "d6600000-0000-4000-8000-000000015fe3"))
 (wire (pts (xy 245.24 92.38) (xy 251.59 92.38)) (stroke (width 0) (type default)) (uuid "d6600000-0000-4000-8000-000000015fe4"))
@@ -451,6 +451,6 @@
 (text "Serial relay control: PB2 DATA, PB3 SHIFT_CLK, PB4 LATCH_CLK; U601-U603 are cascaded 74HC595. /OE is hardware-gated by U607." (at 40 35 0) (effects (font (size 1.4 1.4)) (justify left bottom)) (uuid "d6600000-0000-4000-8000-00000001620b"))
 (text "U604-U606 ULN2803A sink relay coils. All coil returns and logic returns share GND; route relay current away from precision analog paths." (at 40 390 0) (effects (font (size 1.2 1.2)) (justify left bottom)) (uuid "d6600000-0000-4000-8000-00000001620c"))
 (text "K601-K608: SPDT relays, COM/NO used and NC left open. K609-K611 and K613-K617: DPST. K612: SPDT break-before-make, NC=DCI, NO=DCV." (at 40 405 0) (effects (font (size 1.2 1.2)) (justify left bottom)) (uuid "d6600000-0000-4000-8000-00000001620d"))
-(sheet_instances (path "/8a1b7e5c-6a11-4d71-9d21-000000000001/eb7754a5-9486-4ceb-8cec-8297564e1807" (page "7")))
+(wire (pts (xy 115.24 82.22) (xy 121.59 82.22)) (stroke (width 0) (type default)) (uuid "d6600000-0000-4000-8000-000000016378"))(global_label "U601_Q7S" (shape input) (at 121.59 82.22 0) (fields_autoplaced yes) (effects (font (size 0.9 0.9))) (uuid "d6600000-0000-4000-8000-000000016379"))(wire (pts (xy 245.24 82.22) (xy 251.59 82.22)) (stroke (width 0) (type default)) (uuid "d6600000-0000-4000-8000-00000001637a"))(global_label "U602_Q7S" (shape input) (at 251.59 82.22 0) (fields_autoplaced yes) (effects (font (size 0.9 0.9))) (uuid "d6600000-0000-4000-8000-00000001637b"))(sheet_instances (path "/8a1b7e5c-6a11-4d71-9d21-000000000001/eb7754a5-9486-4ceb-8cec-8297564e1807" (page "7")))
 (instances (project "Precision_DMM_6_5" (path "/8a1b7e5c-6a11-4d71-9d21-000000000001" (page "1"))))
 )
