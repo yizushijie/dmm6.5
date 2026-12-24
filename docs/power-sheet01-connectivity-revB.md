@@ -66,7 +66,7 @@ Package: VQFN-20 (RGW), not a generic 20-pin symbol without exposed pad. The exa
 
 ANY-OUT equation: VOUT=1.4V + sum of grounded programming pins. For 5.0V, ground pin 6 (3.2V) and pin 10 (0.4V), giving 1.4+3.2+0.4=5.0V. Leave all other programming pins floating. Do not connect inactive programming pins to +6V4_AUX.
 
-Place C110=10uF minimum close to pins 15/16 and C111=47uF close to pins 1/20; datasheet requires at least 1uF input and 10uF output and recommends 10uF input / 47uF output. Use suitable ceramic voltage derating. The device has a 1A capability; initial board budget is 300mA. At 300mA and 6.2V-to-5.0V, nominal dissipation is about 0.36W. Thermal estimate must include actual copper and ambient conditions.
+Place C110=10uF minimum close to pins 15/16 and C111=47uF close to pins 1/20; datasheet requires at least 1uF input and 10uF output and recommends 10uF input / 47uF output. Use suitable ceramic voltage derating. The device has a 1A capability; initial board budget is 300mA. At 300mA and 6.439V-to-5.0V, nominal dissipation is about 0.432W. Using 32.5°C/W gives an idealized junction rise of about 14°C, but actual thermal performance depends on PCB copper, vias, airflow and ambient temperature; verify on the final layout.
 
 Important: TPS7A4700 is a post-regulator, not a precision reference. Its rail accuracy is not 100ppm; ADR4525 remains the measurement reference.
 
@@ -117,10 +117,10 @@ C132/C133=22uF total initial output capacitance; final inductor and capacitor ch
 
 | Ref | Previous | Rev B |
 |---|---|---|
-| U101 | TPS54302DDCR | Retain; configure +6.2V nominal |
-| U102 | TPS7A4700RGW | Retain; +5V_A via ANY-OUT pin 6+10 grounded |
-| U103 | TPS7A2033PDBVR | Replace with TPS62162DSGR fixed +3.3V buck |
-| U104 | TPS7A2050PDBVR | Replace with TPS62163DSGR fixed +5.0V buck |
+| U101 | TPS54302DDCR | Current baseline; +6.439V nominal from 100kΩ/10.2kΩ feedback |
+| U102 | TPS7A4700RGWT | Current baseline; +5V_A via ANY-OUT pin 6+10 grounded |
+| U103 | TPS62162DSGR | Current baseline; fixed +3.3V buck |
+| U104 | TPS62163DSGR | Current baseline; fixed +5.0V buck |
 | L121/C121/C122/C123 | Not assigned | Add digital buck power-stage passives |
 | L131/C131/C132/C133 | Not assigned | Add relay buck power-stage passives |
 
@@ -140,3 +140,10 @@ C132/C133=22uF total initial output capacitance; final inductor and capacitor ch
 - TI TPS7A4700: https://www.ti.com/product/TPS7A47
 - TI TPS62162: https://www.ti.com/product/TPS62162
 - TI TPS62163: https://www.ti.com/lit/ds/symlink/tps62162.pdf (TPS6216x family datasheet; confirm ordering suffix/package availability)
+
+
+## Rev B electrical-value reconciliation (2026-12-24)
+
+- U101 output is +6.439V nominal, not +6.2V; this follows VFB=0.596V, R101=100kΩ and R102=10.2kΩ.
+- U102 is TPS7A4700RGWT; U103/U104 are TPS62162DSGR/TPS62163DSGR. Earlier TPS7A20 LDO placeholders are retired.
+- At a 300mA +5V_A load, U102 nominal dissipation from 6.439V is approximately 0.432W, not 0.36W. The thermal rise estimate is board-dependent and requires validation.
