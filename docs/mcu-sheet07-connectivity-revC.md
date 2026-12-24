@@ -219,3 +219,10 @@ PB8 is physically pad 61 and is named PB8-BOOT0 in the datasheet. The old I2C1 a
 - EEPROM: I2C3, PC8/PC9 AF8.
 - Relay shift chain: PB2/PB3/PB4 GPIO.
 - PB3/SWO and PB4/JTRST debug functions are sacrificed when those pins are GPIO; SWDIO/SWCLK remain available on PA13/PA14.
+
+
+## Schematic conversion Rev A reconciliation
+
+- MCU and EEPROM/clock decoupling returns share `GND`; the former `DGND`/`VSSA` names are retained only as functional layout descriptions, not separate electrical nets.
+- TFT SPI MCU-side nets are `TFT_SCLK_MCU`, `TFT_MOSI_MCU`, and `TFT_MISO_MCU`, feeding optional R803–R805 series damping resistors.
+- SWD connector J1005 is placed only on Sheet 10; the MCU page contains the STM32 pin map without a duplicate connector reference.
