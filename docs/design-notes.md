@@ -78,3 +78,17 @@ The ±200 V range is for appropriately protected, low-energy laboratory DC measu
 ## Release status
 
 This repository currently contains architecture and planning documentation. The actual KiCad symbol-level schematic, footprints, PCB, and generated PDF are not yet released. Do not fabricate from this document alone.
+
+
+## System connector reference map (integration audit Rev A)
+
+| Ref | Function |
+|---|---|
+| J1001 | DCV HI/LO input |
+| J1002 | DCI HI/LO input |
+| J1003 | +12V DC power input |
+| J1004 | Optional USB-C service/data |
+| J1005 | Cortex-M SWD programming/debug |
+| J801 | TFT display module interface |
+
+These references are global across the project. Do not create duplicate connector symbols on the protection or power pages; those pages must use the same connector reference or hierarchical net labels. Protection-page former J901–J904 interface labels are retired; use J1001 pins 1/2 and J1002 pins 1/2. Any existing power-sheet J101 connector reference, if present in the KiCad draft, must be migrated to J1003 before symbol-level wiring.
