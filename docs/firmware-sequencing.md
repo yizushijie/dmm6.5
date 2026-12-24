@@ -36,3 +36,11 @@ A measured 250 ms interval between DRDY falling edges means the observed ready-e
 - Detect missed DRDY events and SPI transfer errors.
 - Reject samples during relay switching, overload recovery and ADC filter settling.
 - Keep raw ADC codes, selected range, mode, calibration version and status flags with each measurement record.
+
+
+## Relay driver Rev C update (2026-12-24)
+
+- Relay outputs use three cascaded 74HC595 registers and three preliminary ULN2803A sink arrays; PB2/PB3/PB4 carry DATA/SHIFT_CLK/LATCH_CLK and PC3 requests hardware-gated master enable.
+- Firmware blanks outputs (/OE high), shifts/latches the complete 24-bit image, checks one-hot/mode constraints, then requests output enable.
+- Rev C baseline uses normally-open, single-coil, non-latching relays; this supersedes prior latching SET/RESET guidance. Verify relay MPN coil current, pickup/dropout timing and driver thermal limits.
+- DCI range changes require current removal or a rated upstream interrupt element. Keep the ADC mux open during range transitions.
