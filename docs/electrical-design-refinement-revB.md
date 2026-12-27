@@ -72,12 +72,15 @@ Therefore the present DCI front end cannot be signed off at 100 ppm without a pe
 
 ### 3.1 Intended 10 MΩ input
 
-The current concept uses a 1 GΩ high-voltage divider in parallel with a nominal 10.0909 MΩ input branch. The ideal parallel combination is approximately 10.000 MΩ:
-[
-R_{EQ}=1,GOmega parallel 10.0909,MOmega approx 10.000,MOmega
-]
+The current concept uses a 1 GΩ high-voltage divider in parallel with a nominal 10.0909 MΩ input branch. Recalculation shows this is **not** 10.000 MΩ:
 
-However the protection sheet currently includes a 10 kΩ series resistor string (10 × 1 kΩ). If this resistance is in series with the complete input loading network, the input resistance becomes approximately 10.010 MΩ, not 10.000 MΩ. This is about +1000 ppm relative to the nominal input resistance. The schematic must explicitly show which branch the 10 kΩ string belongs to and the 10 MΩ specification must state tolerance and measurement conditions.
+`1 GΩ || 10.0909 MΩ = 9.99009 MΩ`
+
+This is approximately −991 ppm relative to 10 MΩ. For an ideal 1 GΩ parallel leg, the branch required to obtain exactly 10.000 MΩ is:
+
+`Rbranch = (10 MΩ × 1 GΩ) / (1 GΩ − 10 MΩ) = 10.101010 MΩ`
+
+The protection sheet also includes a 10 kΩ series resistor string (10 × 1 kΩ). If this resistance is in series with the complete input loading network, even a corrected 10.000 MΩ parallel network becomes approximately 10.010 MΩ at the input terminals (+1000 ppm). The schematic must explicitly show which branch the 10 kΩ string belongs to. The resistor value and placement must be redesigned or compensated, and the 10 MΩ specification must state tolerance and measurement conditions.
 
 ### 3.2 Divider taps
 
