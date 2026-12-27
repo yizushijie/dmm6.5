@@ -175,3 +175,14 @@ Footprints must be selected from the exact ordered MPN/package, not only the fam
 ## 9. Engineering release statement
 
 This revision is a design-review baseline only. It does not certify 100 ppm accuracy, galvanic isolation, CAT/mains safety, ±200 V safety rating, 2 A continuous thermal capability, or manufacturing readiness. Those require exact component selection, calculations, calibration, prototype measurements and formal review.
+
+
+## 10. Implemented in the KiCad branch after this review
+
+The following limited Rev B edits have now been committed to `schematic-conversion`:
+- The DCI sheet's embedded INA190 symbol and shared custom library symbol now use explicit pin electrical types: VS/GND power inputs, ENABLE/REF/IN+/IN− inputs, OUT output, and pin 6 no-connect.
+- U501 instance footprint field is set to `Package_TO_SOT_SMD:SOT-23-8` for INA190A1IDDFR. Confirm package drawing and pin-1 orientation before PCB release.
+- DCI sheet title block is updated to electrical review Rev B and the non-isolated input common-mode limitation is printed on the sheet.
+- BOM U501 row now records the DDF SOT-23-8 footprint; 2 A shunt row records 160 mW full-scale dissipation and a provisional >=0.5 W rating target with TCR/thermal qualification.
+
+**Validation status:** These file edits have been committed, but a new KiCad CLI ERC/netlist/PDF run has not yet been completed for this commit. Do not treat the prior Rev A CI ERC result as validation of these Rev B edits.
