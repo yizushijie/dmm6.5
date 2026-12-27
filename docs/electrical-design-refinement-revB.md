@@ -72,15 +72,17 @@ Therefore the present DCI front end cannot be signed off at 100 ppm without a pe
 
 ### 3.1 Intended 10 MΩ input
 
-The current concept uses a 1 GΩ high-voltage divider in parallel with a nominal 10.0909 MΩ input branch. Recalculation shows this is **not** 10.000 MΩ:
+The current concept uses a 1 GΩ high-voltage divider in parallel with a nominal 10.0909 MΩ input branch, plus the 10 kΩ series protection string (10 × 1 kΩ). Recalculation gives:
 
-`1 GΩ || 10.0909 MΩ = 9.99009 MΩ`
+`1 GΩ || 10.0909 MΩ = 9.99009099 MΩ`
 
-This is approximately −991 ppm relative to 10 MΩ. For an ideal 1 GΩ parallel leg, the branch required to obtain exactly 10.000 MΩ is:
+If (and only if) the 10 kΩ string is in series with this complete parallel network at the input terminal, then:
 
-`Rbranch = (10 MΩ × 1 GΩ) / (1 GΩ − 10 MΩ) = 10.101010 MΩ`
+`RIN = 9.99009099 MΩ + 0.010 MΩ = 10.00009099 MΩ`
 
-The protection sheet also includes a 10 kΩ series resistor string (10 × 1 kΩ). If this resistance is in series with the complete input loading network, even a corrected 10.000 MΩ parallel network becomes approximately 10.010 MΩ at the input terminals (+1000 ppm). The schematic must explicitly show which branch the 10 kΩ string belongs to. The resistor value and placement must be redesigned or compensated, and the 10 MΩ specification must state tolerance and measurement conditions.
+That is approximately +9.1 ppm from the nominal 10 MΩ, so the existing nominal values appear deliberately chosen to compensate the 10 kΩ series string. **Do not change R411 to 101.01 kΩ** without first checking the exact schematic topology; doing so would make the total input resistance about 10.010 MΩ if the 10 kΩ string remains in series.
+
+The remaining task is to verify that the 10 kΩ protection string is truly in series with the complete 1 GΩ || 10.0909 MΩ network, and then calculate the worst-case tolerance using the actual resistor tolerances, voltage coefficients, temperature coefficients, fuse/contact resistance and protection layout. Nominal arithmetic alone does not establish the 10 MΩ specification.
 
 ### 3.2 Divider taps
 
