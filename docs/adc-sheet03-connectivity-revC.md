@@ -108,3 +108,9 @@
 3. VREF_2V5 仍是外部 ADC1 转换参考；REFOUT_2V5_ADC 仅用于未用输入中点偏置，二者功能不同，禁止直接短接。
 4. AIN2–AIN5 不得被误用于外部参考2/3或测量通道，固件应将对应 IDAC/GPIO 功能关闭。
 5. 本版仍是逐引脚设计基准，正式 KiCad 符号、导线、ERC 与 netlist diff 尚未完成。
+
+
+## Schematic conversion Rev A reconciliation
+
+- ADS1262 AIN6 receives `ADC_IN_P` through R903; AIN7 receives `ADC_IN_N` through R904 from `VMID_2V5`. R903/R904 are DNP pending input settling/noise verification.
+- All analog/digital ground pins share the common `GND` electrical net; use controlled return routing in the PCB.

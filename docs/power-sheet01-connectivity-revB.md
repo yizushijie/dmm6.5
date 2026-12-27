@@ -147,3 +147,10 @@ C132/C133=22uF total initial output capacitance; final inductor and capacitor ch
 - U101 output is +6.439V nominal, not +6.2V; this follows VFB=0.596V, R101=100kΩ and R102=10.2kΩ.
 - U102 is TPS7A4700RGWT; U103/U104 are TPS62162DSGR/TPS62163DSGR. Earlier TPS7A20 LDO placeholders are retired.
 - At a 300mA +5V_A load, U102 nominal dissipation from 6.439V is approximately 0.432W, not 0.36W. The thermal rise estimate is board-dependent and requires validation.
+
+
+## Schematic conversion Rev A reconciliation
+
+- Protected input rail is named `+12V_AFE` throughout the schematic (the earlier `+12V_PROT` alias is retired); it feeds U101 VIN and the ADA4530-1 analog supply.
+- All supply returns use the common `GND` net. PCB placement and copper routing must keep switching/relay return currents away from the precision reference and high-impedance input region.
+- U103 PG is left NC because no MCU status input is allocated; its optional pull-up R121 is removed. U104 PG is pulled up by R131 and drives `RELAY_POWER_GOOD`; U104 EN is tied to `+6V4_AUX`.

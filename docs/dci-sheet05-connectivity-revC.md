@@ -130,3 +130,9 @@ The INA190A1 initial gain/offset specifications are not sufficient by themselves
 ## Rev C relay architecture reconciliation (2026-12-24)
 
 The relay-control architecture in `docs/range-switch-sheet06-connectivity-revC.md` supersedes the earlier latching-relay assumption. K613–K617 are now specified as normally-open, single-coil, non-latching relays. Loss of coil power is intended to open the current path. Exact MPNs and contact ratings remain TBD. The firmware and KiCad design must not implement SET/RESET latching-coil control unless the entire relay architecture is deliberately revised.
+
+
+## Schematic conversion Rev A reconciliation
+
+- Each selected shunt high node uses one net name (`SHUNT_200UA_HI`, `SHUNT_2MA_HI`, `SHUNT_20MA_HI`, `SHUNT_200MA_HI`, `SHUNT_2A_HI`) shared by the current and Kelvin-sense relay NO contacts.
+- Shunt low terminals and INA190 IN− use `DCI_LO`; this remains a floating measurement loop relative to common `GND`, not galvanically isolated.

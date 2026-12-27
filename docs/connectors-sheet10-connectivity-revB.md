@@ -143,3 +143,9 @@ This document is a connector planning specification, not a completed symbol-wire
 - Optional USB2.0 data pins are PA11 pad45 (USB_DM) and PA12 pad46 (USB_DP). USB VBUS is sense-only; the divider/input protection and USB peripheral configuration remain to be finalized.
 - TFT MCU-side pins and pads are recorded in `docs/display-sheet08-connectivity-revC.md`.
 - EEPROM I2C uses PC8/PC9 I2C3; PB8 pad61 is PB8-BOOT0 and is not used for I2C pull-ups.
+
+
+## Schematic conversion Rev A reconciliation
+
+- J1003 return is `GND`; J1001 DCV low is also tied to `GND`; J1002 DCI low remains a separate `DCI_LO` terminal.
+- J1005 Cortex SWD header is 1.27mm pitch and exists only on this connector page. J801 remains a provisional 2.54mm TFT header.

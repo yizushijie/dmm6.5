@@ -1,0 +1,55 @@
+name: KiCad schematic validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '**.kicad_sch'
+      - '**.kicad_sym'
+      - 'sym-lib-table'
+      - '.github/workflows/kicad-validation.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: kicad-schematic
+  cancel-in-progress: true
+
+jobs:
+  schematic:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install KiCad 9
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y software-properties-common
+          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
+          sudo apt-get update
+          sudo apt-get install -y kicad
+
+      - name: Show KiCad version
+        run: kicad-cli version
+
+      - name: Export hierarchical netlist
+        run: |
+          mkdir -p build/kicad-validation
+          kicad-cli sch export netlist --format kicadxml --output build/kicad-validation/Precision_DMM_6_5.net Precision_DMM_6_5.kicad_sch
+
+      - name: Export schematic PDF
+        run: |
+          kicad-cli sch export pdf --output build/kicad-validation/Precision_DMM_6_5.pdf Precision_DMM_6_5.kicad_sch
+
+      - name: Generate ERC report (review required)
+        continue-on-error: true
+        run: |
+          kicad-cli sch erc --severity-all --output build/kicad-validation/erc.rpt Precision_DMM_6_5.kicad_sch
+
+      - name: Upload validation outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kicad-schematic-validation
+          path: build/kicad-validation/
+          if-no-files-found: warn

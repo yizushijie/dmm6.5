@@ -3,7 +3,7 @@
 ## Startup safe state
 
 1. Configure RELAY_MASTER_EN, RELAY_DATA, RELAY_SHIFT_CLK, RELAY_LATCH_CLK, CURRENT_AMP_EN and all mode outputs to safe inactive states before enabling peripheral functions.
-2. Keep the analog measurement path open.
+2. Keep ADS1262 in reset and conversions disabled. Note that K612 is SPDT with NC=DCI and NO=DCV; when de-energized it selects DCI rather than providing an all-open path. Add a separate normally-open series isolation relay if startup/power-down must disconnect both sources.
 3. Hold ADS1262 RESET/PWDN in its defined reset state while supplies settle.
 4. Hold /OE disabled, latch an all-zero image, and wait the relay release time.
 5. Configure reference and analog front-end, wait for settling, then initialize ADS1262 registers.
@@ -14,13 +14,13 @@
 
 - Stop accepting measurement samples.
 - Issue ADC STOP or otherwise stop conversions per ADS1262 operating mode.
-- Open the ADC measurement selector.
-- Wait for relay release and contact settling.
+- Command K612 to transfer to the intended mode. Its SPDT mechanism is break-before-make, so there is a brief open interval, but no sustained all-open state.
+- Wait for K612 contact transfer/bounce and all range-relay settling.
 - For DCI, require current removed or safely interrupted before changing shunt.
 - Set divider, VZERO and gain selection as one atomic range state.
 - For the Rev C normally-open non-latching baseline, keep outputs blanked, shift/latch the complete one-hot image, validate it, then enable /OE. Do not apply obsolete SET/RESET pulse logic.
 - Verify state if auxiliary contact sensing is implemented.
-- Close exactly one ADC mux path.
+- Confirm exactly one mode path is selected: K612 NC=DCI when de-energized, NO=DCV when energized. A separate isolation relay is required if firmware needs a sustained open state.
 - Reconfigure ADC gain/data rate/filter as required.
 - Wait for analog and digital-filter settling; discard initial samples.
 - Resume measurement.
@@ -42,8 +42,8 @@ A measured 250 ms interval between DRDY falling edges means the observed ready-e
 
 - Relay outputs use three cascaded 74HC595 registers and three preliminary ULN2803A sink arrays; PB2/PB3/PB4 carry DATA/SHIFT_CLK/LATCH_CLK and PC3 requests hardware-gated master enable.
 - Firmware blanks outputs (/OE high), shifts/latches the complete 24-bit image, checks one-hot/mode constraints, then requests output enable.
-- Rev C baseline uses normally-open, single-coil, non-latching relays; this supersedes prior latching SET/RESET guidance. Verify relay MPN coil current, pickup/dropout timing and driver thermal limits.
-- DCI range changes require current removal or a rated upstream interrupt element. Keep the ADC mux open during range transitions.
+- K601–K608 use SPDT contacts with NC unconnected; K609–K611 and K613–K617 use DPST-NO. K612 is the exception: SPDT BBM with NC=DCI and NO=DCV, so its de-energized state selects DCI. This is not an all-open isolation state. Verify relay MPN coil current, pickup/dropout timing and driver thermal limits.
+- DCI range changes require current removal or a rated upstream interrupt element. The present K612 topology has no stable open position; add a series NO isolation relay if an open ADC path is required during transitions.
 
 
 ## MCU / EEPROM / relay-control Rev B update (2026-12-24)

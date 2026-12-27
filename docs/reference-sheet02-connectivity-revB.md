@@ -131,3 +131,9 @@ ADR4525B 级的初始输出误差最大值为 ±0.02%（±200ppm），温度系�
   - Supply range and capacitive-load response: Sections 6 and 6.8
 - Texas Instruments, ADS1262/ADS1263, SBAS661C: https://www.ti.com/lit/ds/symlink/ads1262.pdf
   - External reference inputs and 100nF differential bypass: Section 9.3.8
+
+
+## Schematic conversion Rev A reconciliation
+
+- U202 output/feedback use `VREF_BUF_RAW`; R202 (0Ω tuning/isolation position) connects this buffer output to the `VREF_2V5` ADC reference bus.
+- `AGND_REF` and other return labels are unified to the common `GND` electrical net in the schematic; precision routing/guarding remains a PCB layout requirement.

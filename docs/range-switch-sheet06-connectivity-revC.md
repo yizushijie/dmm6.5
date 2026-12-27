@@ -2,7 +2,7 @@
 
 ## 1. Driver architecture decision
 
-This revision establishes a driver architecture without inventing relay physical pin numbers. The baseline changes to normally-open, single-coil, non-latching relays so loss of relay power opens the contacts. This supersedes earlier latching-relay assumptions and must be reflected in final relay selection. K601–K604 still require very-low-leakage reed relays; K605–K612 require low-thermal-EMF signal relays; K613–K617 require current-rated contacts, especially K617.
+This revision establishes a driver architecture without inventing relay physical pin numbers. The baseline changes to single-coil, non-latching relays. K601–K608 use SPDT contacts with COM/NO used and NC left unconnected, so the measurement path opens when de-energized. This supersedes earlier latching-relay assumptions and must be reflected in final relay selection. K601–K604 still require very-low-leakage SPDT reed relays; K605–K612 require low-thermal-EMF signal relays; K613–K617 require current-rated contacts, especially K617.
 
 ## 2. Relay command allocation
 
@@ -127,3 +127,22 @@ On reset, assume contact state unknown until the safe all-off command is applied
 ## 10. Critical change notice
 
 Earlier documents mentioned latching relays and SET/RESET commands. This Rev C driver baseline instead specifies non-latching, normally-open, single-coil relays and removes the need for SET/RESET coil commands. The relay MPNs have not been selected, so this is an architecture decision pending component feasibility review. All related schematic/BOM/firmware details must be reconciled before release.
+
+
+## Schematic conversion Rev A reconciliation
+
+- K613–K617 DPST contacts now use a single branch-high net per shunt for both current and Kelvin-sense NO poles; the common current pole is `DCI_HI_PROT`, and the common sense pole is `SHUNT_KELVIN_HI`.
+- Relay return pins use the common `GND` net; route coil current directly to the power return region and away from precision analog paths.
+- U603 has been moved clear of the relay bank to avoid symbol/pin overlap.
+
+
+## KiCad schematic conversion Rev A relay symbol update
+
+- K601–K608 are drawn as SPDT relay symbols; COM/NO are used and NC is explicitly left unconnected. This preserves an open measurement path when de-energized.
+- K609–K611 and K613–K617 are DPST-NO symbols. K612 remains SPDT break-before-make with NC=DCI and NO=DCV.
+- U601–U603, U604–U606 and U607 have been re-laid out to avoid overlap between driver pins and relay contacts.
+
+
+## K612 power-off state clarification
+
+K612 NC is connected to CURRENT_OUT_FILT (DCI), NO is connected to DCV_OUT, and COM goes to ADC_IN_P_PRE. With coil power removed, the NC/ DCI path is selected. The BBM action creates only a brief transfer gap, not a sustained open state. Add a separate normally-open series isolation relay if the ADC input must be disconnected during startup or range changes.
