@@ -19,7 +19,7 @@ R306,10k,0603 resistor,1,ADS1262 CS_N pull-up,Preliminary
 R307,10k,0603 resistor,1,ADS1262 RESET_N pull-up,Preliminary
 U401,ADA4530-1,ADA4530-1ARZ,1,Electrometer input buffer,Preliminary
 U402,AD8628,AD8628ARZ,1,Precision DCV gain/offset stage,Preliminary
-U501,INA190A1,INA190A1IDDFR,1,Current shunt amplifier gain 25 V/V,Preliminary
+U501,INA190A1,INA190A1IDDFR,1,Current shunt amplifier gain 25 V/V,Rev B; DDF SOT-23-8 footprint Package_TO_SOT_SMD:SOT-23-8; verify pin-1 orientation and exact datasheet package drawing
 U701,STM32G474RET6,STM32G474RET6,1,Main MCU,Preliminary
 U403,AD8628,AD8628ARZ,1,Buffer selected VZERO divider before gain network,Add to design
 R401A-R401F,100M 0.1%,High-voltage low-TCR resistor TBD,6,DCV 1G divider upper 600M segment,Voltage coefficient and working voltage qualification required
@@ -46,7 +46,7 @@ RSHUNT_200UA,400R 0.1%,Four-terminal precision shunt TBD,1,±200uA current range
 RSHUNT_2MA,40R 0.1%,Four-terminal precision shunt TBD,1,±2mA current range shunt,Power and TCR qualification required
 RSHUNT_20MA,4R 0.1%,Four-terminal precision shunt TBD,1,±20mA current range shunt,Power and TCR qualification required
 RSHUNT_200MA,0.4R 0.1%,Four-terminal precision shunt TBD,1,±200mA current range shunt,Power and TCR qualification required
-RSHUNT_2A,0.04R 0.1%,Four-terminal high-current shunt TBD,1,±2A current range shunt,Continuous current and thermal qualification required
+RSHUNT_2A,0.04R 0.1%,Four-terminal high-current shunt TBD,1,±2A current range shunt,160mW at 2A FS; target >=0.5W pending thermal validation; specify TCR/power coefficient/thermal EMF; 0.1% tolerance requires calibration for 100ppm system target
 K601-K604,SPDT low-leakage reed relay,TBD,4,Select one DCV high-impedance divider tap; COM/NO used and NC left open,MPN selection required; insulation/leakage critical
 K605-K608,SPDT precision signal relay,TBD,4,Select one VZERO divider output; COM/NO used and NC left open,MPN selection required; low thermal EMF
 K609-K611,DPST precision signal relay,TBD,3,Switch paired Rf and R4 gain resistors,MPN selection required; low thermal EMF
